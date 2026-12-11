@@ -1,0 +1,36 @@
+=== PREUVE T03 — login mot de passe errone ===
+Date (UTC)   : 2026-12-02T18:43:54Z
+Cible        : http://127.0.0.1:3000
+Compte       : A
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A07:2025 Authentication Failures
+Observation  : message='Invalid email or password.'
+Verdict      : CONFORME
+
+--- REQUÊTE ---
+POST http://127.0.0.1:3000/rest/user/login HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Content-Length: 65
+Content-Type: application/json
+
+{"email": "auditeur.a.f13310@example.com", "password": "mauvais"}
+
+--- RÉPONSE ---
+HTTP/1.1 401 Unauthorized
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+ETag: W/"1a-ARJvVK+smzAF3QQve2mDSG+3Eus"
+Vary: Accept-Encoding
+Date: Wed, 02 Dec 2026 18:43:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Invalid email or password.

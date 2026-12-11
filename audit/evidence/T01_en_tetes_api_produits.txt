@@ -1,0 +1,34 @@
+=== PREUVE T01 — en-tetes API produits ===
+Date (UTC)   : 2026-12-02T18:43:53Z
+Cible        : http://127.0.0.1:3000
+Compte       : -
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A02:2025 Security Misconfiguration
+Observation  : présents=['X-Content-Type-Options', 'X-Frame-Options', 'Permissions-Policy'] | absents=['Content-Security-Policy', 'Strict-Transport-Security', 'Referrer-Policy', 'Cross-Origin-Opener-Policy', 'Cross-Origin-Resource-Policy']
+Verdict      : NON CONFORME
+
+--- REQUÊTE ---
+GET http://127.0.0.1:3000/api/Products/ HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+--- RÉPONSE ---
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+ETag: W/"673a-ZJaO06fem1X6N2ing3ZVPD6qFDE"
+Vary: Accept-Encoding
+Content-Encoding: gzip
+Date: Wed, 02 Dec 2026 18:43:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"success","data":[{"id":1,"name":"Apple Juice (1000ml)","description":"The all-time classic.","price":1.99,"deluxePrice":0.99,"image":"apple_juice.jpg","alternateImages":[{"file":"apple_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"apple_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"apple_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.156Z","updatedAt":"2026-12-02T18:39:21.156Z","deletedAt":null},{"id":2,"name":"Orange Juice (1000ml)","description":"Made from oranges hand-picked by Uncle Dittmeyer.","price":2.99,"deluxePrice":2.49,"image":"orange_juice.jpg","alternateImages":[{"file":"orange_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"orange_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"orange_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.156Z","updatedAt":"2026-12-02T18:39:21.156Z","deletedAt":null},{"id":3,"name":"Eggfruit Juice (500ml)","description":"Now with even more exotic flavour.","price":8.99,"deluxePrice":8.99,"image":"eggfruit_juice.jpg","alternateImages":[{"file":"eggfruit_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"eggfruit_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"eggfruit_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.156Z","updatedAt":"2026-12-02T18:39:21.156Z","deletedAt":null},{"id":4,"name":"Raspberry Juice (1000ml)","description":"Made from blended Raspberry Pi, water and sugar.","price":4.99,"deluxePrice":4.99,"image":"raspberry_juice.jpg","alternateImages":[{"file":"raspberry_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"raspberry_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"raspberry_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.156Z","updatedAt":"2026-12-02T18:39:21.156Z","deletedAt":null},{"id":5,"name":"Lemon Juice (500ml)","description":"Sour but full of vitamins.","price":2.99,"deluxePrice":1.99,"image":"lemon_juice.jpg","alternateImages":[{"file":"lemon_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"lemon_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"lemon_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.157Z","updatedAt":"2026-12-02T18:39:21.157Z","deletedAt":null},{"id":6,"name":"Banana Juice (1000ml)","description":"Monkeys love it the most.","price":1.99,"deluxePrice":1.99,"image":"banana_juice.jpg","alternateImages":[{"file":"banana_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"banana_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"banana_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.157Z","updatedAt":"2026-12-02T18:39:21.157Z","deletedAt":null},{"id":7,"name":"OWASP Juice Shop T-Shirt","description":"Real fans wear it 24/7!","price":22.49,"deluxePrice":22.49,"image":"fan_shirt.jpg","alternateImages":[{"file":"fan_shirt-1x.avif","format":"image/avif","density":"1x"},{"file":"fan_shirt-2x.avif","format":"image/avif","density":"2x"},{"file":"fan_shirt-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.157Z","updatedAt":"2026-12-02T18:39:21.157Z","deletedAt":null},{"id":8,"name":"OWASP Juice Shop CTF Girlie-Shirt","description":"For serious Capture-the-Flag heroines only!","price":22.49,"deluxePrice":22.49,"image":"fan_girlie.jpg","alternateImages":[{"file":"fan_girlie-1x.avif","format":"image/avif","density":"1x"},{"file":"fan_girlie-2x.avif","format":"image/avif","density":"2x"},{"file":"fan_girlie-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-02T18:39:21.157Z","updatedAt":"2026-12-02T18:39:21.157Z","deletedAt":null},{"id":9,"name":"OWASP SSL Advanced Forensic Tool (O-Saft)","description":"O-Saft is an easy to use tool to show information about SSL certificate and tests the SSL connection according gi
+[… corps tronqué : 26426 octets au total]

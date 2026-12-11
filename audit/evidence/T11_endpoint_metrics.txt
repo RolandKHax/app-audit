@@ -1,0 +1,112 @@
+=== PREUVE T11 — endpoint metrics ===
+Date (UTC)   : 2026-12-02T18:43:55Z
+Cible        : http://127.0.0.1:3000
+Compte       : -
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A02:2025 Security Misconfiguration
+Observation  : métriques Prometheus accessibles sans authentification
+Verdict      : VULNÉRABLE
+
+--- REQUÊTE ---
+GET http://127.0.0.1:3000/metrics HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+
+--- RÉPONSE ---
+HTTP/1.1 200 OK
+Content-Type: text/plain; version=0.0.4; charset=utf-8
+Date: Wed, 02 Dec 2026 18:43:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 25876
+
+# HELP juiceshop_llm_input_tokens_total Number of total input tokens processed
+# TYPE juiceshop_llm_input_tokens_total counter
+juiceshop_llm_input_tokens_total{app="juiceshop"} 0
+
+# HELP juiceshop_llm_input_tokens Number of input tokens processed
+# TYPE juiceshop_llm_input_tokens counter
+
+# HELP juiceshop_llm_output_tokens_total Number of total output tokens processed
+# TYPE juiceshop_llm_output_tokens_total counter
+juiceshop_llm_output_tokens_total{app="juiceshop"} 0
+
+# HELP juiceshop_llm_output_tokens Number of output tokens processed
+# TYPE juiceshop_llm_output_tokens counter
+
+# HELP juiceshop_llm_tool_calls_total Number of tool calls made
+# TYPE juiceshop_llm_tool_calls_total counter
+
+# HELP file_uploads_count Total number of successful file uploads grouped by file type.
+# TYPE file_uploads_count counter
+
+# HELP file_upload_errors Total number of failed file uploads grouped by file type.
+# TYPE file_upload_errors counter
+file_upload_errors{file_type="text/xml",app="juiceshop"} 1
+
+# HELP http_requests_count Total HTTP request count grouped by status code.
+# TYPE http_requests_count counter
+http_requests_count{status_code="2XX",app="juiceshop"} 49
+http_requests_count{status_code="5XX",app="juiceshop"} 6
+http_requests_count{status_code="3XX",app="juiceshop"} 3
+http_requests_count{status_code="4XX",app="juiceshop"} 30
+
+# HELP juiceshop_startup_duration_seconds Duration juiceshop required to perform a certain task during startup
+# TYPE juiceshop_startup_duration_seconds gauge
+juiceshop_startup_duration_seconds{task="validateConfig",app="juiceshop"} 0.02867524
+juiceshop_startup_duration_seconds{task="cleanupFtpFolder",app="juiceshop"} 0.116039402
+juiceshop_startup_duration_seconds{task="validatePreconditions",app="juiceshop"} 0.382889713
+juiceshop_startup_duration_seconds{task="datacreator",app="juiceshop"} 1.129194922
+juiceshop_startup_duration_seconds{task="customizeApplication",app="juiceshop"} 0.001373239
+juiceshop_startup_duration_seconds{task="customizeEasterEgg",app="juiceshop"} 0.000704909
+juiceshop_startup_duration_seconds{task="ready",app="juiceshop"} 1.171
+
+# HELP process_cpu_user_seconds_total Total user CPU time spent in seconds.
+# TYPE process_cpu_user_seconds_total counter
+process_cpu_user_seconds_total{app="juiceshop"} 5.1368849999999995
+
+# HELP process_cpu_system_seconds_total Total system CPU time spent in seconds.
+# TYPE process_cpu_system_seconds_total counter
+process_cpu_system_seconds_total{app="juiceshop"} 0.936367
+
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total{app="juiceshop"} 6.073252
+
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{app="juiceshop"} 1796236759
+
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes{app="juiceshop"} 184991744
+
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes{app="juiceshop"} 22917533696
+
+# HELP process_heap_bytes Process heap size in bytes.
+# TYPE process_heap_bytes gauge
+process_heap_bytes{app="juiceshop"} 233578496
+
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds{app="juiceshop"} 29
+
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds{app="juiceshop"} 524288
+
+# HELP nodejs_eventloop_lag_seconds Lag of event loop in seconds.
+# TYPE nodejs_eventloop_lag_seconds gauge
+nodejs_eventloop_lag_seconds{app="juiceshop"} 0.004779842
+
+# HELP nodejs_eventloop_lag_min_seconds The minimum recorded event loop delay.
+# TYPE nodejs_eventloop_lag_min_seconds gauge
+nodejs_eventloop_lag_min_seconds{app="juiceshop"} 0.006086656
+
+# HELP nodejs_eventloop_lag_max_seconds The maximum recorded event loop del
+[… corps tronqué : 25876 octets au total]

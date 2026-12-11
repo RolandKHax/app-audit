@@ -1,0 +1,26 @@
+# Lab d'audit — OWASP Juice Shop v20.5.0
+# Cible volontairement vulnérable, strictement liée à la boucle locale.
+# Ne jamais exposer ce service sur une interface réseau externe.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v20.5.0
+    container_name: juice-shop-audit
+    init: true
+    ports:
+      # 127.0.0.1 uniquement : le lab n'est pas accessible depuis le réseau.
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - "CMD"
+        - "node"
+        - "-e"
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s

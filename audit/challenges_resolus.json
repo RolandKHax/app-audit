@@ -1,0 +1,68 @@
+[
+  {
+    "key": "registerAdminChallenge",
+    "name": "Admin Registration",
+    "category": "Improper Input Validation",
+    "difficulty": 3
+  },
+  {
+    "key": "deprecatedInterfaceChallenge",
+    "name": "Deprecated Interface",
+    "category": "Security Misconfiguration",
+    "difficulty": 2
+  },
+  {
+    "key": "errorHandlingChallenge",
+    "name": "Error Handling",
+    "category": "Security Misconfiguration",
+    "difficulty": 1
+  },
+  {
+    "key": "forgottenDevBackupChallenge",
+    "name": "Forgotten Developer Backup",
+    "category": "Sensitive Data Exposure",
+    "difficulty": 4
+  },
+  {
+    "key": "loginAdminChallenge",
+    "name": "Login Admin",
+    "category": "Injection",
+    "difficulty": 2
+  },
+  {
+    "key": "negativeOrderChallenge",
+    "name": "Payback Time",
+    "category": "Improper Input Validation",
+    "difficulty": 3
+  },
+  {
+    "key": "securityPolicyChallenge",
+    "name": "Security Policy",
+    "category": "Miscellaneous",
+    "difficulty": 2
+  },
+  {
+    "key": "basketAccessChallenge",
+    "name": "View Basket",
+    "category": "Broken Access Control",
+    "difficulty": 2
+  },
+  {
+    "key": "xxeFileDisclosureChallenge",
+    "name": "XXE Data Access",
+    "category": "XXE",
+    "difficulty": 3
+  },
+  {
+    "key": "exposedMetricsChallenge",
+    "name": "Exposed Metrics",
+    "category": "Observability Failures",
+    "difficulty": 1
+  },
+  {
+    "key": "nullByteChallenge",
+    "name": "Poison Null Byte",
+    "category": "Improper Input Validation",
+    "difficulty": 4
+  }
+]

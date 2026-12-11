@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constats d'audit — fiches F01 à F20</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<h1 id="constats-daudit-fiches-f01-a-f20">Constats d'audit — fiches F01 à F20</h1>
+<p><strong>OWASP Juice Shop v20.5.0 — <code>http://127.0.0.1:3000</code></strong><br>
+Version 1.1 — 10 décembre 2026<br>
+16 constats confirmés, 2 partiels (F02, F11), 1 hypothèse (F19), 1 contrôle négatif (F20).</p>
+<div class="page-break"></div>
+
+<h1 id="f01-contournement-dauthentification-par-injection-sql-sur-restuserlogin">F01 — Contournement d'authentification par injection SQL sur /rest/user/login</h1>
+<ul>
+<li><strong>Risque</strong> : Authentification contournée, obtention d'un jeton administrateur  </li>
+<li><strong>CWE</strong> : CWE-89 (Neutralisation incorrecte des éléments spéciaux utilisés dans une commande SQL)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A05 Injection ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V1.2 Injection Prevention, V6.3 General Authentication Security ; WSTG 4.2 — WSTG-INPV-05</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H — <strong>9.8 (Critique)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T06_contournement_authentification.txt</code> (payload <code>' OR 1=1--</code> → <code>200</code>, compte <code>admin@juice-sh.op</code>), <code>audit/evidence/T06_temoin_authentification.txt</code> (témoin → <code>401</code>), <code>audit/evidence/R2_10_jeton_apres_logout.txt</code> (structure du jeton de connexion, dont le hash du mot de passe)</li>
+</ul>
+<h2 id="constat">Constat</h2>
+<p>L'endpoint <code>POST /rest/user/login</code> construit une requête SQL en concaténant directement l'adresse e-mail fournie. En soumettant l'e-mail <code>' OR 1=1--</code> avec n'importe quel mot de passe, l'application authenticera l'attaquant sous le premier compte de la table Users, soit le compte administrateur <code>admin@juice-sh.op</code>.</p>
+<p>Lors de l'audit :
+- la requête témoin (mauvais mot de passe) retourne <code>401 Invalid email or password.</code> (comportement attendu) ;
+- la requête <code>' OR 1=1--</code> retourne <code>200</code> avec un jeton JWT dont le payload contient <code>email: admin@juice-sh.op</code> et <code>role: admin</code>. Comme pour tout jeton de connexion Juice Shop, le payload embarque aussi les données du compte, dont le hachage du mot de passe (observé sur le jeton du compte A, preuve <code>R2_10_jeton_apres_logout.txt</code>).</p>
+<p>Le payload injecté est stocké dans le cookie/jeton de session, donc réutilisable sur tous les endpoints protégés (<code>/api/Users</code>, <code>/rest/basket/:id</code>, etc.).</p>
+<h2 id="etapes-de-reproduction">Étapes de reproduction</h2>
+<ol>
+<li><code>POST /rest/user/login</code> avec <code>{"email":"' OR 1=1--","password":"n'importe quoi"}</code>.</li>
+<li>Observer le code <code>200</code> et extraire le champ <code>authentication.token</code> de la réponse JSON.</li>
+<li>Appeler <code>GET /api/Users</code> avec ce jeton : la liste des 29 comptes est retournée, dont l'administrateur.</li>
+</ol>
+<h2 id="impact">Impact</h2>
+<p>Contrôle total du compte administrateur (lecture/modification de tous les comptes, accès aux fonctions administratives, usurpation d'identité). Les jetons de connexion Juice Shop contiennent par ailleurs les données du compte, dont le hachage du mot de passe (observé sur R2_10), ce qui facilite le crackage hors ligne.</p>
+<h2 id="remediation">Remédiation</h2>
+<ul>
+<li>Utiliser exclusivement des requêtes paramétrées (prepared statements) via l'ORM Sequelize pour toutes les requêtes construites à partir de données utilisateur.</li>
+<li>Ne jamais inclure de secrets (hachage de mot de passe) dans le payload d'un JWT.</li>
+<li>Appliquer une politique de verrouillage de compte et un rate-limiting sur l'authentification.</li>
+</ul>
+<hr>
+<p><em>Fichier : audit/findings/F01_sqli_authentification_bypass.md — prévoir la capture Burp Repeater / Caido Replay correspondante dans le rapport final.</em></p>
+<div class="page-break"></div>
+
+<h1 id="f02-injection-sql-sur-la-recherche-produits-exploitation-union-non-demontree">F02 — Injection SQL sur la recherche produits (exploitation UNION non démontrée)</h1>
+<ul>
+<li><strong>Risque</strong> : Injection SQL sur le paramètre <code>q</code> de <code>/rest/products/search</code> ; extraction de la table Users non obtenue dans les preuves  </li>
+<li><strong>CWE</strong> : CWE-89 (Neutralisation incorrecte des éléments spéciaux utilisés dans une commande SQL)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A05 Injection ; ASVS 5.0 — V1.2 Injection Prevention ; WSTG 4.2 — WSTG-INPV-05  </li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N — <strong>7.5 (Élevé — potentiel)</strong>  </li>
+<li><strong>Statut</strong> : <strong>PARTIEL</strong> — erreurs SQL déclenchées, extraction UNION non démontrée ; re-test nécessaire  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T06_erreur_sql_recherche.txt</code>, <code>audit/evidence/T06_injection_booleenne_vrai.txt</code>, <code>audit/evidence/T06_injection_booleenne_faux.txt</code>, <code>audit/evidence/T06_extraction_union_des_comptes.txt</code>, <code>audit/evidence/R2_05_sqli_union_recherche.txt</code>, <code>audit/evidence/R3_02_sqli_union_users.txt</code></li>
+</ul>
+<h2 id="constat_1">Constat</h2>
+<p>L'endpoint <code>GET /rest/products/search?q=...</code> construit une requête SQL à partir du paramètre <code>q</code>. Les tests montrent qu'une entrée contenant un guillemet simple ou une clause <code>UNION</code> déclenche des erreurs SQLite renvoyées par le serveur (<code>SQLITE_ERROR: incomplete input</code>, <code>SQLITE_ERROR: near "UNION": syntax error</code>), ce qui démontre que la donnée utilisateur atteint la requête sans paramétrage correct.</p>
+<p><strong>En revanche, l'extraction de la table Users n'a pas été obtenue</strong> :
+- <code>apple' AND 1=1--</code> et <code>apple' AND 1=2--</code> ont tous deux retourné <code>500</code> (<code>incomplete input</code>) : le test booléen n'est pas concluant ;
+- <code>... UNION SELECT ... FROM Users--</code> a retourné <code>500</code> (<code>syntax error</code> ou <code>Unexpected path</code> selon la variante) ;
+- aucune ligne de Users, aucun e-mail et aucun hachage n'apparaît dans les preuves.</p>
+<p>Le finding est donc conservé comme <strong>partiel</strong> : la faiblesse d'injection est très probable, mais l'impact de confidentialité (lecture de la table Users) n'est pas prouvé par les fichiers actuels. Le score CVSS 7.5 correspond au scénario d'extraction potentielle ; il devra être confirmé ou ajusté après re-test.</p>
+<h2 id="etapes-de-reproduction-a-finaliser">Étapes de reproduction (à finaliser)</h2>
+<ol>
+<li>Vérifier le nombre de colonnes de la requête Products (le payload doit correspondre au <code>SELECT</code> d'origine).</li>
+<li>Tester <code>GET /rest/products/search?q=apple</code> (témoin) → nombre de résultats attendu.</li>
+<li>Tester <code>GET /rest/products/search?q=apple' AND 1=1--</code> puis <code>apple' AND 1=2--</code> ; comparer les réponses (200/500, nombre de résultats, contenu).</li>
+<li>Tester une charge <code>UNION SELECT</code> correctement parenthésée et avec le bon nombre de colonnes, par exemple <code>x')) UNION SELECT id,email,password,role,deluxeToken,lastLoginIp,profileImage,totpSecret,isActive,0 FROM Users--</code>.</li>
+<li>Capturer la réponse contenant les lignes Users (e-mails, rôles) et vérifier l'absence de données sensibles dans les colonnes mappées.</li>
+</ol>
+<h2 id="impact_1">Impact</h2>
+<ul>
+<li><strong>Démontré</strong> : erreurs SQL détaillées et comportement anormal sur la recherche (aide à l'exploitation, possible déni de service local).</li>
+<li><strong>Potentiel</strong> : lecture de la base (comptes, hachages), si l'extraction UNION est confirmée.</li>
+</ul>
+<h2 id="remediation_1">Remédiation</h2>
+<ul>
+<li>Requêtes paramétrées uniquement (Sequelize/ORM) ; ne jamais concaténer <code>q</code> dans le SQL.</li>
+<li>Validation stricte et limitation de longueur du paramètre de recherche.</li>
+<li>Gestionnaire d'erreurs générique : ne jamais renvoyer <code>SQLITE_ERROR</code> ni la requête au client.</li>
+<li>Re-tester avec un payload adapté au schéma avant de clore le constat.</li>
+</ul>
+<hr>
+<p><em>Preuves à joindre : captures Repeater/Caido des requêtes témoin, booléennes et UNION, avec le code HTTP et le corps de réponse. Le constat ne doit pas être présenté comme « extraction réussie » tant que la preuve n'est pas produite.</em></p>
+<div class="page-break"></div>
+
+<h1 id="f03-acceptation-des-jwt-sans-signature-algorithme-none">F03 — Acceptation des JWT sans signature (algorithme none)</h1>
+<ul>
+<li><strong>Risque</strong> : Usurpation de n'importe quel compte, y compris administrateur, par jeton forgé non signé  </li>
+<li><strong>CWE</strong> : CWE-347 (Vérification incorrecte de la signature cryptographique)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V9.1 Token Source and Integrity ; WSTG 4.2 — WSTG-SESS-01, WSTG-ATHN-04</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N — <strong>8.2 (Élevé)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R3_05_jwt_alg_none.txt</code>, <code>audit/evidence/R2_07_jwt_alg_none.txt</code> (jeton <code>eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0...</code> en <code>Authorization</code> et <code>Set-Cookie</code>)</li>
+</ul>
+<h2 id="constat_2">Constat</h2>
+<p>L'application accepte les jetons JWT dont l'en-tête déclare <code>"alg":"none"</code> (aucune signature). Un attaquant peut donc forger un jeton à sa convenance (par exemple <code>{data:{id:1,email:"admin@juice-sh.op",role:"admin"}}</code>) ; le serveur le considère comme valide et y attache la confiance correspondante.</p>
+<p>Lors de l'audit, un jeton <code>alg=none</code> faisant passer l'appelant pour <code>admin@juice-sh.op</code> a permis d'appeler <code>GET /api/Users</code> avec succès : la réponse retourne les 29 comptes de l'application, dont l'administrateur.</p>
+<h2 id="etapes-de-reproduction_1">Étapes de reproduction</h2>
+<ol>
+<li>Forger un JWT avec <code>"alg":"none"</code> et un payload <code>{"data":{"id":1,"email":"admin@juice-sh.op","role":"admin"},"iat":...,"exp":...}</code>.</li>
+<li>Appeler <code>GET /api/Users</code> avec l'en-tête <code>Authorization: Bearer &lt;jeton forgé&gt;</code>.</li>
+<li>Observer le code <code>200</code> et la liste des comptes dont l'administrateur.</li>
+</ol>
+<h2 id="impact_2">Impact</h2>
+<p>Usurpation d'identité totale de tout compte de l'application, élévation de privilèges jusqu'au rôle administrateur, contournement de toute logique d'autorisation fondée sur le jeton.</p>
+<h2 id="remediation_2">Remédiation</h2>
+<ul>
+<li>Rejeter explicitement <code>alg=none</code> ; n'accepter que l'algorithme attendu (RS256 ici, clé publique <code>encryptionkeys/jwt.pub</code>).</li>
+<li>Vérifier la signature du jeton à chaque utilisation (middlewares d'authentification).</li>
+<li>Réduire la durée de vie des jetons et mettre en place une liste de révocation (blacklist) à la déconnexion (voir F04).</li>
+</ul>
+<hr>
+<p><em>Preuves à joindre : construction du jeton dans le décodeur (Burp Decoder / Caido Decoder) et réponse de /api/Users.</em></p>
+<div class="page-break"></div>
+
+<h1 id="f04-jeton-jwt-reste-valide-apres-deconnexion-restuserlogout">F04 — Jeton JWT resté valide après déconnexion (/rest/user/logout)</h1>
+<ul>
+<li><strong>Risque</strong> : Réutilisation d'un jeton d'authentification après déconnexion (absence de révocation)  </li>
+<li><strong>CWE</strong> : CWE-613 (Durée de vie insuffisante des informations d'authentification)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V7.4 Session Termination ; WSTG 4.2 — WSTG-SESS-06</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N — <strong>5.4 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R2_10_jeton_apres_logout.txt</code></li>
+</ul>
+<h2 id="constat_3">Constat</h2>
+<p>L'endpoint <code>POST /rest/user/logout</code> ne met pas le jeton JWT sur liste noire et ne l'invalide pas côté serveur (les JWT sont porteurs et auto-validés par signature). Après déconnexion, le jeton reste utilisable : <code>GET /api/Users</code> appelé immédiatement après le logout retourne encore <code>200</code> avec la liste des comptes. Toute personne ayant intercepté le jeton (historique proxy, logs, HAR) peut donc continuer d'agir au nom de la victime.</p>
+<h2 id="etapes-de-reproduction_2">Étapes de reproduction</h2>
+<ol>
+<li>S'authentifier et noter le jeton <code>token</code>.</li>
+<li>Appeler <code>POST /rest/user/logout</code>.</li>
+<li>Appeler <code>GET /api/Users</code> avec le même jeton : la réponse reste <code>200 OK</code>.</li>
+</ol>
+<h2 id="impact_3">Impact</h2>
+<p>Vol de session prolongé : un attaquant disposant d'un jeton capturé conserve l'accès même après que l'utilisateur s'est déconnecté.</p>
+<h2 id="remediation_3">Remédiation</h2>
+<ul>
+<li>Mettre en place une liste de révocation (JWT blocklist) ou réduire drastiquement la durée de vie des jetons (access tokens courts + refresh tokens rotatifs).</li>
+<li>Invalider côté serveur tous les jetons d'un utilisateur lors du changement de mot de passe ou de la déconnexion explicite.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f05-controle-dacces-defaillant-panier-et-annuaire-des-comptes">F05 — Contrôle d'accès défaillant : panier et annuaire des comptes</h1>
+<ul>
+<li><strong>Risque</strong> : Lecture du panier d'un tiers et énumération de tous les comptes par un client authentifié  </li>
+<li><strong>CWE</strong> : CWE-639 (Contrôle d'accès direct par clé insuffisant — BOLA) ; CWE-285 (Autorisation incorrecte — BFLA)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A01 Broken Access Control ; OWASP API Top 10 2023 — API1 Broken Object Level Authorization (BOLA), API5 Broken Function Level Authorization (BFLA) ; ASVS 5.0 — V8.2 General Authorization Design, V8.3 Operation Level Authorization ; WSTG 4.2 — WSTG-ATHZ-02, WSTG-ATHZ-04</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — <strong>6.5 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T05_bola_panier_d_un_autre_utilisateur.txt</code>, <code>audit/evidence/T05_bola_lecture_article_panier.txt</code>, <code>audit/evidence/T05_bola_fiche_utilisateur.txt</code>, <code>audit/evidence/T05_bfla_liste_des_utilisateurs.txt</code>, <code>audit/evidence/R2_10_jeton_apres_logout.txt</code></li>
+</ul>
+<h2 id="constat_4">Constat</h2>
+<p>Le contrôle d'accès est vérifié au niveau de l'authentification, mais pas au niveau de l'objet ni de la fonction. Deux sous-constats ont été reproduits avec un compte client A (id 27, rôle <code>customer</code>) :</p>
+<ul>
+<li><strong>F05.1 — BOLA sur les paniers</strong> : <code>GET /rest/basket/8</code> avec le jeton de A retourne <code>200</code> et le panier du compte B (id 28) ; <code>GET /api/BasketItems/10</code> retourne également l'article de B. L'identifiant est séquentiel et aucun contrôle de propriété n'est effectué.</li>
+<li><strong>F05.2 — BFLA sur l'annuaire</strong> : <code>GET /api/Users/</code> avec le jeton de A retourne <code>200</code> et la liste des 29 comptes (e-mails, rôles, dernière IP, état du compte). <code>GET /api/Users/28</code> retourne la fiche de B. L'endpoint devrait être réservé aux administrateurs.</li>
+</ul>
+<p>La preuve <code>R2_10</code> a été produite avec une session neuve, sans cookie résiduel : le jeton <code>Authorization</code> décodé contient notamment <code>id: 27</code> et <code>role: customer</code>. Le statut <code>200</code> sur <code>/api/Users/</code> ne peut donc pas être attribué à un jeton administrateur.</p>
+<p><strong>Nuance sur les preuves T05.</strong> Les fichiers T05 contiennent un cookie administrateur résiduel en plus de l'en-tête <code>Authorization</code> du client A. Ils ne suffisent donc pas, à eux seuls, à démontrer la lecture BOLA ; le rejeu GUI avec deux profils distincts doit lever cette ambiguïté. En revanche, le BFLA sur <code>/api/Users</code> est confirmé sans ambiguïté par <code>R2_10</code> (session neuve, aucun cookie), et l'écriture BOLA sur l'item 10 du panier 8 est confirmée par <code>R2_08</code> (jeton client A, aucun cookie).</p>
+<h2 id="etapes-de-reproduction_3">Étapes de reproduction</h2>
+<ol>
+<li>Créer deux comptes clients A et B via <code>POST /api/Users</code>, puis s'authentifier avec A.</li>
+<li><code>GET /rest/basket/&lt;id-panier-B&gt;</code> avec le jeton de A → <code>200</code> et contenu du panier de B.</li>
+<li><code>GET /api/BasketItems/&lt;id-item-B&gt;</code> avec le jeton de A → <code>200</code>.</li>
+<li><code>GET /api/Users/</code> avec le jeton de A → <code>200</code> et liste des comptes.</li>
+<li><code>GET /api/Users/&lt;id-B&gt;</code> avec le jeton de A → <code>200</code> et fiche de B.</li>
+</ol>
+<h2 id="impact_4">Impact</h2>
+<p>Divulgation de données personnelles et commerciales : contenu des paniers, habitudes d'achat, e-mails, rôles et dernière adresse IP de l'ensemble des utilisateurs. Cette énumération facilite le ciblage (phishing, bourrage d'identifiants) et constitue une atteinte à la vie privée. Le score CVSS reflète la confidentialité élevée de l'annuaire ; le sous-constat panier seul serait coté 4.3.</p>
+<h2 id="remediation_4">Remédiation</h2>
+<ul>
+<li>Vérifier côté serveur, pour chaque ressource identifiée, que l'utilisateur authentifié en est le propriétaire ou dispose d'un rôle explicitement autorisé (middleware d'autorisation objet).</li>
+<li>Réserver <code>/api/Users</code> et <code>/api/Users/:id</code> aux administrateurs ; filtrer les champs retournés (e-mail, dernière IP) selon le rôle.</li>
+<li>Appliquer le même contrôle à <code>PUT/DELETE /api/BasketItems/:id</code> (voir F06).</li>
+<li>Ajouter des tests d'autorisation automatisés avec deux comptes (A ne doit jamais accéder aux objets de B) dans la CI.</li>
+</ul>
+<hr>
+<p><em>Preuves à compléter par des captures Burp/Caido avec deux sessions de navigateur distinctes, sans cookie résiduel, pour lever toute ambiguïté sur le jeton utilisé.</em></p>
+<div class="page-break"></div>
+
+<h1 id="f06-bola-modification-dun-article-de-panier-appartenant-a-un-autre-utilisateur">F06 — BOLA : modification d'un article de panier appartenant à un autre utilisateur</h1>
+<ul>
+<li><strong>Risque</strong> : Modification des articles du panier d'un tiers (quantité, produit)  </li>
+<li><strong>CWE</strong> : CWE-639  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A01 Broken Access Control ; OWASP API Top 10 2023 — API1 Broken Object Level Authorization (BOLA) ; ASVS 5.0 — V8.2 General Authorization Design, V8.3 Operation Level Authorization ; WSTG 4.2 — WSTG-ATHZ-04</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N — <strong>4.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R2_08_bola_panier_tiers.txt</code>, <code>audit/evidence/R3_06_bola_item_panier.txt</code> (compte A modifie l'item 10 du panier 8 du compte B : quantité 200 OK)</li>
+</ul>
+<h2 id="constat_5">Constat</h2>
+<p>L'endpoint <code>PUT /api/BasketItems/:id</code> met à jour un article de panier identifié par son identifiant sans vérifier que cet article appartient au panier de l'utilisateur authentifié. Le compte A a modifié l'article 10 (Produit 1, panier 8, qty 1) du compte B pour lui affecter les quantités 2 puis 5 : les deux appels retournent <code>200 {"status":"success",...,"quantity":2}</code> puis <code>"quantity":5</code>. Le panier de B est ainsi altéré par A.</p>
+<h2 id="etapes-de-reproduction_4">Étapes de reproduction</h2>
+<ol>
+<li>S'authentifier avec le compte A.</li>
+<li>Repérer un identifiant d'article de panier appartenant au compte B (panier 8, item 10).</li>
+<li><code>PUT /api/BasketItems/10</code> avec <code>{"quantity":5}</code> et le jeton de A → <code>200 OK</code>, l'article est modifié.</li>
+</ol>
+<h2 id="impact_5">Impact</h2>
+<p>Altération du panier d'un autre client (quantités, produit), possibilité de passer commande pour le compte d'autrui ou de rendre son panier inutilisable.</p>
+<h2 id="remediation_5">Remédiation</h2>
+<ul>
+<li>Vérifier l'appartenance de l'article de panier à l'utilisateur connecté avant toute mise à jour (<code>BasketItem.BasketId</code> doit appartenir à un panier de l'utilisateur).</li>
+<li>Appliquer le contrôle d'accès objet sur toutes les routes mutatives de l'API.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f07-assignation-en-masse-attribution-du-role-administrateur-a-linscription">F07 — Assignation en masse : attribution du rôle administrateur à l'inscription</h1>
+<ul>
+<li><strong>Risque</strong> : Un nouveau client peut se créer un compte avec le rôle <code>admin</code>  </li>
+<li><strong>CWE</strong> : CWE-915 (Modification incorrecte d'un objet dynamiquement déterminé)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A01 Broken Access Control ; OWASP API Top 10 2023 — API3 Broken Object Property Level Authorization ; ASVS 5.0 — V8.3 Operation Level Authorization, V15.3 Defensive Coding ; WSTG 4.2 — WSTG-BUSL-03</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N — <strong>6.5 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T02_mass_assignment_role_admin.txt</code> (enregistrement avec <code>"role":"admin"</code> accepté)</li>
+</ul>
+<h2 id="constat_6">Constat</h2>
+<p>Lors de l'enregistrement (<code>POST /api/Users</code> ou inscription via l'interface), le champ <code>role</code> est accepté et appliqué sans vérification. Un compte enregistré avec <code>"role":"admin"</code> obtient les privilèges d'administrateur (le compte <code>massassign.2cbb67@example.com</code> figure en base avec le rôle admin).</p>
+<h2 id="etapes-de-reproduction_5">Étapes de reproduction</h2>
+<ol>
+<li>S'enregistrer avec <code>{"email":"attaquant@example.com","password":"...","passwordRepeat":"...","role":"admin"}</code>.</li>
+<li>S'authentifier et appeler <code>GET /api/Users</code> ou <code>/rest/user/authentication-details</code> : le rôle <code>admin</code> est présent dans le profil.</li>
+</ol>
+<h2 id="impact_6">Impact</h2>
+<p>Élévation de privilèges à l'inscription ; accès aux fonctionnalités réservées aux administrateurs.</p>
+<h2 id="remediation_6">Remédiation</h2>
+<ul>
+<li>Ne jamais lier directement les données d'entrée au modèle de persistance (interdire le mass assignment sur les champs sensibles : <code>role</code>, <code>isActive</code>, <code>deluxeToken</code>, <code>id</code>).</li>
+<li>Maintenir une liste blanche des champs modifiables lors de l'inscription et mettre à jour le rôle uniquement par un processus administratif contrôlé.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f08-mot-de-passe-faible-accepte-a-linscription-1">F08 — Mot de passe faible accepté à l'inscription (« 1 »)</h1>
+<ul>
+<li><strong>Risque</strong> : Comptes protégés par un mot de passe triviale, vulnérables au brute force et au remplissage de identifiants  </li>
+<li><strong>CWE</strong> : CWE-521 (Exigence de mot de passe faible)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V6.2 Password Security ; WSTG 4.2 — WSTG-ATHN-07</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N — <strong>6.5 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T02_inscription_mot_de_passe_faible.txt</code> (inscription avec mot de passe <code>1</code> acceptée)</li>
+</ul>
+<h2 id="constat_7">Constat</h2>
+<p>L'application accepte n'importe quel mot de passe à l'inscription, y compris <code>1</code> (un seul caractère), sans longueur minimale, sans complexité et sans vérification contre des listes de mots de passe connus compromis.</p>
+<h2 id="etapes-de-reproduction_6">Étapes de reproduction</h2>
+<ol>
+<li>S'enregistrer avec <code>{"email":"test@example.com","password":"1","passwordRepeat":"1"}</code>.</li>
+<li>Observer le code <code>200</code> et la création du compte.</li>
+</ol>
+<h2 id="impact_7">Impact</h2>
+<p>Comptes facilement compromettables par brute force ou credential stuffing ; ces comptes servent de point d'entrée pour d'autres attaques (BOLA, injection, etc.).</p>
+<h2 id="remediation_7">Remédiation</h2>
+<ul>
+<li>Imposer une politique de mots de passe robuste (longueur ≥ 12 caractères, vérification contre les bases de mots de passe compromis, NIST SP 800-63B).</li>
+<li>Proposer l'authentification multifacteur (MFA) pour les comptes privilégiés.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f09-absence-de-rate-limiting-et-de-verrouillage-sur-lauthentification">F09 — Absence de rate-limiting et de verrouillage sur l'authentification</h1>
+<ul>
+<li><strong>Risque</strong> : Attaques par force brute et par remplissage de identifiants (credential stuffing) non entravées  </li>
+<li><strong>CWE</strong> : CWE-307 (Restreint insuffisant des tentatives d'authentification excessives)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication, API4 Unrestricted Resource Consumption ; ASVS 5.0 — V2.4 Anti-automation, V6.3 General Authentication Security ; WSTG 4.2 — WSTG-ATHN-03</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N — <strong>6.5 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T03_limitation_des_tentatives.txt</code> (15 échecs de connexion en ~0,3 s, tous <code>401</code>, aucun <code>429</code>)</li>
+</ul>
+<h2 id="constat_8">Constat</h2>
+<p>L'endpoint de connexion n'applique aucune limitation de fréquence : 15 tentatives d'authentification échouées en environ 0,3 seconde retournent toutes <code>401</code> sans aucun code <code>429 Too Many Requests</code>, sans CAPTCHA et sans verrouillage de compte. L'endpoint de réinitialisation de mot de passe <code>/rest/user/reset-password</code> est limité par l'en-tête <code>X-Forwarded-For</code>, qu'un attaquant peut usurper pour contourner la limitation (20 essais avec des valeurs <code>X-Forwarded-For</code> tournantes : aucun <code>429</code> observé).</p>
+<h2 id="etapes-de-reproduction_7">Étapes de reproduction</h2>
+<ol>
+<li>Effectuer plusieurs connexions échouées en succession rapide avec des mots de passe erronés.</li>
+<li>Vérifier qu'aucun <code>429</code> ni verrouillage n'intervient.</li>
+<li>Pour la réinitialisation de mot de passe, répéter les tentatives avec des valeurs <code>X-Forwarded-For</code> différentes à chaque requête.</li>
+</ol>
+<h2 id="impact_8">Impact</h2>
+<p>Force brute sur les comptes, credential stuffing, énumération indirecte via les messages d'erreur différenciés.</p>
+<h2 id="remediation_8">Remédiation</h2>
+<ul>
+<li>Rate-limiting côté serveur par adresse IP et par compte (ex. 5 échecs → verrouillage temporaire + CAPTCHA).</li>
+<li>Ne pas se fier à <code>X-Forwarded-For</code> pour le rate-limiting sans validation de l'infrastructure de proxy de confiance.</li>
+<li>Messages d'erreur d'authentification génériques et indistinguibles.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f10-xxe-injection-dentite-externe-xml-sur-linterface-de-depot-de-fichier-b2b">F10 — XXE (injection d'entité externe XML) sur l'interface de dépôt de fichier (B2B)</h1>
+<ul>
+<li><strong>Risque</strong> : Lecture de fichiers du système de fichiers serveur par résolution d'entité externe  </li>
+<li><strong>CWE</strong> : CWE-611 (Déréférencement incorrect d'une entité XML externe)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A05 Injection ; ASVS 5.0 — V1.2 Injection Prevention, V5.2 File Upload and Content ; WSTG 4.2 — WSTG-INPV-07, WSTG-BUSL-09</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — <strong>6.5 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ (résolution de l'entité confirmée)  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T09_upload_xml_avec_entite_externe.txt</code> (le corps de la réponse <code>410</code> contient <code>root:x:0:0:root:/root:/bin/bash...</code>)</li>
+</ul>
+<h2 id="constat_9">Constat</h2>
+<p>L'endpoint de dépôt de fichier B2B (<code>POST /file-upload</code>, aujourd'hui déprécié et retournant <code>410 Gone</code>) traite le document XML déposé en résolvant les entités externes. Un document contenant <code>&lt;!DOCTYPE foo [ &lt;!ENTITY xxe SYSTEM "file:///etc/passwd"&gt; ]&gt;&lt;root&gt;&amp;xxe;&lt;/root&gt;</code> fait apparaître le contenu de <code>/etc/passwd</code> (commençant par <code>root:x:0:0:root:/root:/bin/bash...</code>) dans le corps de la réponse HTTP 410 (dans le titre de la page d'erreur). L'entité externe est donc résolue par le serveur : l'XXE est exploitable.</p>
+<h2 id="etapes-de-reproduction_8">Étapes de reproduction</h2>
+<ol>
+<li>S'authentifier (un cookie/jeton valide est requis sur cet endpoint dans notre configuration de test).</li>
+<li><code>POST /file-upload</code> avec un fichier <code>xxe.xml</code> de type <code>text/xml</code> contenant le DOCTYPE ci-dessus ciblant <code>file:///etc/passwd</code>.</li>
+<li>Observer la réponse <code>410</code> dont le titre/intitulé d'erreur contient <code>root:x:0:0:...</code>.</li>
+</ol>
+<h2 id="impact_9">Impact</h2>
+<p>Lecture de fichiers arbitraires du serveur (fichiers de configuration, clés, codes sources, <code>/etc/passwd</code>), selon les droits du processus Juice Shop.</p>
+<h2 id="remediation_9">Remédiation</h2>
+<ul>
+<li>Désactiver la résolution des entités externes et des DTD dans le parseur XML (ex. <code>features: { 'http://apache.org/xml/features/disallow-doctype-decl': true }</code>).</li>
+<li>Préférer JSON aux documents XML entrants ; sinon valider strictement le schéma XML avant traitement.</li>
+<li>Supprimer ou protéger l'endpoint de dépôt B2B déprécié.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f11-ssrf-potentiel-fetch-durl-fournie-par-lutilisateur-sur-profileimageurl">F11 — SSRF potentiel : fetch d'URL fournie par l'utilisateur sur /profile/image/url</h1>
+<ul>
+<li><strong>Risque</strong> : Requêtes initiées par le serveur vers des cibles internes à partir d'une URL contrôlée par l'utilisateur  </li>
+<li><strong>CWE</strong> : CWE-918 (Demande de ressource côté serveur falsifiée — Server-Side Request Forgery)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A01 Broken Access Control (SSRF rattachée à cette catégorie en 2025) ; OWASP API Top 10 2023 — API7 Server Side Request Forgery (SSRF) ; ASVS 5.0 — V1.3 Sanitization ; WSTG 4.2 — WSTG-INPV-19</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:L — <strong>5.4 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : PARTIELLEMENT CONFIRMÉ (code SSRF identifié ; exfiltration non observée dans ce harness)  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R2_06_ssrf_listener.txt</code>, <code>audit/evidence/R3_04_ssrf_url_utilisateur.txt</code> ; code source <code>build/routes/profileImageUrlUpload.js</code> (<code>fetch(url)</code> sur <code>req.body.imageUrl</code>) ; flag <code>abused_ssrf_bug</code> dans <code>build/server.js</code> / <code>build/routes/verify.js</code> (défi <code>ssrfChallenge</code>)</li>
+</ul>
+<h2 id="constat_10">Constat</h2>
+<p>L'endpoint <code>POST /profile/image/url</code> récupère côté serveur l'image située à l'URL fournie dans le champ <code>imageUrl</code> via <code>fetch(url)</code>, avant de l'enregistrer et de l'associer au profil de l'utilisateur connecté. Le code contient une détection spécifique du défi SSRF (URL contenant <code>solve/challenges/server-side</code> pose le flag <code>abused_ssrf_bug</code>), ce qui confirme que le serveur effectue effectivement la requête réseau.</p>
+<p>Lors de l'audit, une requête vers un listener local (<code>http://127.0.0.1:444x/ssrf-preuve.jpg</code>) n'a pas généré de réception côté listener (réponse <code>302</code> du serveur, aucun hit enregistré). L'exfiltration directe n'a donc pas été démontrée dans ce harness (contrainte de session/cookie côté client et/ou filtrage de sortie du processus Juice Shop). Le vecteur SSRF est néanmoins avéré par l'inspection du code et par le mécanisme de défi de l'application.</p>
+<h2 id="etapes-de-reproduction-a-finaliser-avec-burp-suite-caido">Étapes de reproduction (à finaliser avec Burp Suite / Caido)</h2>
+<ol>
+<li>Positionner un listener HTTP/OAST (Burp Collaborator, Caido Automate, ou listener local) sur une adresse contrôlée.</li>
+<li><code>POST /profile/image/url</code> avec <code>{"imageUrl":"http://&lt;votre-listener&gt;/ssrf-preuve.jpg"}</code> et un jeton de session valide.</li>
+<li>Vérifier la réception de la requête au listener (preuve d'exfiltration).</li>
+</ol>
+<h2 id="impact_10">Impact</h2>
+<p>Scannage du réseau interne, lecture de métadonnées de services internes (IMDS cloud, services locaux), exfiltration de données selon l'atteint réseau du serveur.</p>
+<h2 id="remediation_10">Remédiation</h2>
+<ul>
+<li>Interdire les schémas <code>http/https</code> vers des cibles internes (liste d'allowlist d'hôtes, blocage des adresses internes RFC 1918 / 169.254.0.0/16, localhost).</li>
+<li>Utiliser un parseur d'URL strict et valider la destination avant tout <code>fetch</code>.</li>
+<li>Surveiller les requêtes sortantes du serveur (logs d'accès, règles de pare-feu sortant).</li>
+</ul>
+<hr>
+<p><em>Preuves à joindre : capture du listener réceptionnant la requête du serveur (à produire dans le cadre du walkthrough utilisateur).</em></p>
+<div class="page-break"></div>
+
+<h1 id="f12-reinitialisation-de-mot-de-passe-par-reponse-de-securite-faible-compte-jim-et-absence-de-verrouillage">F12 — Réinitialisation de mot de passe par réponse de sécurité faible (compte jim) et absence de verrouillage</h1>
+<ul>
+<li><strong>Risque</strong> : Prise de contrôle d'un compte tiers par devinette de sa réponse de sécurité  </li>
+<li><strong>CWE</strong> : CWE-640 (Vérification faible d'un secret de récupération) ; CWE-307  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V6.4 Authentication Factor Lifecycle and Recovery ; WSTG 4.2 — WSTG-ATHN-09</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N — <strong>9.1 (Critique)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R2_04_reinitialisation_mdp.txt</code>, <code>audit/evidence/R3_07_reset_password_jim.txt</code> (réponse <code>200</code> et objet utilisateur de jim avec le nouveau hachage).</li>
+</ul>
+<h2 id="constat_11">Constat</h2>
+<p>L'endpoint <code>POST /rest/user/reset-password</code> permet de réinitialiser le mot de passe de n'importe quel compte sur simple présentation de l'e-mail et de la réponse à sa question de sécurité, sans authentification préalable. La question de sécurité est divulguée par <code>GET /rest/user/security-question?email=&lt;compte&gt;</code> (ex. pour jim : « Your eldest siblings middle name? »). La réponse de jim (<code>Samuel</code>) est devinable : la réinitialisation retourne <code>200</code> et le nouveau profil utilisateur, y compris le hachage de son nouveau mot de passe.</p>
+<p>Aucun verrouillage n'est observé : 20 tentatives de réinitialisation avec des réponses fausses (en faisant tourner l'en-tête <code>X-Forwarded-For</code>) retournent toutes <code>401</code>, aucun <code>429</code>. La limitation de taux est indexée sur <code>X-Forwarded-For</code>, usurpable par l'attaquant.</p>
+<h2 id="etapes-de-reproduction_9">Étapes de reproduction</h2>
+<ol>
+<li><code>GET /rest/user/security-question?email=jim@juice-sh.op</code> → question divulguée.</li>
+<li><code>POST /rest/user/reset-password</code> avec <code>{"email":"jim@juice-sh.op","answer":"Samuel","new":"NewPass!2026","repeat":"NewPass!2026"}</code> → <code>200</code>, mot de passe de jim réinitialisé, profil complet (incluant le nouveau hachage de mot de passe) retourné.</li>
+</ol>
+<h2 id="impact_11">Impact</h2>
+<p>Prise de contrôle de tout compte disposant d'une réponse de sécurité devinable ou obtenue par ingénierie sociale ; pour jim (compte démo), prise de contrôle complète.</p>
+<h2 id="remediation_11">Remédiation</h2>
+<ul>
+<li>Remplacer les questions de sécurité par des mécanismes robustes (lien de réinitialisation par e-mail avec jeton à usage limité et expiration courte).</li>
+<li>Rate-limiting strict par IP et par compte cible, messages d'erreur identiques en cas d'échec.</li>
+<li>Ne jamais retourner le hachage de mot de passe (ni aucun secret) dans une réponse API.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f13-divulgation-de-la-question-de-securite-sans-authentification">F13 — Divulgation de la question de sécurité sans authentification</h1>
+<ul>
+<li><strong>Risque</strong> : Un attaquant récupère la question de sécurité de n'importe quel compte pour préparer une attaque de réinitialisation de mot de passe  </li>
+<li><strong>CWE</strong> : CWE-200 (Divulgation d'informations à un acteur non autorisé)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A07 Authentication Failures ; OWASP API Top 10 2023 — API2 Broken Authentication ; ASVS 5.0 — V6.4 Authentication Factor Lifecycle and Recovery ; WSTG 4.2 — WSTG-ATHN-08</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — <strong>5.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R3_07_reset_password_jim.txt</code> (réponse de <code>GET /rest/user/security-question?email=jim@juice-sh.op</code>)</li>
+</ul>
+<h2 id="constat_12">Constat</h2>
+<p><code>GET /rest/user/security-question?email=&lt;compte&gt;</code> retourne la question de sécurité associée au compte (ex. jim : « Your eldest siblings middle name? »), sans authentification et sans indication de l'existence préalable du compte. Cela alimente directement l'attaque F12.</p>
+<h2 id="etapes-de-reproduction_10">Étapes de reproduction</h2>
+<ol>
+<li><code>GET /rest/user/security-question?email=jim@juice-sh.op</code>.</li>
+<li>Observer le code <code>200</code> et le champ <code>question</code>.</li>
+</ol>
+<h2 id="impact_12">Impact</h2>
+<p>Réduction de l'espace de猜测 (guessing) pour la réinitialisation de mot de passe ; facilite le ciblage des comptes.</p>
+<h2 id="remediation_12">Remédiation</h2>
+<ul>
+<li>Ne divulguer la question de sécurité qu'après authentification du propriétaire du compte, ou abandonner ce mécanisme (voir F12).</li>
+<li>Réponse identique (ou absence de réponse) pour les comptes inconnus afin d'éviter l'énumération.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f14-cors-mal-configure-access-control-allow-origin">F14 — CORS mal configuré : Access-Control-Allow-Origin: *</h1>
+<ul>
+<li><strong>Risque</strong> : Tout site tiers peut lire les réponses de l'API depuis le navigateur d'un utilisateur authentifié  </li>
+<li><strong>CWE</strong> : CWE-942 (Permettre à un domaine de confiance de surcharger une confiance inter-domaines) / CWE-346  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A02 Security Misconfiguration ; OWASP API Top 10 2023 — API8 Security Misconfiguration ; ASVS 5.0 — V3.5 Browser Origin Separation ; WSTG 4.2 — WSTG-CLNT-07</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — <strong>5.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T11_cors_api_publique.txt</code>, <code>audit/evidence/T11_cors_preflight_login.txt</code> (<code>Access-Control-Allow-Origin: *</code> sur les réponses API)</li>
+</ul>
+<h2 id="constat_13">Constat</h2>
+<p>Toutes les réponses API portent l'en-tête <code>Access-Control-Allow-Origin: *</code>, permettant à n'importe quel site web d'origine de lire les réponses de l'API dans le navigateur d'un utilisateur connecté (jeton <code>token</code> envoyé automatiquement avec les requêtes).</p>
+<h2 id="etapes-de-reproduction_11">Étapes de reproduction</h2>
+<ol>
+<li>Depuis une page contrôlée par l'attaquant, effectuer une requête <code>fetch</code> vers <code>http://127.0.0.1:3000/api/Users</code> avec les cookies de la victime.</li>
+<li>Observer que la réponse est lisible par le code JavaScript de l'origine tierce grâce à <code>Access-Control-Allow-Origin: *</code>.</li>
+</ol>
+<h2 id="impact_13">Impact</h2>
+<p>Vol de données via le navigateur d'une victime authentifiée (XSS inter-domaines sans XSS proprement dit, lecture d'API authentifiées).</p>
+<h2 id="remediation_13">Remédiation</h2>
+<ul>
+<li>Remplacer <code>*</code> par une liste d'origines explicitement autorisées.</li>
+<li>Ne pas envoyer <code>Access-Control-Allow-Credentials: true</code> avec <code>*</code> (interdit par la spécification).</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f15-en-tetes-de-securite-manquants-ou-partiels">F15 — En-têtes de sécurité manquants ou partiels</h1>
+<ul>
+<li><strong>Risque</strong> : Exposition à clickjacking, exécution de contenu mixte, absence de transport forcé en HTTPS  </li>
+<li><strong>CWE</strong> : CWE-693 (Mécanisme de protection défaillant)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A02 Security Misconfiguration ; OWASP API Top 10 2023 — API8 Security Misconfiguration ; ASVS 5.0 — V3.4 Browser Security Mechanism Headers ; WSTG 4.2 — WSTG-CONF-07, WSTG-CONF-02  </li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — <strong>5.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T01_en_tetes_page_d_accueil.txt</code>, <code>audit/evidence/T01_en_tetes_api_produits.txt</code> (réponses racines et API)</li>
+</ul>
+<h2 id="constat_14">Constat</h2>
+<p>Les réponses racines et API ne comportent pas <code>Content-Security-Policy</code> (présent seulement partiellement sur <code>/profile</code> : <code>img-src 'self' ...; script-src 'self' 'unsafe-eval'</code>), ni <code>Strict-Transport-Security</code>, ni <code>Referrer-Policy</code>, ni <code>Cross-Origin-Opener-Policy</code>, ni <code>Cross-Origin-Resource-Policy</code>. Sont présents : <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Permissions-Policy: payment=(self)</code>.</p>
+<p>Sur <code>/metrics</code>, <code>/api-docs</code> et les réponses racines : absence de CSP et HSTS.</p>
+<h2 id="etapes-de-reproduction_12">Étapes de reproduction</h2>
+<ol>
+<li>Requête <code>GET /</code> et <code>GET /api/Users</code>.</li>
+<li>Vérifier l'absence des en-têtes <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>Referrer-Policy</code>, <code>COOP</code>, <code>CORP</code>.</li>
+</ol>
+<h2 id="impact_14">Impact</h2>
+<p>Clickjacking (atténué partiellement par X-Frame-Options), MIME sniffing (atténué par X-Content-Type-Options), downgrade HTTPS, fuites d'URL via Referer.</p>
+<h2 id="remediation_14">Remédiation</h2>
+<ul>
+<li>Déployer une CSP restrictive (<code>default-src 'self'</code>, interdiction d'<code>unsafe-eval</code> sauf nécessité documentée).</li>
+<li>Ajouter <code>Strict-Transport-Security</code> avec <code>max-age</code> élevé et <code>includeSubDomains</code> (une fois le site servi en HTTPS).</li>
+<li>Ajouter <code>Referrer-Policy: no-referrer</code>, <code>Cross-Origin-Opener-Policy: same-origin</code>, <code>Cross-Origin-Resource-Policy: same-origin</code>.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f16-messages-derreur-detailles-et-traces-de-pile-exposes-http-500">F16 — Messages d'erreur détaillés et traces de pile exposés (HTTP 500)</h1>
+<ul>
+<li><strong>Risque</strong> : Divulgation d'informations internes (chemins système, requêtes SQL, stacktraces) facilitant la préparation d'attaques  </li>
+<li><strong>CWE</strong> : CWE-209 (Génération d'un message d'erreur contenant des informations sensibles)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A10 Mishandling of Exceptional Conditions ; OWASP API Top 10 2023 — API8 Security Misconfiguration ; ASVS 5.0 — V16.5 Error Handling ; WSTG 4.2 — WSTG-ERRH-01, WSTG-ERRH-02</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — <strong>5.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T11_erreur_500_commandes.txt</code>, <code>audit/evidence/T11_erreur_json_malforme.txt</code>, <code>audit/evidence/T09_upload_xml_avec_entite_externe.txt</code> (500 sur <code>/api/Orders/</code>, <code>SQLITE_ERROR</code> sur la recherche, stacktrace de l'upload XML)</li>
+</ul>
+<h2 id="constat_15">Constat</h2>
+<p>Les erreurs applicatives retournent des pages HTML détaillant les stacktraces (chemins complets de l'installation, <code>.../build/routes/...</code>), les requêtes SQL erronées (<code>SQLITE_ERROR: near "'%': syntax error</code>, <code>incomplete input</code>, <code>SELECTs to the left and right of UNION do not have the same number of result columns</code>), et le contenu brut de fichiers uploadés (XXE — voir F10).</p>
+<h2 id="etapes-de-reproduction_13">Étapes de reproduction</h2>
+<ol>
+<li><code>GET /rest/products/search?q=apple'%20AND%201=1--</code> → <code>500</code> avec <code>SQLITE_ERROR: incomplete input</code>.</li>
+<li><code>GET /api/Orders/</code> → <code>500</code> avec <code>Error: Unexpected path: /api/Orders/</code>.</li>
+<li>Relever les chemins de fichiers et requêtes SQL dans les réponses.</li>
+</ol>
+<h2 id="impact_15">Impact</h2>
+<p>Cartographie de l'arborescence serveur, compréhension du schéma de base de données, affinage des injections SQL et XXE.</p>
+<h2 id="remediation_15">Remédiation</h2>
+<ul>
+<li>Désactiver l'affichage des détails d'erreur en production (<code>NODE_ENV=production</code>, pas de stacktrace au client).</li>
+<li>Conserver les traces détaillées uniquement dans les journaux serveur internes, avec un identifiant d'erreur transmis au client.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f17-endpoints-publics-exposant-des-donnees-sensibles">F17 — Endpoints publics exposant des données sensibles</h1>
+<ul>
+<li><strong>Risque</strong> : Accès non authentifié à des fichiers, journaux et métriques du serveur  </li>
+<li><strong>CWE</strong> : CWE-200 ; CWE-538 (Insertion d'informations dans un fichier de code)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A02 Security Misconfiguration ; OWASP API Top 10 2023 — API9 Improper Inventory Management ; ASVS 5.0 — V13.4 Unintended Information Leakage ; WSTG 4.2 — WSTG-CONF-04, WSTG-CONF-05</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — <strong>5.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T08_listing_repertoire_ftp.txt</code>, <code>audit/evidence/T08_journaux_exposes.txt</code>, <code>audit/evidence/T11_endpoint_metrics.txt</code>, <code>audit/evidence/T11_documentation_api.txt</code> (<code>/ftp/</code>, <code>/support/logs</code>, <code>/metrics</code>, <code>/api-docs</code>)</li>
+</ul>
+<h2 id="constat_16">Constat</h2>
+<p>Les endpoints suivants sont accessibles sans authentification :
+- <code>GET /ftp/</code> : listing du répertoire FTP public (fichiers de sauvegarde potentiellement oubliés — défi « Forgotten Developer Backup »).
+- <code>GET /support/logs</code> : journaux applicatifs publics.
+- <code>GET /metrics</code> : métriques système exposées.
+- <code>GET /api-docs</code> : documentation OpenAPI de l'API exposée.
+- Les descriptions des 118 défis de l'application sont publiques.</p>
+<h2 id="etapes-de-reproduction_14">Étapes de reproduction</h2>
+<ol>
+<li>Accéder sans jeton à <code>http://127.0.0.1:3000/ftp/</code>, <code>/support/logs</code>, <code>/metrics</code>, <code>/api-docs</code>.</li>
+<li>Observer les codes <code>200</code> et le contenu exposé.</li>
+</ol>
+<h2 id="impact_16">Impact</h2>
+<p>Reconnaissance facilitée (architecture, versions, failles connues via la doc API, fichiers de backup contenant des secrets).</p>
+<h2 id="remediation_16">Remédiation</h2>
+<ul>
+<li>Réserver <code>/metrics</code>, <code>/api-docs</code> et <code>/support/logs</code> aux administrateurs authentifiés.</li>
+<li>Supprimer les fichiers de sauvegarde de développeur des répertoires publics (ou les placer hors de la racine web).</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f18-failles-de-logique-metier-quantite-de-panier-negative-et-commande-dun-panier-vide">F18 — Failles de logique métier : quantité de panier négative et commande d'un panier vide</h1>
+<ul>
+<li><strong>Risque</strong> : Manipulation du prix total de commande (quantités négatives) et passage de commande sans article  </li>
+<li><strong>CWE</strong> : CWE-840 (Métriques métier implémentées de manière insuffisamment robustes)  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A06 Insecure Design ; OWASP API Top 10 2023 — API6 Unrestricted Access to Sensitive Business Flows ; ASVS 5.0 — V2.3 Business Logic Security ; WSTG 4.2 — WSTG-BUSL-01, WSTG-BUSL-06</li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N — <strong>4.3 (Moyen)</strong>  </li>
+<li><strong>Statut</strong> : CONFIRMÉ  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/T12_quantite_negative.txt</code>, <code>audit/evidence/T12_commande_panier_vide.txt</code>, <code>audit/evidence/T12_verification_quantite.txt</code> (quantité <code>-5</code> acceptée et stockée ; commande de panier vide retournant <code>200</code>)</li>
+</ul>
+<h2 id="constat_17">Constat</h2>
+<ul>
+<li>L'ajout d'un article avec une quantité négative (<code>-5</code>) est accepté et stocké, ce qui peut réduire artificiellement le total d'une commande (défi « Payback Time » — commande avec prix total négatif).</li>
+<li>Le passage en commande d'un panier vide retourne <code>200 OK</code> (aucune règle métier n'exige au moins un article).</li>
+</ul>
+<h2 id="etapes-de-reproduction_15">Étapes de reproduction</h2>
+<ol>
+<li>Ajouter au panier un article avec <code>quantity: -5</code> → accepté, stocké.</li>
+<li>Passer la commande d'un panier vide → <code>200 OK</code>.</li>
+</ol>
+<h2 id="impact_17">Impact</h2>
+<p>Réduction frauduleuse du montant d'une commande ; commandes vides encombrant le système de traitement.</p>
+<h2 id="remediation_17">Remédiation</h2>
+<ul>
+<li>Valider les quantités (entier positif, borne supérieure par article et par utilisateur).</li>
+<li>Rejeter toute commande dont le panier est vide ou dont le total est inférieur à zéro.</li>
+</ul>
+<hr>
+<div class="page-break"></div>
+
+<h1 id="f19-code-de-reduction-previsible-hypothese-non-confirmee">F19 — Code de réduction prévisible (hypothèse non confirmée)</h1>
+<ul>
+<li><strong>Risque</strong> : Obtention de réductions non autorisées par prédiction du code de coupon — <strong>hypothèse non validée</strong>  </li>
+<li><strong>CWE</strong> : CWE-340 (Prévisibilité d'un numéro de sécurité) / CWE-639  </li>
+<li><strong>Référentiels</strong> : OWASP Top 10 2025 — A06 Insecure Design ; OWASP API Top 10 2023 — API6 Unrestricted Access to Sensitive Business Flows ; ASVS 5.0 — V2.3 Business Logic Security, V11.5 Random Values ; WSTG 4.2 — WSTG-BUSL-01  </li>
+<li><strong>CVSS v3.1</strong> : CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N — <strong>4.3 (Moyen — hypothèse)</strong>  </li>
+<li><strong>Statut</strong> : <strong>NON CONFIRMÉ</strong> — le code testé était incorrect (<code>404 Invalid coupon</code>) ; test à refaire avec <code>l}6D#hz3Tq</code>  </li>
+<li><strong>Preuves</strong> : <code>audit/evidence/R2_03_coupon_valide.txt</code>, <code>audit/evidence/R3_03_coupon_z85.txt</code>, <code>audit/evidence/T12_coupon_obsolete.txt</code></li>
+</ul>
+<h2 id="constat_18">Constat</h2>
+<p>L'endpoint <code>PUT /rest/basket/:id/coupon/&lt;code&gt;</code> existe et retourne <code>404 Invalid coupon</code> pour un code erroné. Les tests réalisés avec le code <code>l$G&lt;-hz3Tq</code> (ou <code>l$G%3C-hz3Tq</code>) ont tous été refusés :
+- <code>R2_03</code> : <code>PUT /rest/basket/7/coupon/l$G%3C-hz3Tq</code> → <code>404 Invalid coupon</code> ;
+- <code>R3_03</code> : le champ <code>coupon</code> du panier reste <code>null</code> ;
+- <code>T12_coupon_obsolete</code> : <code>WMNSDY2019</code> → <code>404</code>, comportement attendu.</p>
+<p><strong>L'hypothèse de prévisibilité n'est donc pas démontrée.</strong> Le code testé (<code>l$G&lt;-hz3Tq</code>) ne correspond pas à l'encodage Z85 de <code>DEC26-10</code> : le calcul de référence donne <strong><code>l}6D#hz3Tq</code></strong>. Le test a donc été réalisé avec un code invalide, ce qui explique le <code>404</code> ; il ne prouve ni la présence ni l'absence de la vulnérabilité. Aucun coupon valide n'a été appliqué ; le constat ne doit pas être compté parmi les vulnérabilités confirmées.</p>
+<h2 id="etapes-de-reproduction-a-finaliser_1">Étapes de reproduction (à finaliser)</h2>
+<ol>
+<li>Utiliser l'encodage Z85 de référence : <code>DEC26-10</code> → <code>l}6D#hz3Tq</code> (12 mois × quelques pourcentages forment un espace très réduit).</li>
+<li>Encoder URL correctement les caractères spéciaux (<code>}</code>, <code>#</code>) : <code>l%7D6D%23hz3Tq</code>.</li>
+<li>Sur un panier neuf, <code>PUT /rest/basket/&lt;id&gt;/coupon/l%7D6D%23hz3Tq</code> → vérifier <code>200</code> et le champ <code>coupon</code>/<code>discount</code>.</li>
+<li>Comparer avec un code aléatoire (témoin négatif) et vérifier si l'espace des codes est réellement prévisible.</li>
+<li>Capturer la requête, la réponse et l'état du panier ; re-tester ensuite avec le mois suivant pour confirmer la règle de génération.</li>
+</ol>
+<h2 id="impact_18">Impact</h2>
+<ul>
+<li><strong>Démontré</strong> : aucun (le code testé est refusé).</li>
+<li><strong>Potentiel</strong> : si un code prévisible est accepté, un client pourrait obtenir une réduction non consentie ; impact financier limité mais réel.</li>
+</ul>
+<h2 id="remediation_18">Remédiation</h2>
+<ul>
+<li>Générer les codes de coupon de manière aléatoire (CSPRNG) avec un espace suffisamment large.</li>
+<li>Stocker côté serveur la validité, l'usage unique et l'éligibilité ; ne pas déduire le code d'un motif temporel.</li>
+<li>Re-tester avant de qualifier le constat.</li>
+</ul>
+<hr>
+<p><em>Ce constat est une piste, pas une vulnérabilité confirmée. Il doit être présenté comme tel dans le rapport ou déplacé en annexe « tests non concluants ».</em></p>
+<div class="page-break"></div>
+
+<h1 id="f20-controles-negatifs-trace-et-xss-stocke-via-commentaires">F20 — Contrôles négatifs : TRACE et XSS stocké via commentaires</h1>
+<ul>
+<li><strong>Risque</strong> : Aucun — constats de non-vulnérabilité dans le périmètre testé  </li>
+<li><strong>Statut</strong> : NON VULNÉRABLE / CONTRÔLE NÉGATIF</li>
+</ul>
+<h2 id="trace-methode-http-trace">TRACE (méthode HTTP TRACE)</h2>
+<p><strong>Référentiels</strong> : OWASP WSTG 4.2 — WSTG-CONF-06 (méthode TRACE)
+<strong>Preuves</strong> : <code>audit/evidence/R3_08_trace.txt</code><br>
+<strong>Constat</strong> : <code>TRACE /</code> retourne <code>200</code> avec la page d'accueil de l'application (redirection SPA), sans refléter les en-têtes de la requête. La méthode TRACE n'est pas implémentée de manière réflexive : pas de risque de vol de cookie via XST dans cette configuration.</p>
+<h2 id="xss-stocke-via-les-commentaires-post-apifeedbacks">XSS stocké via les commentaires (<code>POST /api/Feedbacks</code>)</h2>
+<p><strong>Référentiels</strong> : OWASP Top 10 2025 — A05 Injection (contrôle négatif) ; ASVS 5.0 — V1.2 Injection Prevention ; WSTG 4.2 — WSTG-INPV-01, WSTG-INPV-02
+<strong>Preuves</strong> : <code>audit/evidence/R2_02_stockage_commentaire_xss.txt</code><br>
+<strong>Constat</strong> : La publication d'un commentaire contenant <code>&lt;iframe src="javascript:alert(document.domain)"&gt;&lt;/iframe&gt;</code> est acceptée (<code>201</code>) mais le champ <code>comment</code> est stocké vide (<code>""</code>) : le contenu est neutralisé par le nettoyage HTML (<code>sanitize-html</code>) et le CAPTCHA. Le commentaire ne réapparaît pas dans la liste publique des commentaires. Aucun XSS stocké n'a été démontré par ce vecteur.</p>
+<h2 id="recommandation">Recommandation</h2>
+<p>Ces deux vecteurs doivent néanmoins être ré- testés manuellement dans le cadre du walkthrough utilisateur (Burp Repeater / Caido Replay), notamment sur d'autres surfaces de saisie (avis de produits, messages de réclamation, profil) où le nettoyage pourrait différer.</p>
+<hr>
+</body>
+</html>

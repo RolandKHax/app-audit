@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier théorique — audit web et API</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<section class="cover"><div class="kicker">Module Cybersécurité et audit de sécurité — Sujet I.1</div><h1>Dossier théorique</h1><div class="subtitle">Audit de sécurité des applications web et API avec Caido et Burp Suite</div><table class="meta"><tr><td>Auteur</td><td>[Nom Prénom]</td></tr><tr><td>Établissement</td><td>[Établissement / filière]</td></tr><tr><td>Version</td><td>1.0 — 10 décembre 2026</td></tr><tr><td>Cible d&#x27;application</td><td>OWASP Juice Shop v20.5.0</td></tr></table></section><h2 id="fiche-documentaire">Fiche documentaire</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auteur</strong></td>
+<td><code>[Nom Prénom]</code></td>
+</tr>
+<tr>
+<td><strong>Établissement</strong></td>
+<td><code>[Établissement / filière]</code></td>
+</tr>
+<tr>
+<td><strong>Encadrant</strong></td>
+<td><code>[Nom de l'encadrant]</code></td>
+</tr>
+<tr>
+<td><strong>Année</strong></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>1.0 — 10 décembre 2026</td>
+</tr>
+<tr>
+<td><strong>Cible d'application</strong></td>
+<td>OWASP Juice Shop v20.5.0 (laboratoire local)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="introduction">Introduction</h2>
+<p>La transformation numérique a fait de l'application web le point d'entrée principal de nombreuses organisations. Portails clients, API mobiles, back-offices, services de paiement : les surfaces exposées se multiplient, tandis que les équipes de développement doivent livrer toujours plus vite. Dans ce contexte, l'audit de sécurité applicative n'est plus une option : c'est une activité de contrôle, de réduction du risque et de confiance.</p>
+<p>Ce dossier théorique prépare et accompagne l'audit pratique réalisé sur <strong>OWASP Juice Shop v20.5.0</strong>. Il présente les concepts, les outils, les méthodologies et le cadre de gouvernance nécessaires pour comprendre la démarche. Il ne remplace pas le rapport d'audit (<code>rapport/rapport_audit.md</code>), qui contient les constats et les preuves ; il en fournit le socle intellectuel.</p>
+<p>Le fil conducteur est le suivant : <strong>un audit n'est pas une collection de vulnérabilités, c'est un processus de décision</strong>. Il faut délimiter un périmètre, choisir des référentiels, tester de manière reproductible, qualifier le risque, convaincre, corriger et vérifier. Caido et Burp Suite sont des instruments au service de ce processus ; ils ne le remplacent pas.</p>
+<hr>
+<h2 id="chapitre-1-enjeux-de-la-securite-applicative">Chapitre 1 — Enjeux de la sécurité applicative</h2>
+<h3 id="11-le-logiciel-comme-surface-dattaque">1.1 Le logiciel comme surface d'attaque</h3>
+<p>Une application web moderne est un assemblage de composants : navigateur, frontend JavaScript, API, serveur applicatif, base de données, services tiers, conteneurs, chaîne CI/CD. Chaque composant peut introduire une faiblesse :</p>
+<ul>
+<li><strong>frontend</strong> : XSS, dépendances compromises, stockage de jetons dans <code>localStorage</code> ;</li>
+<li><strong>API</strong> : BOLA/BFLA, mass assignment, absence de validation, rate-limiting insuffisant ;</li>
+<li><strong>serveur</strong> : injection SQL, XXE, SSRF, erreurs détaillées, mauvaises configurations ;</li>
+<li><strong>données</strong> : secrets en clair, hachages faibles, sauvegardes exposées ;</li>
+<li><strong>chaîne de livraison</strong> : dépendances vulnérables, artefacts non signés, secrets dans le code.</li>
+</ul>
+<p>L'OWASP Top 10:2025 reflète cette diversité : contrôle d'accès, configuration, chaîne d'approvisionnement, cryptographie, injection, conception, authentification, intégrité, journalisation, gestion des exceptions.</p>
+<h3 id="12-cout-et-impact-des-violations">1.2 Coût et impact des violations</h3>
+<p>Une violation de sécurité a plusieurs coûts :</p>
+<ul>
+<li><strong>coût direct</strong> : investigation, notification, remédiation, interruption de service ;</li>
+<li><strong>coût réglementaire</strong> : sanctions RGPD, obligations sectorielles (PCI DSS, NIS2, DORA) ;</li>
+<li><strong>coût de réputation</strong> : perte de confiance, attrition client, couverture médiatique ;</li>
+<li><strong>coût juridique</strong> : contentieux, responsabilité des dirigeants ;</li>
+<li><strong>coût stratégique</strong> : retard de mise sur le marché, perte d'avantages concurrentiels.</li>
+</ul>
+<p>Les violations par <strong>injection</strong> et <strong>contrôle d'accès</strong> restent parmi les plus fréquentes et les plus coûteuses. Elles sont souvent exploitables sans authentification (F01) ou avec un simple compte client (F05).</p>
+<h3 id="13-pourquoi-auditer">1.3 Pourquoi auditer ?</h3>
+<p>L'audit poursuit plusieurs finalités complémentaires :</p>
+<ol>
+<li><strong>Évaluer</strong> : identifier les faiblesses réelles, pas seulement les alertes d'un scanner.</li>
+<li><strong>Prioriser</strong> : distinguer le critique exploitable du bruit de fond.</li>
+<li><strong>Prouver</strong> : documenter les constats avec des preuves reproductibles.</li>
+<li><strong>Corriger</strong> : proposer des mesures adaptées au contexte.</li>
+<li><strong>Vérifier</strong> : re-tester après correction.</li>
+<li><strong>Gouverner</strong> : alimenter les comités des risques, la conformité et la direction.</li>
+</ol>
+<h3 id="14-audit-pentest-assessment">1.4 Audit, pentest, assessment</h3>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Objectif</th>
+<th>Profondeur</th>
+<th>Livrable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audit</strong></td>
+<td>Vérifier la conformité à un référentiel et l'efficacité des contrôles</td>
+<td>Large, souvent documentaire + technique</td>
+<td>Rapport d'audit, grille de conformité</td>
+</tr>
+<tr>
+<td><strong>Pentest</strong></td>
+<td>Simuler une attaque réelle pour mesurer l'exploitabilité</td>
+<td>Profond, orienté scénario d'attaque</td>
+<td>Rapport de pentest, preuves d'exploitation</td>
+</tr>
+<tr>
+<td><strong>Assessment</strong></td>
+<td>Évaluer le niveau de sécurité sans nécessairement exploiter</td>
+<td>Variable</td>
+<td>Score de maturité, recommandations</td>
+</tr>
+<tr>
+<td><strong>Bug bounty</strong></td>
+<td>Détection continue par des chercheurs externes</td>
+<td>Variable, périmètre défini</td>
+<td>Rapports de vulnérabilités</td>
+</tr>
+</tbody>
+</table>
+<p>Dans ce projet, l'activité est un <strong>audit technique avec composante pentest</strong> : les vulnérabilités sont reproduites et exploitées dans un laboratoire, mais le livrable est structuré comme un audit (périmètre, référentiels, conformité, plan de remédiation).</p>
+<hr>
+<h2 id="chapitre-2-concepts-fondamentaux">Chapitre 2 — Concepts fondamentaux</h2>
+<h3 id="21-actifs-menaces-vulnerabilites-risques">2.1 Actifs, menaces, vulnérabilités, risques</h3>
+<ul>
+<li><strong>Actif</strong> : ce qui a de la valeur (données clients, disponibilité du service, réputation, propriété intellectuelle).</li>
+<li><strong>Menace</strong> : ce qui peut nuire (attaquant externe, insider, malware, erreur humaine).</li>
+<li><strong>Vulnérabilité</strong> : une faiblesse exploitable (injection SQL, contrôle d'accès manquant).</li>
+<li><strong>Risque</strong> : la combinaison d'une menace, d'une vulnérabilité et d'un impact. Le risque se mesure souvent par <code>Risque = Probabilité × Impact</code>.</li>
+</ul>
+<p>Un constat technique n'est pas un risque en soi. Une injection SQL critique sur un service interne non exposé n'a pas le même risque qu'une injection sur un portail public. L'auditeur doit replacer chaque constat dans son contexte métier.</p>
+<h3 id="22-modele-de-menace">2.2 Modèle de menace</h3>
+<p>Le modèle de menace répond à quatre questions :</p>
+<ol>
+<li><strong>Qu'est-ce qui est précieux ?</strong> (données, fonctions, disponibilité)</li>
+<li><strong>Qui pourrait l'attaquer ?</strong> (non authentifié, client, administrateur, insider)</li>
+<li><strong>Comment ?</strong> (surface, vecteur, technique)</li>
+<li><strong>Quel impact ?</strong> (confidentialité, intégrité, disponibilité, conformité)</li>
+</ol>
+<p>Pour Juice Shop, le modèle est simple : l'application est publique, les comptes clients sont autonomes, l'administrateur dispose de fonctions sensibles. Les attaquants pertinents sont le <strong>non authentifié</strong> (F01, F03, F12), le <strong>client authentifié</strong> (F05, F06, F10) et l'<strong>insider</strong> (F17).</p>
+<h3 id="23-familles-de-tests">2.3 Familles de tests</h3>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Principe</th>
+<th>Forces</th>
+<th>Limites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SAST</strong></td>
+<td>Analyse statique du code</td>
+<td>Détection précoce, couverture du code</td>
+<td>Faux positifs, ne voit pas l'exécution</td>
+</tr>
+<tr>
+<td><strong>SCA</strong></td>
+<td>Analyse des dépendances</td>
+<td>Détecte les composants vulnérables</td>
+<td>Ne voit pas la logique métier</td>
+</tr>
+<tr>
+<td><strong>DAST</strong></td>
+<td>Analyse dynamique de l'application en exécution</td>
+<td>Voit le comportement réel</td>
+<td>Couverture limitée, faux positifs</td>
+</tr>
+<tr>
+<td><strong>IAST</strong></td>
+<td>Instrumentation à l'exécution</td>
+<td>Précision, contexte</td>
+<td>Nécessite l'instrumentation</td>
+</tr>
+<tr>
+<td><strong>Tests manuels</strong></td>
+<td>Raisonnement de l'auditeur</td>
+<td>Logique métier, chaînes d'attaque</td>
+<td>Coût, dépend de l'expertise</td>
+</tr>
+<tr>
+<td><strong>Revue de configuration</strong></td>
+<td>Vérification des paramètres</td>
+<td>Rapide, efficace</td>
+<td>Ne couvre pas le code</td>
+</tr>
+</tbody>
+</table>
+<p>Un audit mature combine plusieurs familles. Le projet se concentre sur le <strong>DAST manuel</strong> et des <strong>scripts reproductibles</strong>, avec une revue de configuration.</p>
+<h3 id="24-boite-noire-grise-blanche">2.4 Boîte noire, grise, blanche</h3>
+<ul>
+<li><strong>Boîte noire</strong> : l'auditeur ne connaît pas l'application ; il explore comme un attaquant.</li>
+<li><strong>Boîte grise</strong> : il dispose d'informations partielles (comptes, documentation, architecture).</li>
+<li><strong>Boîte blanche</strong> : il a accès au code, aux schémas, aux secrets de test.</li>
+</ul>
+<p>Le projet est en <strong>boîte grise</strong> : les comptes de test et l'architecture sont connus, mais le code de production n'est pas audité ligne par ligne. Ce choix équilibre réalisme et efficacité.</p>
+<h3 id="25-defense-en-profondeur">2.5 Défense en profondeur</h3>
+<p>La défense en profondeur empile plusieurs contrôles indépendants :</p>
+<ol>
+<li><strong>Validation</strong> des entrées ;</li>
+<li><strong>Paramétrage</strong> des requêtes ;</li>
+<li><strong>Encodage</strong> des sorties ;</li>
+<li><strong>Autorisation</strong> objet et fonctionnelle ;</li>
+<li><strong>Authentification</strong> forte ;</li>
+<li><strong>Session</strong> courte et révocable ;</li>
+<li><strong>Configuration</strong> durcie ;</li>
+<li><strong>Journalisation</strong> et alerting ;</li>
+<li><strong>Tests</strong> continus.</li>
+</ol>
+<p>Un seul contrôle ne suffit pas. Par exemple, F01 est une injection SQL ; même avec des requêtes paramétrées, il faut aussi limiter les privilèges de la base, journaliser les erreurs et tester la non-régression.</p>
+<h3 id="26-principe-du-moindre-privilege">2.6 Principe du moindre privilège</h3>
+<p>Chaque composant doit disposer du minimum de droits nécessaires :</p>
+<ul>
+<li>le compte de base de données ne doit pas être <code>root</code> ;</li>
+<li>le processus applicatif ne doit pas lire <code>/etc/passwd</code> (F10) ;</li>
+<li>un client ne doit pas lire l'annuaire (F05) ;</li>
+<li>un jeton ne doit pas contenir de secrets (F03) ;</li>
+<li>un endpoint de debug ne doit pas être exposé (F17).</li>
+</ul>
+<h3 id="27-surface-dattaque-et-surface-exposee">2.7 Surface d'attaque et surface exposée</h3>
+<p>La <strong>surface d'attaque</strong> est l'ensemble des points d'entrée exploitables. La <strong>surface exposée</strong> est ce qui est réellement accessible depuis Internet. Un endpoint de debug accessible publiquement (F17) augmente la surface exposée ; un endpoint interne non routé peut rester une surface d'attaque latente.</p>
+<hr>
+<h2 id="chapitre-3-fondamentaux-http-web-et-api">Chapitre 3 — Fondamentaux HTTP, web et API</h2>
+<p>Un auditeur qui ne maîtrise pas le protocole ne peut pas interpréter ce que le proxy lui montre. Ce chapitre fixe les notions indispensables pour lire une requête, comprendre une API et reconnaître les mécanismes d'authentification.</p>
+<h3 id="31-le-dialogue-http">3.1 Le dialogue HTTP</h3>
+<p>Une transaction HTTP se compose d'une requête et d'une réponse. La requête contient une méthode, un chemin, une version, des en-têtes et parfois un corps :</p>
+<pre><code class="language-http">POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Content-Length: 42
+
+{&quot;email&quot;:&quot;user@example.com&quot;,&quot;password&quot;:&quot;secret&quot;}
+</code></pre>
+<p>La réponse contient un statut, des en-têtes et un corps :</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{&quot;authentication&quot;:{&quot;token&quot;:&quot;eyJ...&quot;}}
+</code></pre>
+<p>Les méthodes ont une sémantique :</p>
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Usage</th>
+<th>Sûre ?</th>
+<th>Idempotente ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Lire une ressource</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Créer une ressource, déclencher une action</td>
+<td>Non</td>
+<td>Non</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td>Remplacer une ressource</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td>Modifier partiellement</td>
+<td>Non</td>
+<td>Non (en général)</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Supprimer</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>HEAD</code></td>
+<td>Lire les en-têtes</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>OPTIONS</code></td>
+<td>Décrire les options de communication</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+</tbody>
+</table>
+<p>Cette sémantique n'est pas toujours respectée : Juice Shop utilise <code>POST /rest/user/login</code> pour authentifier et <code>PUT /rest/basket/:id/coupon/:code</code> pour appliquer un coupon. L'auditeur doit observer le comportement réel, pas seulement la méthode.</p>
+<p>Les codes de statut se lisent par famille :</p>
+<ul>
+<li><strong>2xx</strong> : succès (<code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code>) ;</li>
+<li><strong>3xx</strong> : redirection (<code>301</code>, <code>302</code>, <code>304</code>) ;</li>
+<li><strong>4xx</strong> : erreur du client (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>410</code>, <code>429</code>) ;</li>
+<li><strong>5xx</strong> : erreur du serveur (<code>500</code>, <code>502</code>, <code>503</code>).</li>
+</ul>
+<p>Une erreur <code>401</code> signifie « non authentifié » ; <code>403</code>, « authentifié mais interdit ». Confondre les deux masque souvent un défaut d'autorisation. De même, un <code>500</code> n'est pas une preuve d'exploitation : c'est un signal à investiguer.</p>
+<h3 id="32-rest-et-api-json">3.2 REST et API JSON</h3>
+<p>Une API REST expose des ressources identifiées par des URI et manipulées par les méthodes HTTP. Elle est en général sans état : chaque requête porte ses propres informations d'authentification. Les échanges se font souvent en JSON.</p>
+<p>Juice Shop expose deux familles de routes :</p>
+<ul>
+<li><code>/rest/...</code> : routes historiques, parfois orientées action (<code>/rest/user/login</code>, <code>/rest/user/reset-password</code>) ;</li>
+<li><code>/api/...</code> : routes orientées ressource (<code>/api/Users</code>, <code>/api/BasketItems</code>, <code>/api/Feedbacks</code>).</li>
+</ul>
+<p>Cette dualité est intéressante pour l'audit : les deux familles ne partagent pas toujours les mêmes contrôles. Une autorisation peut être correcte sur <code>/rest/basket/:id</code> et absente sur <code>/api/BasketItems/:id</code>, ou inversement.</p>
+<p>Une API bien conçue documente ses ressources, ses schémas et ses codes d'erreur (OpenAPI, JSON Schema). Une documentation exposée sans authentification (<code>/api-docs</code>) devient une aide à l'attaquant : elle révèle les routes, les paramètres et les modèles de données.</p>
+<h3 id="33-authentification-et-autorisation">3.3 Authentification et autorisation</h3>
+<p>L'<strong>authentification</strong> répond à « qui êtes-vous ? ». L'<strong>autorisation</strong> répond à « avez-vous le droit de faire cela ? ». Les deux sont souvent confondues dans le code :</p>
+<ul>
+<li>vérifier qu'un jeton est valide, c'est de l'authentification ;</li>
+<li>vérifier que l'objet demandé appartient à l'utilisateur, c'est de l'autorisation.</li>
+</ul>
+<p>Les facteurs d'authentification sont classés en trois catégories :</p>
+<ol>
+<li><strong>connaissance</strong> : mot de passe, code PIN, réponse à une question ;</li>
+<li><strong>possession</strong> : téléphone, clé matérielle, application TOTP ;</li>
+<li><strong>inhérence</strong> : biométrie.</li>
+</ol>
+<p>Le MFA combine au moins deux catégories. Une question de sécurité seule est un facteur de connaissance faible : elle est souvent publique ou devinable. C'est précisément le défaut de F12.</p>
+<p>Les sessions peuvent être :</p>
+<ul>
+<li><strong>stateful</strong> : identifiant de session stocké côté serveur, cookie côté client ;</li>
+<li><strong>stateless</strong> : jeton signé (JWT) contenant les informations, vérifié à chaque requête.</li>
+</ul>
+<p>Le modèle stateless simplifie la montée en charge mais complique la révocation : un JWT reste valide jusqu'à son expiration, sauf mise en place d'une liste de révocation ou de jetons courts. C'est le problème de F04.</p>
+<h3 id="34-json-web-token-jwt">3.4 JSON Web Token (JWT)</h3>
+<p>Un JWT est composé de trois segments encodés en base64url et séparés par des points :</p>
+<pre><code class="language-text">header.payload.signature
+</code></pre>
+<ul>
+<li><strong>header</strong> : algorithme (<code>alg</code>) et type (<code>typ</code>) ;</li>
+<li><strong>payload</strong> : claims (<code>sub</code>, <code>iat</code>, <code>exp</code>, <code>role</code>, données applicatives) ;</li>
+<li><strong>signature</strong> : garantie d'intégrité, calculée avec une clé.</li>
+</ul>
+<p>Exemple de payload Juice Shop :</p>
+<pre><code class="language-json">{&quot;data&quot;:{&quot;id&quot;:1,&quot;email&quot;:&quot;admin@juice-sh.op&quot;,&quot;role&quot;:&quot;admin&quot;},&quot;iat&quot;:1733200000,&quot;exp&quot;:1733210000}
+</code></pre>
+<p>Les vulnérabilités JWT classiques sont :</p>
+<table>
+<thead>
+<tr>
+<th>Vulnérabilité</th>
+<th>Mécanisme</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alg=none</code></td>
+<td>Le serveur accepte un jeton non signé</td>
+<td>F03</td>
+</tr>
+<tr>
+<td>Clé faible</td>
+<td>La clé HMAC est devinable</td>
+<td>Cassage hors ligne</td>
+</tr>
+<tr>
+<td>Confusion d'algorithme</td>
+<td>Le serveur accepte RS256 puis HS256 avec la clé publique</td>
+<td>Usurpation</td>
+</tr>
+<tr>
+<td>Absence d'<code>exp</code></td>
+<td>Le jeton n'expire jamais</td>
+<td>Session éternelle</td>
+</tr>
+<tr>
+<td>Données sensibles</td>
+<td>Le payload contient un hash, un secret</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Absence de révocation</td>
+<td>Le jeton reste valide après logout</td>
+<td>F04</td>
+</tr>
+</tbody>
+</table>
+<p>Un JWT n'est <strong>pas</strong> chiffré : son payload est lisible par quiconque intercepte le jeton. Il ne faut donc jamais y placer de secret, de mot de passe ou de donnée personnelle inutile.</p>
+<h3 id="35-cookies-same-origin-et-cors">3.5 Cookies, same-origin et CORS</h3>
+<p>Le navigateur applique la <strong>same-origin policy</strong> : un script chargé depuis <code>https://app.example</code> ne peut pas lire arbitrairement les réponses d'une autre origine (<code>https://api.example</code>, <code>http://localhost:3000</code>). Une origine est définie par le schéma, l'hôte et le port.</p>
+<p>Le <strong>CORS</strong> (Cross-Origin Resource Sharing) permet d'assouplir cette règle. Le serveur renvoie des en-têtes comme :</p>
+<pre><code class="language-http">Access-Control-Allow-Origin: https://app.example
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, PUT
+</code></pre>
+<p>Un <code>Access-Control-Allow-Origin: *</code> autorise toutes les origines. Sans <code>Allow-Credentials</code>, le navigateur n'envoie pas les cookies ; avec <code>Allow-Credentials: true</code>, le wildcard est interdit par la spécification. Un wildcard reste une mauvaise pratique : il élargit inutilement la surface et peut exposer des données si l'API utilise un autre mécanisme d'authentification (jeton en en-tête, par exemple).</p>
+<p>Les cookies de session doivent être marqués <code>HttpOnly</code>, <code>Secure</code> et <code>SameSite</code>. Un cookie sans <code>HttpOnly</code> est lisible par un XSS ; un cookie sans <code>Secure</code> peut fuiter sur HTTP ; un cookie sans <code>SameSite</code> est exposé aux requêtes cross-site.</p>
+<h3 id="36-spa-et-surface-dattaque">3.6 SPA et surface d'attaque</h3>
+<p>Juice Shop est une <strong>single-page application</strong> Angular. Le navigateur charge une application JavaScript qui appelle l'API en arrière-plan. Cette architecture a des conséquences pour l'audit :</p>
+<ul>
+<li>les routes de l'API sont visibles dans les outils de développement et dans l'historique du proxy ;</li>
+<li>les jetons sont souvent stockés dans <code>localStorage</code> ou un cookie, avec des risques différents ;</li>
+<li>les fichiers JavaScript peuvent contenir des routes, des clés ou des commentaires ;</li>
+<li>les source maps, si elles sont exposées, révèlent le code source ;</li>
+<li>la validation côté client ne protège rien : elle doit être reproduite côté serveur.</li>
+</ul>
+<p>L'auditeur doit donc combiner l'exploration de l'interface, l'historique du proxy et la lecture des fichiers statiques. Le proxy reste l'outil central : il montre ce que l'interface envoie réellement, au-delà de ce que l'écran affiche.</p>
+<hr>
+<h2 id="chapitre-4-le-proxy-dinterception">Chapitre 4 — Le proxy d'interception</h2>
+<h3 id="31-principe">3.1 Principe</h3>
+<p>Un proxy d'interception s'intercale entre le navigateur et le serveur :</p>
+<pre><code class="language-text">Navigateur  ──►  Proxy (Burp / Caido)  ──►  Serveur
+     ▲                    │                    │
+     └────────────────────┴────────────────────┘
+</code></pre>
+<p>Il permet de :</p>
+<ul>
+<li><strong>voir</strong> les requêtes et réponses HTTP(S) ;</li>
+<li><strong>intercepter</strong> et modifier avant envoi ;</li>
+<li><strong>rejouer</strong> une requête avec des variantes ;</li>
+<li><strong>automatiser</strong> des tests (Intruder, Automate, Workflows) ;</li>
+<li><strong>comparer</strong> des réponses ;</li>
+<li><strong>documenter</strong> les constats.</li>
+</ul>
+<h3 id="32-https-et-autorite-de-certification">3.2 HTTPS et autorité de certification</h3>
+<p>Pour intercepter HTTPS, le proxy génère des certificats à la volée. Le navigateur doit faire confiance à l'autorité de certification (CA) du proxy :</p>
+<ol>
+<li>exporter la CA du proxy ;</li>
+<li>l'importer dans le magasin de certificats du navigateur ou du système ;</li>
+<li>vérifier que le cadenas reste valide.</li>
+</ol>
+<p>Cette opération a des implications de sécurité : la CA du proxy permet de déchiffrer le trafic. Elle doit être protégée, installée dans un profil dédié et retirée après la mission.</p>
+<h3 id="33-interception-rejeu-automatisation">3.3 Interception, rejeu, automatisation</h3>
+<ul>
+<li><strong>Interception</strong> : modifier une requête en temps réel (ex. changer un <code>role</code>, un <code>id</code>, un prix).</li>
+<li><strong>Rejeu</strong> : envoyer la même requête plusieurs fois avec des variantes (Repeater, Replay).</li>
+<li><strong>Automatisation</strong> : générer des variantes massives (Intruder, Automate) ou des workflows conditionnels.</li>
+<li><strong>Comparaison</strong> : identifier les différences de réponse (taille, statut, contenu).</li>
+</ul>
+<h3 id="34-risques-et-bonnes-pratiques">3.4 Risques et bonnes pratiques</h3>
+<ul>
+<li><strong>Confidentialité</strong> : le proxy voit tout le trafic, y compris les jetons et les données personnelles. Il faut le dédier au test, chiffrer les projets, limiter la conservation.</li>
+<li><strong>Intégrité</strong> : ne pas modifier les données de production sans autorisation.</li>
+<li><strong>Traçabilité</strong> : horodater les requêtes, conserver les preuves, anonymiser les captures.</li>
+<li><strong>Isolation</strong> : utiliser un navigateur et un profil dédiés, jamais le profil personnel.</li>
+</ul>
+<hr>
+<h2 id="chapitre-5-caido">Chapitre 5 — Caido</h2>
+<h3 id="41-positionnement">4.1 Positionnement</h3>
+<p><strong>Caido</strong> est une boîte à outils d'audit web moderne, écrite en <strong>Rust</strong>, avec une <strong>interface web</strong>. Elle se positionne comme une alternative légère et rapide à Burp Suite pour les tests manuels. Son interface est plus récente, plus fluide, et son modèle économique est plus accessible aux étudiants.</p>
+<h3 id="42-architecture">4.2 Architecture</h3>
+<ul>
+<li><strong>Serveur</strong> : <code>caido-cli</code> ou application desktop Electron qui embarque le serveur.</li>
+<li><strong>Interface web</strong> : accessible par défaut sur <code>http://127.0.0.1:8080</code>.</li>
+<li><strong>Déploiement distant</strong> : possible sur un serveur, avec accès par tunnel SSH.</li>
+<li><strong>Stockage</strong> : projets, collections, historique.</li>
+</ul>
+<h3 id="43-modules">4.3 Modules</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTP/WS History</strong></td>
+<td>Historique du trafic proxifié</td>
+</tr>
+<tr>
+<td><strong>Intercept</strong></td>
+<td>Interception et modification avant envoi</td>
+</tr>
+<tr>
+<td><strong>Replay</strong></td>
+<td>Rejeu de requêtes modifiées, avec collections</td>
+</tr>
+<tr>
+<td><strong>Automate</strong></td>
+<td>Envoi massif de variantes (fuzzing, énumération)</td>
+</tr>
+<tr>
+<td><strong>Workflows</strong></td>
+<td>Automatisation par nœuds (passifs, conversion, JavaScript)</td>
+</tr>
+<tr>
+<td><strong>Findings</strong></td>
+<td>Documentation des constats (titre, description Markdown, déduplication)</td>
+</tr>
+<tr>
+<td><strong>Scope</strong></td>
+<td>Périmètre de test (in-scope / out-of-scope)</td>
+</tr>
+<tr>
+<td><strong>Sitemap</strong></td>
+<td>Arborescence des hôtes et chemins</td>
+</tr>
+<tr>
+<td><strong>Match &amp; Replace</strong></td>
+<td>Modification automatique à la volée</td>
+</tr>
+<tr>
+<td><strong>HTTPQL</strong></td>
+<td>Langage de requête pour filtrer le trafic</td>
+</tr>
+<tr>
+<td><strong>Plugins / Assistant IA</strong></td>
+<td>Extension et aide à l'analyse</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-offres">4.4 Offres</h3>
+<table>
+<thead>
+<tr>
+<th>Offre</th>
+<th>Contenu</th>
+<th>Public</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic (gratuit)</strong></td>
+<td>2 projets, 5 workflows, 5 presets de filtres, outils HTTP de base</td>
+<td>Découverte, petits projets</td>
+</tr>
+<tr>
+<td><strong>Pro</strong></td>
+<td>Projets/workflows/presets illimités, HTTPQL, Assistant IA</td>
+<td>Professionnels</td>
+</tr>
+<tr>
+<td><strong>Team / Enterprise</strong></td>
+<td>Gestion d'équipe, facturation centralisée, support</td>
+<td>Organisations</td>
+</tr>
+<tr>
+<td><strong>Student Plan</strong></td>
+<td>Pro offert 1 an sur justificatif</td>
+<td>Étudiants</td>
+</tr>
+</tbody>
+</table>
+<p>Les limites exactes évoluent ; il faut vérifier la page officielle au moment du projet.</p>
+<h3 id="45-avantages-et-limites">4.5 Avantages et limites</h3>
+<p><strong>Avantages</strong> :</p>
+<ul>
+<li>légèreté et rapidité (Rust) ;</li>
+<li>interface web moderne, accessible à distance ;</li>
+<li>Replay et Workflows puissants ;</li>
+<li>Findings natifs, utiles pour le rapport ;</li>
+<li>Student Plan généreux.</li>
+</ul>
+<p><strong>Limites</strong> :</p>
+<ul>
+<li>pas de scanner actif ni de crawler intégré par défaut (plugin Scanner moins avancé que Burp) ;</li>
+<li>le trafic généré par Replay/Automate/Workflows n'apparaît pas toujours dans l'historique ;</li>
+<li>l'offre Basic limite HTTPQL ;</li>
+<li>écosystème plus jeune que Burp.</li>
+</ul>
+<h3 id="46-utilisation-dans-le-projet">4.6 Utilisation dans le projet</h3>
+<p>Caido serait utilisé pour :</p>
+<ul>
+<li>intercepter et rejouer les requêtes F01, F03, F05, F06, F10, F12 ;</li>
+<li>consigner les constats dans <strong>Findings</strong> ;</li>
+<li>filtrer l'historique avec HTTPQL (si disponible) ;</li>
+<li>produire des captures GUI.</li>
+</ul>
+<hr>
+<h2 id="chapitre-6-burp-suite">Chapitre 6 — Burp Suite</h2>
+<h3 id="51-positionnement">5.1 Positionnement</h3>
+<p><strong>Burp Suite</strong> (PortSwigger) est la référence historique du test d'intrusion web. C'est une application desktop Java qui intègre un proxy et une collection d'outils. Son écosystème (BApp Store, Collaborator, Scanner) en fait un outil complet pour les audits professionnels.</p>
+<h3 id="52-architecture-et-outils">5.2 Architecture et outils</h3>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Rôle</th>
+<th>Community</th>
+<th>Professional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>Interception HTTP(S) et WebSockets, historique</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Repeater</strong></td>
+<td>Rejeu manuel de requêtes modifiées</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Intruder</strong></td>
+<td>Automatisation (brute force, fuzzing)</td>
+<td>Bridé</td>
+<td>Complet</td>
+</tr>
+<tr>
+<td><strong>Decoder</strong></td>
+<td>Encodage/décodage</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Comparer</strong></td>
+<td>Comparaison de réponses</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Sequencer</strong></td>
+<td>Analyse de la qualité aléatoire des jetons</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Target</strong></td>
+<td>Arborescence et périmètre</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Scanner</strong></td>
+<td>Audit actif et passif</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Collaborator</strong></td>
+<td>Détection hors bande (OAST)</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Extensions</strong></td>
+<td>BApp Store</td>
+<td>Limitées</td>
+<td>Complet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-editions">5.3 Éditions</h3>
+<ul>
+<li><strong>Community</strong> : gratuit, outils manuels, projets temporaires, pas de scanner ni de Collaborator.</li>
+<li><strong>Professional</strong> : abonnement annuel, scanner, crawler, Collaborator, projets enregistrés, extensions.</li>
+<li><strong>Enterprise / DAST</strong> : scans automatisés, intégration CI/CD, gestion d'équipe.</li>
+</ul>
+<h3 id="54-avantages-et-limites">5.4 Avantages et limites</h3>
+<p><strong>Avantages</strong> :</p>
+<ul>
+<li>écosystème le plus riche et le plus documenté ;</li>
+<li>Repeater et Intruder matures ;</li>
+<li>Scanner et Collaborator en Professional ;</li>
+<li>extensions BApp ;</li>
+<li>référence du marché, compétences transférables.</li>
+</ul>
+<p><strong>Limites</strong> :</p>
+<ul>
+<li>Community limité (pas de scanner, pas de Collaborator, pas de sauvegarde de projet) ;</li>
+<li>plus lourd (Java) ;</li>
+<li>coût de Professional ;</li>
+<li>interface dense pour les débutants.</li>
+</ul>
+<h3 id="55-utilisation-dans-le-projet">5.5 Utilisation dans le projet</h3>
+<p>Burp Community est utilisé pour :</p>
+<ul>
+<li>intercepter et rejouer les requêtes ;</li>
+<li>construire et décoder les JWT (Decoder) ;</li>
+<li>comparer les réponses ;</li>
+<li>produire les captures GUI.</li>
+</ul>
+<p>Pour F11, l'absence de Collaborator en Community est une limite ; un listener local ou Caido peut compenser.</p>
+<hr>
+<h2 id="chapitre-7-comparaison-et-complementarite">Chapitre 7 — Comparaison et complémentarité</h2>
+<h3 id="61-tableau-comparatif">6.1 Tableau comparatif</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Caido</th>
+<th>Burp Community</th>
+<th>Burp Professional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coût</td>
+<td>Basic gratuit ; Student Plan Pro 1 an</td>
+<td>Gratuit</td>
+<td>Abonnement annuel</td>
+</tr>
+<tr>
+<td>Proxy HTTP(S)/WS</td>
+<td>Oui</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>Rejeu</td>
+<td>Replay</td>
+<td>Repeater</td>
+<td>Repeater</td>
+</tr>
+<tr>
+<td>Automatisation</td>
+<td>Automate + Workflows</td>
+<td>Intruder bridé</td>
+<td>Intruder complet</td>
+</tr>
+<tr>
+<td>Scanner</td>
+<td>Plugin</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>Crawler</td>
+<td>Plugin</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>OAST</td>
+<td>Non natif</td>
+<td>Non</td>
+<td>Collaborator</td>
+</tr>
+<tr>
+<td>Filtrage</td>
+<td>HTTPQL (Pro)</td>
+<td>Filtres de base</td>
+<td>Filtres + recherche</td>
+</tr>
+<tr>
+<td>Sauvegarde projet</td>
+<td>Oui (selon offre)</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>Extensions</td>
+<td>Store de plugins</td>
+<td>Limitées</td>
+<td>BApp Store</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Web, moderne</td>
+<td>Desktop, dense</td>
+<td>Desktop</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Très légère (Rust)</td>
+<td>Plus lourde (Java)</td>
+<td>Plus lourde</td>
+</tr>
+<tr>
+<td>Collaboration</td>
+<td>Instances partagées</td>
+<td>Non</td>
+<td>Non</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-quand-utiliser-lun-ou-lautre">6.2 Quand utiliser l'un ou l'autre ?</h3>
+<ul>
+<li><strong>Caido</strong> : tests manuels rapides, environnement léger, travail à distance, automatisation visuelle, budget limité.</li>
+<li><strong>Burp</strong> : audits professionnels complets, besoin de scanner/Collaborator, extensions, habitudes de l'industrie.</li>
+<li><strong>Les deux</strong> : complémentarité. Caido pour l'exploration et les workflows ; Burp pour le scanner et les preuves GUI.</li>
+</ul>
+<h3 id="63-scenario-retenu-dans-le-projet">6.3 Scénario retenu dans le projet</h3>
+<ol>
+<li><strong>Reconnaissance</strong> : navigation avec proxy Burp ou Caido, construction de la site map.</li>
+<li><strong>Tests manuels</strong> : Repeater/Replay pour F01, F03, F05, F06, F10, F12.</li>
+<li><strong>Automatisation</strong> : scripts Python pour la reproductibilité ; Caido Workflows pour des variantes.</li>
+<li><strong>Preuves</strong> : fichiers HTTP bruts + captures GUI.</li>
+<li><strong>Rapport</strong> : Findings Caido / issues Burp, puis consolidation Markdown.</li>
+</ol>
+<h3 id="64-ce-que-le-projet-demontre">6.4 Ce que le projet démontre</h3>
+<p>Le projet ne cherche pas à opposer les outils. Il démontre :</p>
+<ul>
+<li>la <strong>complémentarité</strong> entre un outil mature (Burp) et un outil moderne (Caido) ;</li>
+<li>la <strong>nécessité du manuel</strong> : les scanners ne trouvent pas la logique métier (F18) ni les chaînes d'attaque (F01 → F05) ;</li>
+<li>l'<strong>importance de la preuve</strong> : une requête reproductible vaut mieux qu'une alerte ;</li>
+<li>la <strong>dimension méthodologique</strong> : WSTG, ASVS, Top 10, CVSS.</li>
+</ul>
+<hr>
+<h2 id="chapitre-8-methodologies-et-referentiels">Chapitre 8 — Méthodologies et référentiels</h2>
+<h3 id="71-ptes">7.1 PTES</h3>
+<p>Le <strong>Penetration Testing Execution Standard</strong> (PTES) structure un test en sept phases :</p>
+<ol>
+<li>pre-engagement interactions ;</li>
+<li>intelligence gathering ;</li>
+<li>threat modeling ;</li>
+<li>vulnerability analysis ;</li>
+<li>exploitation ;</li>
+<li>post-exploitation ;</li>
+<li>reporting.</li>
+</ol>
+<p>PTES est utile pour la planification et la relation client. Il est moins prescriptif que le WSTG sur les tests concrets.</p>
+<h3 id="72-nist-sp-800-115">7.2 NIST SP 800-115</h3>
+<p>Le NIST SP 800-115 (« Technical Guide to Information Security Testing and Assessment ») décrit :</p>
+<ul>
+<li>la planification ;</li>
+<li>la découverte ;</li>
+<li>l'attaque ;</li>
+<li>l'analyse post-test ;</li>
+<li>la production du rapport.</li>
+</ul>
+<p>Il met l'accent sur la <strong>méthodologie</strong> et la <strong>documentation</strong>, pas sur une liste de payloads.</p>
+<h3 id="73-owasp-wstg-42">7.3 OWASP WSTG 4.2</h3>
+<p>Le <strong>Web Security Testing Guide</strong> est la référence pour les tests manuels. Ses catégories principales :</p>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INFO</td>
+<td>Collecte d'informations, fingerprinting</td>
+</tr>
+<tr>
+<td>CONF</td>
+<td>Configuration, en-têtes, fichiers exposés</td>
+</tr>
+<tr>
+<td>IDNT</td>
+<td>Gestion des identités</td>
+</tr>
+<tr>
+<td>ATHN</td>
+<td>Authentification</td>
+</tr>
+<tr>
+<td>ATHZ</td>
+<td>Autorisation</td>
+</tr>
+<tr>
+<td>SESS</td>
+<td>Sessions</td>
+</tr>
+<tr>
+<td>INPV</td>
+<td>Validation des entrées (SQLi, XSS, XXE, SSRF)</td>
+</tr>
+<tr>
+<td>ERRH</td>
+<td>Gestion des erreurs</td>
+</tr>
+<tr>
+<td>CRYP</td>
+<td>Cryptographie</td>
+</tr>
+<tr>
+<td>BUSL</td>
+<td>Logique métier</td>
+</tr>
+<tr>
+<td>CLNT</td>
+<td>Tests côté client</td>
+</tr>
+<tr>
+<td>APIT</td>
+<td>Tests API</td>
+</tr>
+</tbody>
+</table>
+<p>Le WSTG fournit des <strong>objectifs</strong>, des <strong>techniques</strong> et des <strong>critères de validation</strong>. Il est la colonne vertébrale de la méthodologie du projet.</p>
+<h3 id="74-owasp-asvs-50">7.4 OWASP ASVS 5.0</h3>
+<p>L'<strong>Application Security Verification Standard</strong> définit des exigences vérifiables, organisées en chapitres. La version 5.0 (2025) comprend 17 chapitres, dont :</p>
+<ul>
+<li>V1 Encoding and Sanitization ;</li>
+<li>V2 Validation and Business Logic ;</li>
+<li>V3 Web Frontend Security ;</li>
+<li>V4 API and Web Service ;</li>
+<li>V5 File Handling ;</li>
+<li>V6 Authentication ;</li>
+<li>V7 Session Management ;</li>
+<li>V8 Authorization ;</li>
+<li>V9 Self-contained Tokens ;</li>
+<li>V10 OAuth and OIDC ;</li>
+<li>V11 Cryptography ;</li>
+<li>V12 Secure Communication ;</li>
+<li>V13 Configuration ;</li>
+<li>V14 Data Protection ;</li>
+<li>V15 Secure Coding and Architecture ;</li>
+<li>V16 Security Logging and Error Handling ;</li>
+<li>V17 WebRTC.</li>
+</ul>
+<p>L'ASVS permet de construire une <strong>grille de conformité</strong> et de choisir un niveau (L1, L2, L3). Dans le projet, les exigences ciblées sont principalement L1/L2.</p>
+<h3 id="75-owasp-top-102025">7.5 OWASP Top 10:2025</h3>
+<p>Le Top 10 est un document de <strong>sensibilisation et de classification</strong>, pas une méthodologie de test. Les catégories 2025 sont :</p>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Broken Access Control</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Security Misconfiguration</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Software Supply Chain Failures</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Cryptographic Failures</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Injection</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Insecure Design</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Authentication Failures</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Software and Data Integrity Failures</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Security Logging and Alerting Failures</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Mishandling of Exceptional Conditions</td>
+</tr>
+</tbody>
+</table>
+<p>Le Top 10 sert à <strong>communiquer</strong> avec la direction et à <strong>prioriser</strong> les familles de risques.</p>
+<h3 id="76-owasp-api-security-top-102023">7.6 OWASP API Security Top 10:2023</h3>
+<p>Les API ont des risques spécifiques :</p>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Description</th>
+<th>Exemple dans le projet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API1</td>
+<td>BOLA</td>
+<td>F05, F06</td>
+</tr>
+<tr>
+<td>API2</td>
+<td>Broken Authentication</td>
+<td>F01, F03, F04, F08, F09, F12, F13</td>
+</tr>
+<tr>
+<td>API3</td>
+<td>Broken Object Property Level Authorization</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>API4</td>
+<td>Unrestricted Resource Consumption</td>
+<td>F09</td>
+</tr>
+<tr>
+<td>API5</td>
+<td>BFLA</td>
+<td>F05</td>
+</tr>
+<tr>
+<td>API6</td>
+<td>Unrestricted Access to Sensitive Business Flows</td>
+<td>F18, F19</td>
+</tr>
+<tr>
+<td>API7</td>
+<td>SSRF</td>
+<td>F11</td>
+</tr>
+<tr>
+<td>API8</td>
+<td>Security Misconfiguration</td>
+<td>F14, F15, F16</td>
+</tr>
+<tr>
+<td>API9</td>
+<td>Improper Inventory Management</td>
+<td>F17</td>
+</tr>
+<tr>
+<td>API10</td>
+<td>Unsafe Consumption of APIs</td>
+<td>Non testé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="77-cvss-v31-et-v40">7.7 CVSS v3.1 et v4.0</h3>
+<p>Le <strong>CVSS</strong> (Common Vulnerability Scoring System) fournit un score de 0 à 10 et un vecteur. La version 3.1 est encore très utilisée ; la version 4.0 apporte des métriques plus fines (exploitabilité, impact sur les systèmes suivants, etc.).</p>
+<p>Les métriques de base v3.1 :</p>
+<ul>
+<li><strong>AV</strong> (Attack Vector) : Network, Adjacent, Local, Physical ;</li>
+<li><strong>AC</strong> (Attack Complexity) : Low, High ;</li>
+<li><strong>PR</strong> (Privileges Required) : None, Low, High ;</li>
+<li><strong>UI</strong> (User Interaction) : None, Required ;</li>
+<li><strong>S</strong> (Scope) : Unchanged, Changed ;</li>
+<li><strong>C/I/A</strong> (Confidentiality, Integrity, Availability) : None, Low, High.</li>
+</ul>
+<p>Le score est calculé par une formule officielle. Il ne remplace pas l'analyse d'impact métier : un score de 9.8 sur un lab n'a pas le même impact que sur un service de paiement.</p>
+<h3 id="78-isoiec-270012022">7.8 ISO/IEC 27001:2022</h3>
+<p>L'Annexe A de l'ISO 27001:2022 contient 93 contrôles, dont :</p>
+<ul>
+<li>A.8.8 Gestion des vulnérabilités techniques ;</li>
+<li>A.8.9 Gestion de configuration ;</li>
+<li>A.8.25 Cycle de développement sécurisé ;</li>
+<li>A.8.26 Exigences de sécurité applicative ;</li>
+<li>A.8.28 Codage sécurisé ;</li>
+<li>A.8.29 Tests de sécurité ;</li>
+<li>A.8.15 Journalisation ;</li>
+<li>A.8.16 Surveillance ;</li>
+<li>A.5.35 Revue indépendante.</li>
+</ul>
+<p>L'audit alimente le <strong>système de management de la sécurité de l'information</strong> (SMSI) : constats, risques, actions correctives, indicateurs.</p>
+<h3 id="79-rgpd-nis2-dora-pci-dss">7.9 RGPD, NIS2, DORA, PCI DSS</h3>
+<ul>
+<li><strong>RGPD</strong> : art. 25 (protection dès la conception), art. 32 (sécurité et tests d'efficacité), art. 33-34 (notification des violations), art. 35 (AIPD).</li>
+<li><strong>NIS2</strong> : gestion des risques, sécurité de la chaîne d'approvisionnement, tests de résilience.</li>
+<li><strong>DORA</strong> : résilience opérationnelle numérique, tests de pénétration, gestion des tiers.</li>
+<li><strong>PCI DSS v4.0.1</strong> : exigence 6 (développement sécurisé), exigence 11.3 (tests d'intrusion), exigence 8 (authentification).</li>
+</ul>
+<p>L'audit technique est une <strong>preuve</strong> au service de ces obligations, pas une certification automatique.</p>
+<hr>
+<h2 id="chapitre-9-panorama-des-vulnerabilites-web">Chapitre 9 — Panorama des vulnérabilités web</h2>
+<p>Ce chapitre présente les familles de vulnérabilités rencontrées dans l'audit. Il ne remplace pas le WSTG, mais il donne à l'auditeur un cadre de raisonnement : quel est le mécanisme, comment le détecter, quel est l'impact, quelle est la parade.</p>
+<h3 id="91-injection">9.1 Injection</h3>
+<p>L'injection consiste à introduire des données dans un interpréteur (SQL, NoSQL, shell, LDAP, XML) de manière à modifier la commande prévue. Le défaut racine est toujours le même : <strong>mélange de code et de données</strong>.</p>
+<p><strong>SQL injection.</strong> Les variantes principales sont :</p>
+<ul>
+<li><strong>in-band</strong> : le résultat de l'injection est visible dans la réponse (UNION, erreur) ;</li>
+<li><strong>error-based</strong> : le message d'erreur contient des informations sur la requête ;</li>
+<li><strong>blind boolean</strong> : la réponse change selon une condition vraie ou fausse ;</li>
+<li><strong>blind time-based</strong> : la réponse est retardée selon une condition.</li>
+</ul>
+<p>Les parades sont :</p>
+<ol>
+<li>requêtes paramétrées (prepared statements) ;</li>
+<li>validation du type et du format des entrées ;</li>
+<li>moindre privilège du compte de base de données ;</li>
+<li>messages d'erreur génériques ;</li>
+<li>journalisation et alerting sur les schémas anormaux.</li>
+</ol>
+<p>Dans Juice Shop, F01 illustre une injection d'authentification : la charge <code>' OR 1=1--</code> neutralise la clause de mot de passe. F02 montre une injection dans la recherche : les erreurs SQL sont déclenchées, mais l'extraction UNION n'a pas été obtenue dans le temps imparti.</p>
+<p><strong>NoSQL injection.</strong> Avec MongoDB, une charge comme <code>{"$ne": null}</code> peut contourner un filtre si les objets sont passés directement. La parade est la validation de type et la construction explicite des filtres.</p>
+<p><strong>Injection de commandes.</strong> Lorsqu'une application concatène une entrée dans une commande shell, un <code>;</code>, <code>|</code> ou <code>$()</code> peut exécuter une commande arbitraire. La parade est d'éviter le shell, d'utiliser des API sûres et de valider les entrées.</p>
+<h3 id="92-cross-site-scripting-xss">9.2 Cross-Site Scripting (XSS)</h3>
+<p>Le XSS injecte du JavaScript dans une page vue par un autre utilisateur. Trois variantes :</p>
+<ul>
+<li><strong>réfléchi</strong> : la charge est renvoyée immédiatement par le serveur (paramètre d'URL) ;</li>
+<li><strong>stocké</strong> : la charge est enregistrée puis servie à d'autres utilisateurs (commentaire, profil) ;</li>
+<li><strong>DOM</strong> : le script lit une source non fiable (<code>location.hash</code>, <code>innerHTML</code>) et l'exécute côté client.</li>
+</ul>
+<p>Les impacts vont du vol de session à la défiguration, en passant par le keylogging et le phishing. Les parades sont l'encodage contextuel des sorties, la validation des entrées, une CSP restrictive et l'absence de <code>innerHTML</code> sur des données non fiables.</p>
+<p>Dans l'audit, F20 est un <strong>contrôle négatif</strong> : le commentaire contenant une charge XSS a été stocké vide (<code>comment: ""</code>). Cela ne signifie pas que toutes les surfaces sont protégées ; le test ne couvre qu'un vecteur.</p>
+<h3 id="93-xml-external-entity-xxe">9.3 XML External Entity (XXE)</h3>
+<p>Le XXE exploite un parseur XML qui résout les entités externes déclarées dans une DTD :</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;!DOCTYPE foo [ &lt;!ENTITY xxe SYSTEM &quot;file:///etc/passwd&quot;&gt; ]&gt;
+&lt;root&gt;&amp;xxe;&lt;/root&gt;
+</code></pre>
+<p>Si le parseur est mal configuré, l'entité est remplacée par le contenu du fichier, qui peut être reflété dans la réponse ou provoquer une requête réseau (SSRF via XXE). Les parades sont :</p>
+<ul>
+<li>désactiver les DTD et les entités externes ;</li>
+<li>utiliser un parseur durci (<code>defusedxml</code>, options équivalentes) ;</li>
+<li>privilégier JSON ;</li>
+<li>limiter les droits du processus ;</li>
+<li>supprimer les endpoints dépréciés.</li>
+</ul>
+<p>F10 illustre un XXE sur <code>/file-upload</code> : la réponse <code>410</code> contient le contenu de <code>/etc/passwd</code>. Le statut <code>410</code> ne protège pas : le parseur a déjà résolu l'entité.</p>
+<h3 id="94-server-side-request-forgery-ssrf">9.4 Server-Side Request Forgery (SSRF)</h3>
+<p>La SSRF force le serveur à effectuer une requête vers une destination choisie par l'attaquant. Les cibles typiques sont :</p>
+<ul>
+<li>les services internes (<code>127.0.0.1</code>, <code>10.0.0.0/8</code>, <code>169.254.169.254</code> pour les métadonnées cloud) ;</li>
+<li>les fichiers locaux via <code>file://</code> ;</li>
+<li>les services d'administration non exposés ;</li>
+<li>les endpoints de diagnostic.</li>
+</ul>
+<p>La détection repose souvent sur l'<strong>OAST</strong> (Out-of-band Application Security Testing) : un listener contrôlé reçoit la requête. Sans callback, le constat reste partiel.</p>
+<p>Les parades sont une allowlist de domaines, le blocage des adresses privées et des schémas non HTTP, la résolution DNS contrôlée, l'absence de redirections et un réseau segmenté. F11 est partiel : le vecteur est identifié, mais aucun callback n'a été observé.</p>
+<h3 id="95-controle-dacces">9.5 Contrôle d'accès</h3>
+<p>Le contrôle d'accès défaillant est la première catégorie de l'OWASP Top 10. Il prend plusieurs formes :</p>
+<ul>
+<li><strong>IDOR / BOLA</strong> (Broken Object Level Authorization) : l'utilisateur accède à un objet qui ne lui appartient pas en changeant son identifiant ;</li>
+<li><strong>BFLA</strong> (Broken Function Level Authorization) : l'utilisateur accède à une fonction réservée à un rôle supérieur ;</li>
+<li><strong>mass assignment</strong> : l'utilisateur modifie des champs protégés (<code>role</code>, <code>isActive</code>) ;</li>
+<li><strong>forced browsing</strong> : l'utilisateur devine une route non liée dans l'interface ;</li>
+<li><strong>élévation horizontale</strong> : accès aux données d'un pair ;</li>
+<li><strong>élévation verticale</strong> : accès aux fonctions d'administration.</li>
+</ul>
+<p>La méthode de test est systématique : construire une <strong>matrice d'autorisation</strong> avec les rôles et les objets, puis vérifier chaque cellule avec des sessions distinctes. Les parades sont l'autorisation côté serveur à chaque requête, la vérification de propriété, la liste blanche des champs et des tests automatisés A/B.</p>
+<p>F05 (BOLA + BFLA), F06 (BOLA écriture) et F07 (mass assignment) illustrent cette famille.</p>
+<h3 id="96-authentification-et-session">9.6 Authentification et session</h3>
+<p>Les défauts d'authentification couvrent :</p>
+<ul>
+<li>mots de passe faibles ou absents de liste de contrôle ;</li>
+<li>absence de rate-limiting (force brute, credential stuffing) ;</li>
+<li>réinitialisation par question de sécurité devinable ;</li>
+<li>divulgation de la question ou de l'existence d'un compte ;</li>
+<li>JWT non signé, mal vérifié ou non révocable ;</li>
+<li>session qui survit à la déconnexion.</li>
+</ul>
+<p>Les parades sont le MFA, les politiques de mot de passe, le rate-limiting adaptatif, les jetons de reset à usage unique, la notification à l'utilisateur et la révocation des sessions.</p>
+<p>F03, F04, F08, F09, F12 et F13 couvrent cette famille dans l'audit.</p>
+<h3 id="97-configuration">9.7 Configuration</h3>
+<p>Les erreurs de configuration sont fréquentes et souvent faciles à corriger :</p>
+<ul>
+<li>en-têtes de sécurité absents (HSTS, CSP, Referrer-Policy, COOP/CORP) ;</li>
+<li>CORS trop permissif ;</li>
+<li>erreurs détaillées (stacktrace, SQL, chemins) ;</li>
+<li>endpoints de debug, de métriques ou de documentation exposés ;</li>
+<li>listing de répertoires ;</li>
+<li>fichiers de sauvegarde accessibles ;</li>
+<li>TLS mal configuré.</li>
+</ul>
+<p>Les parades sont les modèles de configuration durcis, les revues régulières, l'inventaire des routes et la suppression de tout ce qui n'est pas nécessaire.</p>
+<p>F14, F15, F16 et F17 illustrent cette famille.</p>
+<h3 id="98-logique-metier">9.8 Logique métier</h3>
+<p>La logique métier est difficile à tester automatiquement : elle dépend des règles de l'application. Les défauts typiques sont :</p>
+<ul>
+<li>quantités négatives ou nulles ;</li>
+<li>coupons réutilisables ou prévisibles ;</li>
+<li>contournement d'étapes (commande sans paiement) ;</li>
+<li>conditions de course (double dépense, double coupon) ;</li>
+<li>prix ou totaux recalculés côté client.</li>
+</ul>
+<p>Les parades sont la validation serveur, les machines à états explicites, les transactions atomiques et les tests de régression métier.</p>
+<p>F18 (quantité négative, panier vide) et F19 (coupon, hypothèse) illustrent cette famille.</p>
+<h3 id="99-tableau-de-correspondance">9.9 Tableau de correspondance</h3>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Constats</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injection SQL</td>
+<td>F01, F02</td>
+<td>Confirmé, partiel</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>F20</td>
+<td>Contrôle négatif</td>
+</tr>
+<tr>
+<td>XXE</td>
+<td>F10</td>
+<td>Confirmé</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>F11</td>
+<td>Partiel</td>
+</tr>
+<tr>
+<td>Contrôle d'accès</td>
+<td>F05, F06, F07</td>
+<td>Confirmés</td>
+</tr>
+<tr>
+<td>Authentification / session</td>
+<td>F03, F04, F08, F09, F12, F13</td>
+<td>Confirmés</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>F14, F15, F16, F17</td>
+<td>Confirmés</td>
+</tr>
+<tr>
+<td>Logique métier</td>
+<td>F18, F19</td>
+<td>Confirmé, hypothèse</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="chapitre-10-analyse-et-gestion-du-risque">Chapitre 10 — Analyse et gestion du risque</h2>
+<h3 id="101-du-constat-au-risque">10.1 Du constat au risque</h3>
+<p>Un constat technique n'est pas un risque. Le risque naît de la rencontre entre une menace, une vulnérabilité et un impact sur un actif. La formule classique est :</p>
+<pre><code class="language-text">Risque = Probabilité × Impact
+</code></pre>
+<p>La probabilité dépend de l'exposition, de la facilité d'exploitation et des contrôles existants. L'impact dépend de la sensibilité des données, de la criticité du service et des obligations réglementaires.</p>
+<h3 id="102-analyse-qualitative-et-quantitative">10.2 Analyse qualitative et quantitative</h3>
+<p>L'analyse <strong>qualitative</strong> utilise des échelles (faible, moyen, élevé) et des matrices. Elle est rapide, compréhensible par la direction, mais subjective.</p>
+<p>L'analyse <strong>quantitative</strong> estime des coûts (perte financière, nombre de clients affectés, jours d'indisponibilité). Elle est plus rigoureuse mais demande des données et du temps.</p>
+<p>Dans un audit applicatif, on combine souvent les deux : CVSS pour la sévérité technique, analyse d'impact métier pour la priorisation.</p>
+<h3 id="103-cvss-v31">10.3 CVSS v3.1</h3>
+<p>CVSS fournit un score de 0 à 10 et un vecteur. Les métriques de base sont :</p>
+<table>
+<thead>
+<tr>
+<th>Métrique</th>
+<th>Valeurs</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AV</strong> Attack Vector</td>
+<td>N, A, L, P</td>
+<td>Distance de l'attaquant</td>
+</tr>
+<tr>
+<td><strong>AC</strong> Attack Complexity</td>
+<td>L, H</td>
+<td>Conditions d'exploitation</td>
+</tr>
+<tr>
+<td><strong>PR</strong> Privileges Required</td>
+<td>N, L, H</td>
+<td>Droits nécessaires</td>
+</tr>
+<tr>
+<td><strong>UI</strong> User Interaction</td>
+<td>N, R</td>
+<td>Interaction d'une victime</td>
+</tr>
+<tr>
+<td><strong>S</strong> Scope</td>
+<td>U, C</td>
+<td>Impact limité ou étendu</td>
+</tr>
+<tr>
+<td><strong>C/I/A</strong></td>
+<td>N, L, H</td>
+<td>Confidentialité, intégrité, disponibilité</td>
+</tr>
+</tbody>
+</table>
+<p>Le score de base est complété par des métriques temporelles (exploitabilité, niveau de correction) et environnementales (contexte de l'organisation). Un score de 9.8 sur un lab n'a pas le même poids que sur un service de paiement exposé à Internet.</p>
+<p>Les limites de CVSS sont connues :</p>
+<ul>
+<li>il ne mesure pas l'impact métier ;</li>
+<li>il ne tient pas compte de la qualité des contrôles compensatoires ;</li>
+<li>il peut être contesté sur l'estimation de l'exploitabilité ;</li>
+<li>il ne remplace pas une analyse de risque.</li>
+</ul>
+<h3 id="104-ebios-rm-et-iso-27005">10.4 EBIOS RM et ISO 27005</h3>
+<p><strong>EBIOS Risk Manager</strong> (ANSSI) structure l'analyse en cinq ateliers : cadrage, sources de risque, scénarios stratégiques, scénarios opérationnels, traitement du risque. Il est adapté aux organisations qui veulent relier les risques techniques aux enjeux métier.</p>
+<p><strong>ISO/IEC 27005</strong> fournit un cadre générique de gestion des risques : identification, analyse, évaluation, traitement, acceptation, surveillance. Il s'articule avec l'ISO 27001 et son SMSI.</p>
+<p>Un audit applicatif alimente ces démarches : il fournit des scénarios concrets, des preuves et des recommandations. Il ne les remplace pas.</p>
+<h3 id="105-impact-metier">10.5 Impact métier</h3>
+<p>Pour prioriser, l'auditeur doit traduire chaque constat en impact métier :</p>
+<ul>
+<li><strong>confidentialité</strong> : fuite de données clients, propriété intellectuelle, secrets ;</li>
+<li><strong>intégrité</strong> : modification de commandes, de prix, de comptes ;</li>
+<li><strong>disponibilité</strong> : interruption de service, déni de service ;</li>
+<li><strong>conformité</strong> : RGPD, PCI DSS, NIS2, DORA ;</li>
+<li><strong>réputation</strong> : perte de confiance, couverture médiatique ;</li>
+<li><strong>financier</strong> : fraude, amendes, coût de remédiation.</li>
+</ul>
+<p>Une injection SQL sur un annuaire de comptes n'a pas le même impact qu'une injection sur un catalogue public. C'est pourquoi F05 (annuaire) a été coté 6.5 et non 4.3.</p>
+<h3 id="106-priorisation">10.6 Priorisation</h3>
+<p>La priorisation combine plusieurs dimensions :</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sévérité</td>
+<td>Quel est le score CVSS ?</td>
+</tr>
+<tr>
+<td>Exploitabilité</td>
+<td>La vulnérabilité est-elle facile à exploiter ?</td>
+</tr>
+<tr>
+<td>Exposition</td>
+<td>L'endpoint est-il accessible ?</td>
+</tr>
+<tr>
+<td>Impact métier</td>
+<td>Quelles données ou fonctions sont touchées ?</td>
+</tr>
+<tr>
+<td>Contrôles compensatoires</td>
+<td>Existe-t-il une protection partielle ?</td>
+</tr>
+<tr>
+<td>Coût de correction</td>
+<td>La correction est-elle simple ou structurelle ?</td>
+</tr>
+</tbody>
+</table>
+<p>Une matrice simple classe les constats en P1 (immédiat), P2 (court terme), P3 (planifié), P4 (amélioration continue). Les critères doivent être explicites et validés avec le commanditaire.</p>
+<h3 id="107-traitement-du-risque">10.7 Traitement du risque</h3>
+<p>Quatre options :</p>
+<ol>
+<li><strong>Réduire</strong> : appliquer une mesure de sécurité (patch, contrôle, configuration).</li>
+<li><strong>Éviter</strong> : supprimer la fonctionnalité ou l'endpoint dangereux.</li>
+<li><strong>Transférer</strong> : externaliser le risque (assurance, tiers).</li>
+<li><strong>Accepter</strong> : documenter la décision et surveiller le risque résiduel.</li>
+</ol>
+<p>L'acceptation d'un risque doit être formalisée, datée et validée par une autorité compétente. Elle n'est jamais implicite.</p>
+<h3 id="108-risque-residuel">10.8 Risque résiduel</h3>
+<p>Après correction, il reste un risque résiduel : les contrôles peuvent être contournés, les dépendances peuvent évoluer, les configurations peuvent dériver. Le re-test et la surveillance continue sont donc indispensables. Un audit sans suivi est un rapport mort.</p>
+<hr>
+<h2 id="chapitre-11-cadre-legal-ethique-et-gouvernance">Chapitre 11 — Cadre légal, éthique et gouvernance</h2>
+<h3 id="81-autorisation">8.1 Autorisation</h3>
+<p>Aucun test sans autorisation écrite, datée et signée. L'autorisation doit préciser :</p>
+<ul>
+<li>le propriétaire de la cible ;</li>
+<li>le périmètre (hôtes, IP, chemins, comptes) ;</li>
+<li>la fenêtre temporelle ;</li>
+<li>les techniques autorisées et interdites ;</li>
+<li>les contacts d'urgence ;</li>
+<li>le traitement des données ;</li>
+<li>la confidentialité.</li>
+</ul>
+<p>Le modèle <code>templates/autorisation_test.md</code> couvre ces points.</p>
+<h3 id="82-cadre-juridique">8.2 Cadre juridique</h3>
+<ul>
+<li><strong>Maroc</strong> : article 607-3 du Code pénal (accès frauduleux), loi n° 05-20 relative à la cybersécurité, loi n° 09-08 sur les données personnelles (CNDP).</li>
+<li><strong>France</strong> : articles 323-1 et suivants du Code pénal.</li>
+<li><strong>Union européenne</strong> : RGPD, NIS2, DORA, directive ePrivacy.</li>
+<li><strong>International</strong> : Computer Fraud and Abuse Act (États-Unis), Convention de Budapest.</li>
+</ul>
+<p>L'auditeur doit connaître le cadre applicable et refuser tout test hors périmètre.</p>
+<h3 id="83-ethique">8.3 Éthique</h3>
+<ul>
+<li><strong>Ne pas nuire</strong> : pas de déni de service, pas de destruction, pas d'exfiltration massive.</li>
+<li><strong>Minimiser</strong> : ne collecter que le nécessaire.</li>
+<li><strong>Protéger</strong> : chiffrer les preuves, limiter l'accès.</li>
+<li><strong>Restituer</strong> : rendre les conclusions de manière claire et actionable.</li>
+<li><strong>Signaler</strong> : alerter immédiatement en cas de découverte critique.</li>
+</ul>
+<h3 id="84-gestion-des-preuves">8.4 Gestion des preuves</h3>
+<p>Les preuves doivent être :</p>
+<ul>
+<li><strong>authentiques</strong> : requêtes et réponses réelles ;</li>
+<li><strong>horodatées</strong> : date, heure, fuseau ;</li>
+<li><strong>reproductibles</strong> : étapes, payloads, comptes ;</li>
+<li><strong>intègres</strong> : hash, versionnement, accès contrôlé ;</li>
+<li><strong>anonymisées</strong> : pas de données personnelles réelles dans les captures.</li>
+</ul>
+<h3 id="85-gouvernance">8.5 Gouvernance</h3>
+<p>L'audit s'inscrit dans un cycle :</p>
+<pre><code class="language-text">Politique de sécurité → Analyse de risques → Audit → Constats
+        ↑                                      ↓
+   Surveillance ← Re-test ← Plan de remédiation ← Priorisation
+</code></pre>
+<p>Les indicateurs (taux de correction, délai moyen, taux de régression) alimentent le comité des risques et la direction.</p>
+<hr>
+<h2 id="chapitre-12-methodologie-retenue">Chapitre 12 — Méthodologie retenue</h2>
+<h3 id="91-les-huit-phases">9.1 Les huit phases</h3>
+<ol>
+<li><strong>Cadrage</strong> : objectifs, périmètre, autorisation, critères.</li>
+<li><strong>Reconnaissance</strong> : technologies, routes, comptes, endpoints.</li>
+<li><strong>Cartographie</strong> : site map, flux, rôles.</li>
+<li><strong>Tests</strong> : authentification, session, autorisation, injection, configuration, logique.</li>
+<li><strong>Validation</strong> : reproduction, faux positifs, statut.</li>
+<li><strong>Cotation</strong> : CVSS, impact, priorité.</li>
+<li><strong>Rédaction</strong> : rapport, grille, plan.</li>
+<li><strong>Restitution</strong> : soutenance, re-test, clôture.</li>
+</ol>
+<h3 id="92-criteres-de-validation">9.2 Critères de validation</h3>
+<ul>
+<li><strong>Confirmé</strong> : preuve serveur non ambiguë, impact démontré.</li>
+<li><strong>Partiel</strong> : vecteur démontré, impact non finalisé.</li>
+<li><strong>Non confirmé</strong> : test invalide ou hypothèse non reproduite.</li>
+<li><strong>Contrôle négatif</strong> : absence de vulnérabilité sur le vecteur testé.</li>
+</ul>
+<p>Ces critères évitent deux écueils : le <strong>faux positif</strong> (crier au loup) et le <strong>faux négatif</strong> (passer à côté).</p>
+<h3 id="93-gestion-des-faux-positifs">9.3 Gestion des faux positifs</h3>
+<ul>
+<li>reproduire le constat au moins deux fois ;</li>
+<li>vérifier la version et la configuration ;</li>
+<li>comparer avec un témoin ;</li>
+<li>éviter les conclusions hâtives sur un <code>500</code> isolé ;</li>
+<li>documenter les tests non concluants.</li>
+</ul>
+<h3 id="94-priorisation">9.4 Priorisation</h3>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Critère</th>
+<th>Délai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>Critique exploitable, impact majeur</td>
+<td>7 jours</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Élevé ou moyen à impact direct</td>
+<td>30 jours</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Moyen de configuration/durcissement</td>
+<td>90 jours</td>
+</tr>
+<tr>
+<td><strong>P4</strong></td>
+<td>Faible, amélioration continue</td>
+<td>Cycle suivant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-outils-et-reproductibilite">9.5 Outils et reproductibilité</h3>
+<ul>
+<li>scripts Python versionnés ;</li>
+<li>preuves HTTP brutes ;</li>
+<li><code>docker-compose.yml</code> pour le lab ;</li>
+<li>README de reproduction ;</li>
+<li>calcul CVSS vérifié ;</li>
+<li>journal de test.</li>
+</ul>
+<h3 id="96-application-au-projet">9.6 Application au projet</h3>
+<p>Le projet a appliqué cette méthodologie à Juice Shop :</p>
+<ul>
+<li>19 constats documentés ;</li>
+<li>16 confirmés, 2 partiels, 1 hypothèse ;</li>
+<li>2 critiques, 1 élevé, 13 moyens ;</li>
+<li>1 contrôle négatif ;</li>
+<li>un plan de remédiation P1/P2/P3 ;</li>
+<li>une grille de conformité OWASP/ASVS/ISO/RGPD/PCI DSS.</li>
+</ul>
+<hr>
+<h2 id="chapitre-13-rapport-restitution-et-remediation">Chapitre 13 — Rapport, restitution et remédiation</h2>
+<h3 id="131-structure-dun-rapport-daudit">13.1 Structure d'un rapport d'audit</h3>
+<p>Un rapport professionnel suit une structure stable :</p>
+<ol>
+<li><strong>Page de garde</strong> : cible, version, dates, auditeur, classification.</li>
+<li><strong>Résumé exécutif</strong> : message clair pour la direction, chiffres clés, risques majeurs, recommandations.</li>
+<li><strong>Périmètre et méthodologie</strong> : ce qui a été testé, comment, avec quelles limites.</li>
+<li><strong>Synthèse des constats</strong> : tableau priorisé, répartition par sévérité.</li>
+<li><strong>Constats détaillés</strong> : description, preuve, impact, remédiation, références.</li>
+<li><strong>Plan de remédiation</strong> : priorité, responsable, échéance, critère de vérification.</li>
+<li><strong>Conformité</strong> : mapping aux référentiels.</li>
+<li><strong>Limites et angles morts</strong>.</li>
+<li><strong>Annexes</strong> : preuves, journaux, glossaire, références.</li>
+</ol>
+<p>Le rapport doit être <strong>lisible à plusieurs niveaux</strong> : la direction lit le résumé exécutif, les développeurs lisent les fiches, l'auditeur lit les preuves. Chaque niveau doit trouver ce qu'il cherche sans parcourir tout le document.</p>
+<h3 id="132-rediger-le-resume-executif">13.2 Rédiger le résumé exécutif</h3>
+<p>Le résumé exécutif répond à quatre questions :</p>
+<ul>
+<li><strong>Qu'avons-nous fait ?</strong> Périmètre, méthode, période.</li>
+<li><strong>Qu'avons-nous trouvé ?</strong> Chiffres, risques majeurs.</li>
+<li><strong>Quel est le risque ?</strong> Impact métier, conformité, réputation.</li>
+<li><strong>Que faut-il faire ?</strong> Recommandations prioritaires, délais.</li>
+</ul>
+<p>Il évite le jargon et les détails techniques. Une phrase comme « un attaquant non authentifié peut obtenir un jeton administrateur » est plus utile que « CWE-89 sur /rest/user/login ».</p>
+<h3 id="133-qualite-des-preuves">13.3 Qualité des preuves</h3>
+<p>Une preuve doit être :</p>
+<ul>
+<li><strong>authentique</strong> : issue de la cible réelle, pas d'une reconstruction ;</li>
+<li><strong>horodatée</strong> : date, heure, fuseau ;</li>
+<li><strong>reproductible</strong> : requête complète, compte, payload ;</li>
+<li><strong>contextualisée</strong> : version de l'application, configuration ;</li>
+<li><strong>minimisée</strong> : pas de données personnelles inutiles ;</li>
+<li><strong>protégée</strong> : accès restreint, chiffrement si nécessaire.</li>
+</ul>
+<p>Les captures d'écran sont utiles, mais elles ne remplacent pas les requêtes brutes. L'idéal est de combiner les deux : la capture montre l'outil, le fichier HTTP montre la preuve exacte.</p>
+<h3 id="134-style-et-honnetete">13.4 Style et honnêteté</h3>
+<p>Un rapport d'audit n'est pas un document marketing. Il doit :</p>
+<ul>
+<li>distinguer les faits des hypothèses ;</li>
+<li>reconnaître les tests non concluants ;</li>
+<li>ne pas exagérer la sévérité pour impressionner ;</li>
+<li>ne pas minimiser pour protéger ;</li>
+<li>citer les limites du périmètre ;</li>
+<li>éviter les affirmations non étayées.</li>
+</ul>
+<p>La crédibilité d'un auditeur repose sur sa capacité à dire « je ne sais pas » ou « ce test n'a pas abouti ». Un faux positif coûte plus cher qu'un constat partiel assumé.</p>
+<h3 id="135-plan-de-remediation">13.5 Plan de remédiation</h3>
+<p>Un bon plan de remédiation est <strong>SMART</strong> :</p>
+<ul>
+<li><strong>Spécifique</strong> : action précise, pas « améliorer la sécurité » ;</li>
+<li><strong>Mesurable</strong> : critère de vérification observable ;</li>
+<li><strong>Atteignable</strong> : réaliste au regard des ressources ;</li>
+<li><strong>Responsable</strong> : un owner nommé ;</li>
+<li><strong>Temporel</strong> : une échéance.</li>
+</ul>
+<p>Pour chaque constat :</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action</td>
+<td>Paramétrer les requêtes SQL du login</td>
+</tr>
+<tr>
+<td>Responsable</td>
+<td>Équipe API</td>
+</tr>
+<tr>
+<td>Échéance</td>
+<td>7 jours</td>
+</tr>
+<tr>
+<td>Vérification</td>
+<td><code>' OR 1=1--</code> → <code>401</code>, aucun jeton admin</td>
+</tr>
+<tr>
+<td>Dépendances</td>
+<td>ORM, tests de non-régression</td>
+</tr>
+</tbody>
+</table>
+<p>Les actions structurelles (middleware d'autorisation, gestion centralisée des erreurs, tests A/B dans la CI) doivent être distinguées des quick wins.</p>
+<h3 id="136-re-test-et-cloture">13.6 Re-test et clôture</h3>
+<p>Le re-test vérifie que la correction est effective et qu'elle n'a pas introduit de régression. Il suit le même protocole que le test initial :</p>
+<ol>
+<li>rejouer la requête d'attaque ;</li>
+<li>vérifier le statut et le corps ;</li>
+<li>tester les variantes (encodage, contournement) ;</li>
+<li>vérifier les fonctionnalités légitimes ;</li>
+<li>documenter le résultat.</li>
+</ol>
+<p>La clôture formelle du constat nécessite une preuve de correction et l'accord du commanditaire. Un constat ne se ferme pas parce que le développeur dit « c'est corrigé ».</p>
+<h3 id="137-indicateurs">13.7 Indicateurs</h3>
+<p>Les indicateurs utiles sont :</p>
+<ul>
+<li>taux de correction des P1/P2/P3 ;</li>
+<li>délai moyen de correction ;</li>
+<li>taux de régression après re-test ;</li>
+<li>couverture des tests d'autorisation ;</li>
+<li>nombre de constats récurrents ;</li>
+<li>délai entre la découverte et la correction.</li>
+</ul>
+<p>Ces indicateurs alimentent le comité des risques et permettent de mesurer la maturité.</p>
+<h3 id="138-restitution-orale">13.8 Restitution orale</h3>
+<p>La soutenance n'est pas une lecture du rapport. Elle raconte une histoire :</p>
+<ol>
+<li><strong>Contexte</strong> : pourquoi cet audit, pour qui ?</li>
+<li><strong>Méthode</strong> : comment avez-vous procédé ?</li>
+<li><strong>Démonstration</strong> : un cas concret, court et maîtrisé.</li>
+<li><strong>Constats</strong> : les trois ou quatre risques majeurs.</li>
+<li><strong>Remédiation</strong> : ce qu'il faut faire, dans quel ordre.</li>
+<li><strong>Limites</strong> : ce qui n'a pas été testé.</li>
+<li><strong>Conclusion</strong> : le message à retenir.</li>
+</ol>
+<p>Une démonstration live doit être préparée avec un repli (captures, fichiers de preuve) au cas où l'environnement ne démarre pas. Mieux vaut une démo simple qui fonctionne qu'une démo ambitieuse qui échoue.</p>
+<hr>
+<h2 id="chapitre-14-conclusion-et-perspectives">Chapitre 14 — Conclusion et perspectives</h2>
+<h3 id="101-bilan">10.1 Bilan</h3>
+<p>L'audit de Juice Shop montre que les vulnérabilités les plus dangereuses ne sont pas toujours les plus complexes :</p>
+<ul>
+<li>une injection SQL dans le login (F01) suffit à prendre le contrôle de l'application ;</li>
+<li>une question de sécurité devinable (F12) suffit à prendre le contrôle d'un compte ;</li>
+<li>un JWT <code>alg=none</code> (F03) suffit à usurper un administrateur ;</li>
+<li>un contrôle d'accès manquant (F05/F06) suffit à lire les données d'autres clients.</li>
+</ul>
+<p>Les outils (Burp, Caido) accélèrent la découverte, mais le <strong>raisonnement</strong> reste central : comprendre le flux, comparer les réponses, enchaîner les constats.</p>
+<h3 id="102-limites">10.2 Limites</h3>
+<ul>
+<li>périmètre restreint à Juice Shop ;</li>
+<li>F02, F11, F19 non confirmés ;</li>
+<li>pas de captures GUI ;</li>
+<li>pas de re-test ;</li>
+<li>pas de tests client-side exhaustifs ;</li>
+<li>pas de SCA/SAST.</li>
+</ul>
+<h3 id="103-perspectives">10.3 Perspectives</h3>
+<ol>
+<li><strong>Finaliser</strong> les constats partiels avec le lab et les outils GUI.</li>
+<li><strong>Étendre</strong> à crAPI pour couvrir l'API Top 10.</li>
+<li><strong>Automatiser</strong> les tests d'autorisation A/B dans la CI.</li>
+<li><strong>Intégrer</strong> SAST/SCA/SBOM et la gestion des secrets.</li>
+<li><strong>Mesurer</strong> la maturité et les indicateurs de remédiation.</li>
+<li><strong>Former</strong> les développeurs à l'OWASP Top 10 et à l'ASVS.</li>
+<li><strong>Explorer</strong> l'IA assistée (Burp AI, Caido Assistant) avec esprit critique : l'IA aide à prioriser, mais ne remplace pas la validation.</li>
+</ol>
+<h3 id="104-message-final">10.4 Message final</h3>
+<p>Un audit de sécurité n'est pas un rapport de peurs. C'est un <strong>outil de décision</strong> : il éclaire les priorités, responsabilise les équipes et réduit le risque. La valeur d'un audit se mesure à la <strong>correction effective</strong> des vulnérabilités, pas au nombre de pages du rapport.</p>
+<hr>
+<h2 id="annexes">Annexes</h2>
+<h3 id="annexe-a-checklist-wstg-simplifiee">Annexe A — Checklist WSTG simplifiée</h3>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Tests</th>
+<th>Constats du projet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INFO</td>
+<td>Fingerprinting, robots.txt, sitemap</td>
+<td>Reconnaissance</td>
+</tr>
+<tr>
+<td>CONF</td>
+<td>En-têtes, fichiers exposés, méthodes HTTP</td>
+<td>F15, F17, F20</td>
+</tr>
+<tr>
+<td>ATHN</td>
+<td>Politique de mot de passe, rate-limit, reset</td>
+<td>F08, F09, F12, F13</td>
+</tr>
+<tr>
+<td>ATHZ</td>
+<td>IDOR, BOLA, BFLA, élévation</td>
+<td>F05, F06, F07</td>
+</tr>
+<tr>
+<td>SESS</td>
+<td>JWT, logout, fixation</td>
+<td>F03, F04</td>
+</tr>
+<tr>
+<td>INPV</td>
+<td>SQLi, XSS, XXE, SSRF</td>
+<td>F01, F02, F10, F11, F20</td>
+</tr>
+<tr>
+<td>ERRH</td>
+<td>Erreurs détaillées</td>
+<td>F16</td>
+</tr>
+<tr>
+<td>BUSL</td>
+<td>Quantités, coupons, flux</td>
+<td>F18, F19</td>
+</tr>
+<tr>
+<td>CLNT</td>
+<td>CORS, DOM XSS</td>
+<td>F14, F20</td>
+</tr>
+<tr>
+<td>APIT</td>
+<td>BOLA, BFLA, consommation</td>
+<td>F05, F06, F09</td>
+</tr>
+</tbody>
+</table>
+<h3 id="annexe-b-exemples-de-vecteurs-cvss">Annexe B — Exemples de vecteurs CVSS</h3>
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Vecteur</th>
+<th style="text-align: right;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLi non authentifiée, impact total</td>
+<td><code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></td>
+<td style="text-align: right;">9.8</td>
+</tr>
+<tr>
+<td>JWT forgé, accès admin</td>
+<td><code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</code></td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>BOLA lecture panier</td>
+<td><code>AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td style="text-align: right;">4.3</td>
+</tr>
+<tr>
+<td>BOLA/BFLA annuaire</td>
+<td><code>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</code></td>
+<td style="text-align: right;">6.5</td>
+</tr>
+<tr>
+<td>XXE lecture fichier</td>
+<td><code>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</code></td>
+<td style="text-align: right;">6.5</td>
+</tr>
+<tr>
+<td>Erreurs détaillées</td>
+<td><code>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td style="text-align: right;">5.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="annexe-c-glossaire">Annexe C — Glossaire</h3>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ASVS</strong></td>
+<td>Application Security Verification Standard</td>
+</tr>
+<tr>
+<td><strong>BOLA</strong></td>
+<td>Broken Object Level Authorization</td>
+</tr>
+<tr>
+<td><strong>BFLA</strong></td>
+<td>Broken Function Level Authorization</td>
+</tr>
+<tr>
+<td><strong>CVSS</strong></td>
+<td>Common Vulnerability Scoring System</td>
+</tr>
+<tr>
+<td><strong>DAST</strong></td>
+<td>Dynamic Application Security Testing</td>
+</tr>
+<tr>
+<td><strong>IAST</strong></td>
+<td>Interactive Application Security Testing</td>
+</tr>
+<tr>
+<td><strong>JWT</strong></td>
+<td>JSON Web Token</td>
+</tr>
+<tr>
+<td><strong>OAST</strong></td>
+<td>Out-of-band Application Security Testing</td>
+</tr>
+<tr>
+<td><strong>SAST</strong></td>
+<td>Static Application Security Testing</td>
+</tr>
+<tr>
+<td><strong>SCA</strong></td>
+<td>Software Composition Analysis</td>
+</tr>
+<tr>
+<td><strong>SSRF</strong></td>
+<td>Server-Side Request Forgery</td>
+</tr>
+<tr>
+<td><strong>WSTG</strong></td>
+<td>Web Security Testing Guide</td>
+</tr>
+<tr>
+<td><strong>XXE</strong></td>
+<td>XML External Entity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="annexe-d-references">Annexe D — Références</h3>
+<ul>
+<li>OWASP Top 10:2025 — https://owasp.org/Top10/</li>
+<li>OWASP API Security Top 10:2023 — https://owasp.org/API-Security/</li>
+<li>OWASP ASVS 5.0 — https://owasp.org/www-project-application-security-verification-standard/</li>
+<li>OWASP WSTG 4.2 — https://owasp.org/www-project-web-security-testing-guide/</li>
+<li>OWASP Juice Shop — https://owasp.org/www-project-juice-shop/</li>
+<li>CVSS v3.1 — https://www.first.org/cvss/v3-1/</li>
+<li>CVSS v4.0 — https://www.first.org/cvss/v4-0/</li>
+<li>PTES — http://www.pentest-standard.org/</li>
+<li>NIST SP 800-115 — https://csrc.nist.gov/pubs/sp/800/115/final</li>
+<li>ISO/IEC 27001:2022 — https://www.iso.org/standard/27001</li>
+<li>RGPD — https://eur-lex.europa.eu/eli/reg/2016/679/oj</li>
+<li>PCI DSS v4.0.1 — https://www.pcisecuritystandards.org/</li>
+<li>PortSwigger Burp Suite — https://portswigger.net/burp</li>
+<li>Caido — https://caido.io/</li>
+</ul>
+<hr>
+<p><em>Dossier théorique rédigé dans le cadre du module « Cybersécurité et audit de sécurité ». Les références sont fournies à titre pédagogique ; les versions et fonctionnalités des outils doivent être vérifiées sur les sites officiels.</em></p>
+</body>
+</html>

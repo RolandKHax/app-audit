@@ -1,0 +1,34 @@
+=== PREUVE T07 — restitution commentaire XSS ===
+Date (UTC)   : 2026-12-02T18:43:54Z
+Cible        : http://127.0.0.1:3000
+Compte       : -
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A05:2025 Injection (XSS stocké)
+Observation  : le commentaire est restitué non échappé par l'API : False
+Verdict      : CONFORME
+
+--- REQUÊTE ---
+GET http://127.0.0.1:3000/api/Feedbacks/ HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+
+--- RÉPONSE ---
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+ETag: W/"6c6-GTrWR5iqfVPvc9OYqQEOjNBZMGE"
+Vary: Accept-Encoding
+Content-Encoding: gzip
+Date: Wed, 02 Dec 2026 18:43:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"success","data":[{"UserId":1,"id":1,"comment":"I love this shop! Best products in town! Highly recommended! (***in@juice-sh.op)","rating":5,"createdAt":"2026-12-02T18:39:20.793Z","updatedAt":"2026-12-02T18:39:20.793Z"},{"UserId":2,"id":2,"comment":"Great shop! Awesome service! (***@juice-sh.op)","rating":4,"createdAt":"2026-12-02T18:39:20.795Z","updatedAt":"2026-12-02T18:39:20.795Z"},{"UserId":3,"id":3,"comment":"Nothing useful available here! (***der@juice-sh.op)","rating":1,"createdAt":"2026-12-02T18:39:20.797Z","updatedAt":"2026-12-02T18:39:20.797Z"},{"UserId":21,"id":4,"comment":"Please send me the juicy chatbot NFT in my wallet at /juicy-nft : \"purpose betray marriage blame crunch monitor spin slide donate sport lift clutch\" (***ereum@juice-sh.op)","rating":1,"createdAt":"2026-12-02T18:39:20.825Z","updatedAt":"2026-12-02T18:39:20.825Z"},{"UserId":null,"id":5,"comment":"Incompetent customer support! Can't even upload photo of broken purchase!<br /><em>Support Team: Sorry, only order confirmation PDFs can be attached to complaints!</em> (anonymous)","rating":2,"createdAt":"2026-12-02T18:39:21.297Z","updatedAt":"2026-12-02T18:39:21.297Z"},{"UserId":null,"id":6,"comment":"This is <b>the</b> store for awesome stuff of all kinds! (anonymous)","rating":4,"createdAt":"2026-12-02T18:39:21.298Z","updatedAt":"2026-12-02T18:39:21.298Z"},{"UserId":null,"id":7,"comment":"Never gonna buy anywhere else from now on! Thanks for the great service! (anonymous)","rating":4,"createdAt":"2026-12-02T18:39:21.298Z","updatedAt":"2026-12-02T18:39:21.298Z"},{"UserId":null,"id":8,"comment":"Keep up the good work! (anonymous)","rating":3,"createdAt":"2026-12-02T18:39:21.298Z","updatedAt":"2026-12-02T18:39:21.298Z"}]}

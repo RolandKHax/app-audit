@@ -1,0 +1,37 @@
+=== PREUVE T02 — inscription mot de passe faible ===
+Date (UTC)   : 2026-12-02T18:43:53Z
+Cible        : http://127.0.0.1:3000
+Compte       : -
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A07:2025 Authentication Failures
+Observation  : mot de passe '1' accepté ? status=201
+Verdict      : VULNÉRABLE
+
+--- REQUÊTE ---
+POST http://127.0.0.1:3000/api/Users/ HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Content-Length: 124
+Content-Type: application/json
+
+{"email": "faible.2cbb67@example.com", "password": "1", "passwordRepeat": "1", "securityQuestion": {"id": 3, "answer": "x"}}
+
+--- RÉPONSE ---
+HTTP/1.1 201 Created
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Location: /api/Users/29
+Content-Type: application/json; charset=utf-8
+Content-Length: 316
+ETag: W/"13c-lOULJE7UTts9fzeO4xYyvfSHDFY"
+Vary: Accept-Encoding
+Date: Wed, 02 Dec 2026 18:43:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"success","data":{"username":"","role":"customer","deluxeToken":"","lastLoginIp":"0.0.0.0","profileImage":"/assets/public/images/uploads/default.svg","isActive":true,"id":29,"email":"faible.2cbb67@example.com","updatedAt":"2026-12-02T18:43:53.964Z","createdAt":"2026-12-02T18:43:53.964Z","deletedAt":null}}

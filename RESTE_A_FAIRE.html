@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce qui reste à faire</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<h1 id="ce-qui-reste-a-faire">Ce qui reste à faire</h1>
+<p><strong>Projet</strong> : Audit OWASP Juice Shop v20.5.0 avec Caido et Burp Suite — Sujet I.1<br>
+<strong>État du package</strong> : version 1.1 du 10 décembre 2026<br>
+<strong>Décompte</strong> : 16 constats confirmés / 2 partiels (F02, F11) / 1 hypothèse (F19) / 1 contrôle négatif (F20)</p>
+<hr>
+<h2 id="1-ce-qui-est-deja-termine">1. Ce qui est déjà terminé</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Fichier</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapport d'audit complet</td>
+<td><code>rapport/rapport_audit.md</code></td>
+<td>✅ Rédigé (27 p. PDF)</td>
+</tr>
+<tr>
+<td>Dossier théorique</td>
+<td><code>theorique/dossier_theorique.md</code></td>
+<td>✅ Rédigé (29 p. PDF)</td>
+</tr>
+<tr>
+<td>Support de soutenance</td>
+<td><code>soutenance/support_soutenance.md</code></td>
+<td>✅ Rédigé (18 diapos + notes, 10 p. PDF)</td>
+</tr>
+<tr>
+<td>Fiches de constat F01–F20</td>
+<td><code>audit/findings/</code></td>
+<td>✅ Corrigées et cohérentes</td>
+</tr>
+<tr>
+<td>Index des constats</td>
+<td><code>audit/findings/index.md</code></td>
+<td>✅ Décompte 16/2/1</td>
+</tr>
+<tr>
+<td>Journal de test</td>
+<td><code>audit/journal_tests.md</code></td>
+<td>✅ 60 résultats + preuves R2/R3</td>
+</tr>
+<tr>
+<td>Grille de conformité</td>
+<td><code>audit/grille_conformite.csv/.md</code></td>
+<td>✅ Régénérée</td>
+</tr>
+<tr>
+<td>Plan de remédiation</td>
+<td><code>audit/plan_remediation.csv/.md</code></td>
+<td>✅ P1/P2/P3 + section à confirmer</td>
+</tr>
+<tr>
+<td>Lab reproductible</td>
+<td><code>lab/docker-compose.yml</code>, <code>lab/README.md</code></td>
+<td>✅ Prêt (Docker à démarrer)</td>
+</tr>
+<tr>
+<td>Walkthrough GUI</td>
+<td><code>walkthrough/burp_caido_walkthrough.md</code></td>
+<td>✅ Corrigé</td>
+</tr>
+<tr>
+<td>Preuves brutes</td>
+<td><code>audit/evidence/</code></td>
+<td>✅ 73 fichiers</td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td><code>audit/scripts/</code></td>
+<td>✅ Fonctionnels (chemins relatifs)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-actions-bloquantes-pour-un-rendu-professionnel">2. Actions bloquantes pour un rendu « professionnel »</h2>
+<h3 id="21-produire-les-captures-burpcaido-authentiques">2.1 Produire les captures Burp/Caido authentiques</h3>
+<p><strong>Pourquoi</strong> : le sujet porte explicitement sur Caido et Burp Suite. Les preuves actuelles sont des fichiers HTTP bruts produits par Python ; elles sont valides et reproductibles, mais le jury attend des captures d'écran des outils.</p>
+<p><strong>Comment</strong> :</p>
+<ol>
+<li>Démarrer Docker Desktop, puis :
+   <code>bash
+   cd lab
+   docker compose up -d
+   curl -I http://127.0.0.1:3000/</code></li>
+<li>Installer Burp Suite Community (ou Caido) et configurer le proxy sur <code>127.0.0.1:8080</code>.</li>
+<li>Suivre <code>walkthrough/burp_caido_walkthrough.md</code>, section 3, test par test.</li>
+<li>Enregistrer les captures dans <code>captures/</code> avec la nomenclature :
+   - <code>capture_F01_login_sqli.png</code>
+   - <code>capture_F03_jwt_none.png</code>
+   - <code>capture_F05_bola_bfa.png</code>
+   - <code>capture_F06_bola_ecriture.png</code>
+   - <code>capture_F10_xxe.png</code>
+   - <code>capture_F12_reset_jim.png</code>
+   - etc.</li>
+<li>Insérer les captures dans <code>rapport/rapport_audit.md</code> (section 5) et dans <code>soutenance/support_soutenance.md</code> (emplacements <code>[CAPTURE ...]</code>).</li>
+</ol>
+<p><strong>Durée estimée</strong> : 2–4 heures.</p>
+<h3 id="22-completer-et-signer-lautorisation-de-test">2.2 Compléter et signer l'autorisation de test</h3>
+<p><strong>Fichier</strong> : <code>templates/autorisation_test.md</code></p>
+<p>Remplacer les champs <code>[Nom]</code>, <code>[Établissement]</code>, <code>[dates]</code>, puis faire signer par l'encadrant. Sans autorisation signée, un audit n'est pas défendable — même sur un lab local.</p>
+<p><strong>Durée</strong> : 15 minutes.</p>
+<h3 id="23-finaliser-les-trois-constats-non-confirmes">2.3 Finaliser les trois constats non confirmés</h3>
+<h4 id="f02-sqli-sur-la-recherche-partiel">F02 — SQLi sur la recherche (partiel)</h4>
+<p><strong>Ce qui manque</strong> : une extraction UNION réussie.</p>
+<p><strong>À faire dans Burp Repeater</strong> :</p>
+<ol>
+<li>Déterminer le nombre de colonnes du <code>SELECT</code> de <code>/rest/products/search</code> :
+   <code>q=apple' ORDER BY 1-- 
+   q=apple' ORDER BY 2--
+   ...</code>
+   Le premier <code>ORDER BY</code> qui renvoie <code>500</code> indique le nombre de colonnes + 1.</li>
+<li>Construire une charge UNION compatible :
+   <code>q=apple')) UNION SELECT id,email,password,role,deluxeToken,lastLoginIp,profileImage,totpSecret,isActive FROM Users--</code>
+   Ajuster les parenthèses et le nombre de colonnes jusqu'à obtenir <code>200</code> avec des lignes <code>Users</code>.</li>
+<li>Si une ligne <code>Users</code> apparaît : F02 devient <strong>confirmée</strong> ; mettre à jour la fiche, l'index, le journal, le rapport et le plan.</li>
+<li>Si l'extraction échoue : conserver <strong>partiel</strong> et reclasser F02 en « erreurs SQL non exploitées » (score à revoir à la baisse).</li>
+</ol>
+<p><strong>Preuve attendue</strong> : capture Repeater avec la réponse contenant <code>admin@juice-sh.op</code> (ou un hash).</p>
+<h4 id="f11-ssrf-partiel">F11 — SSRF (partiel)</h4>
+<p><strong>Ce qui manque</strong> : un callback observé.</p>
+<p><strong>À faire</strong> :</p>
+<ol>
+<li>Lancer un listener :
+   <code>bash
+   python3 -m http.server 4444 --bind 127.0.0.1</code></li>
+<li>Avec un jeton valide, envoyer :
+   <code>POST /profile/image/url
+   {"imageUrl":"http://127.0.0.1:4444/ssrf-test.jpg"}</code></li>
+<li>Vérifier que le listener reçoit une requête <code>GET /ssrf-test.jpg</code>.</li>
+<li>Si aucun callback : tester avec Burp Collaborator (Professional) ou un service OAST public, ou vérifier les logs du conteneur :
+   <code>bash
+   docker logs &lt;conteneur&gt; 2&gt;&amp;1 | grep ssrf-test</code></li>
+<li>Si callback : F11 devient <strong>confirmée</strong> ; sinon, conserver <strong>partiel</strong>.</li>
+</ol>
+<p><strong>Preuve attendue</strong> : capture du listener + requête + réponse.</p>
+<h4 id="f19-coupon-previsible-hypothese">F19 — Coupon prévisible (hypothèse)</h4>
+<p><strong>Ce qui manque</strong> : un test avec le bon code.</p>
+<p><strong>Encodage correct</strong> : <code>DEC26-10</code> → <strong><code>l}6D#hz3Tq</code></strong> (Z85), URL-encodé : <code>l%7D6D%23hz3Tq</code>.</p>
+<p><strong>À faire</strong> :</p>
+<ol>
+<li>Créer un panier neuf avec un compte de test.</li>
+<li>Envoyer :
+   <code>PUT /rest/basket/&lt;id&gt;/coupon/l%7D6D%23hz3Tq</code></li>
+<li>Vérifier <code>200</code> et <code>discount: 10</code> dans la réponse.</li>
+<li>Tester un code aléatoire (<code>l%7D6D%23hz3Tr</code>) comme témoin négatif.</li>
+<li>Si <code>200</code> : F19 devient <strong>confirmée</strong> ; sinon, l'hypothèse est <strong>rejetée</strong> et F19 reste non confirmée (ou est retirée du décompte).</li>
+</ol>
+<p><strong>Preuve attendue</strong> : capture Repeater avec la réponse <code>200</code> et le champ <code>discount</code>.</p>
+<p><strong>Durée estimée</strong> : 1–2 heures pour les trois.</p>
+<hr>
+<h2 id="3-actions-importantes-mais-non-bloquantes">3. Actions importantes mais non bloquantes</h2>
+<h3 id="31-construire-la-matrice-dautorisation-ab">3.1 Construire la matrice d'autorisation A/B</h3>
+<p><strong>Objectif</strong> : rendre F05/F06 incontestables.</p>
+<p><strong>Méthode</strong> :</p>
+<ol>
+<li>Deux profils de navigateur distincts (ou deux conteneurs) : compte A et compte B.</li>
+<li>Pour chaque endpoint, noter le statut HTTP observé avec le jeton de A :</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>A (son objet)</th>
+<th>A → objet B</th>
+<th>Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /rest/basket/&lt;id&gt;</code></td>
+<td>200</td>
+<td>200 (F05)</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/BasketItems/&lt;id&gt;</code></td>
+<td>200</td>
+<td>200 (F05)</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>PUT /api/BasketItems/&lt;id&gt;</code></td>
+<td>200</td>
+<td>200 (F06)</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/Users/</code></td>
+<td>200 (F05 BFLA)</td>
+<td>—</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/Users/&lt;id-B&gt;</code></td>
+<td>200</td>
+<td>200 (F05)</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Insérer la matrice dans le rapport (section 4.3 ou annexe).</li>
+</ol>
+<p><strong>Durée</strong> : 1 heure.</p>
+<h3 id="32-re-test-apres-remediation-facultatif-mais-valorise">3.2 Re-test après remédiation (facultatif mais valorisé)</h3>
+<p>Le plan de remédiation définit les critères de vérification. Si vous avez le temps :</p>
+<ol>
+<li>Appliquer une correction (par exemple F01 : requêtes paramétrées).</li>
+<li>Rejouer la requête d'attaque.</li>
+<li>Vérifier <code>401</code> et l'absence de jeton admin.</li>
+<li>Documenter le re-test dans le journal.</li>
+</ol>
+<p><strong>Durée</strong> : variable selon les corrections.</p>
+<h3 id="33-completer-les-tests-client-side">3.3 Compléter les tests client-side</h3>
+<p>Le contrôle négatif F20 ne couvre que les commentaires. Les autres surfaces (profil, panier, recherche) n'ont pas été testées au navigateur. Un test XSS manuel avec Burp ou un navigateur dédié permettrait de compléter la couverture.</p>
+<p><strong>Durée</strong> : 1–2 heures.</p>
+<hr>
+<h2 id="4-mise-en-forme-finale">4. Mise en forme finale</h2>
+<h3 id="41-regenerer-les-pdf-deja-fait">4.1 Régénérer les PDF (déjà fait)</h3>
+<p>Les versions HTML et PDF sont générées par <code>audit/scripts/build_docs.py</code> (WeasyPrint). Le script utilise des chemins relatifs et produit les tableaux larges (journal, index, grille, plan) en <strong>A4 paysage</strong>.</p>
+<pre><code class="language-bash">cd projet_audit
+python3 -m pip install markdown weasyprint   # une seule fois
+python3 audit/scripts/build_docs.py
+</code></pre>
+<p>La commande régénère tous les <code>.html</code> et <code>.pdf</code> à côté des sources Markdown. Elle doit être relancée après toute modification d'un livrable.</p>
+<h3 id="42-support-de-soutenance">4.2 Support de soutenance</h3>
+<ul>
+<li>Le PDF « handout » (18 diapositives + notes) est déjà généré : <code>soutenance/support_soutenance.pdf</code>.</li>
+<li>Un PPTX reste optionnel : Marp, Slidev ou recopie manuelle dans PowerPoint/Google Slides.</li>
+<li>Insérer les captures GUI aux emplacements <code>[CAPTURE ...]</code> après la session Burp/Caido.</li>
+</ul>
+<h3 id="43-relire-et-harmoniser">4.3 Relire et harmoniser</h3>
+<p>Check-list (revue du 10 décembre 2026) :</p>
+<ul>
+<li>[x] Vérifier le décompte 16/2/1 dans tous les documents.</li>
+<li>[x] Vérifier que F02, F11, F19 sont bien marqués partiels/non confirmés partout.</li>
+<li>[x] Vérifier les scores CVSS (F05 = 6.5, F07–F10 = 6.5, F18 = 4.3).</li>
+<li>[x] Vérifier l'absence de chemins utilisateur codés en dur dans les livrables.</li>
+<li>[ ] Vérifier que les captures sont bien référencées (après la session GUI).</li>
+<li>[ ] Vérifier les noms et dates (auditeur, établissement, encadrant).</li>
+</ul>
+<h3 id="44-repackager-le-dossier">4.4 Repackager le dossier</h3>
+<p>Le zip actuel est un snapshot. Créer un zip propre :</p>
+<pre><code class="language-bash">cd &quot;/chemin/vers/le/dossier/parent&quot;
+zip -r projet_audit_final.zip projet_audit \
+  -x &quot;*/node_modules/*&quot; -x &quot;*/.git/*&quot; -x &quot;*/__pycache__/*&quot;
+</code></pre>
+<hr>
+<h2 id="5-preparation-de-la-soutenance">5. Préparation de la soutenance</h2>
+<h3 id="51-chronometrer">5.1 Chronométrer</h3>
+<p>Le support prévoit 12 minutes + 3 minutes de démo + 5 minutes de questions. Répéter au moins deux fois.</p>
+<h3 id="52-choisir-la-demo">5.2 Choisir la démo</h3>
+<ul>
+<li><strong>Option A (recommandée)</strong> : F01 avec Burp Repeater. Simple, rapide, spectaculaire.</li>
+<li><strong>Option B</strong> : F05 avec deux sessions A/B. Plus subtile, montre la maîtrise du contrôle d'accès.</li>
+<li><strong>Option C (repli)</strong> : montrer les preuves brutes si le lab ne démarre pas.</li>
+</ul>
+<h3 id="53-preparer-les-questions">5.3 Préparer les questions</h3>
+<p>Le support contient 8 questions probables avec des réponses courtes. Les plus importantes :</p>
+<ul>
+<li>« Pourquoi 16 et pas 19 ? » → F02/F11 partiels, F19 hypothèse.</li>
+<li>« Pourquoi F05 à 6.5 ? » → confidentialité élevée de l'annuaire (<code>C:H</code>).</li>
+<li>« Burp ou Caido ? » → complémentarité, pas opposition.</li>
+<li>« Avez-vous testé crAPI ? » → non, limite assumée, perspective.</li>
+</ul>
+<h3 id="54-verifier-la-logistique">5.4 Vérifier la logistique</h3>
+<ul>
+<li>[ ] Lab démarré et testé la veille.</li>
+<li>[ ] Captures intégrées et lisibles.</li>
+<li>[ ] PDF de secours sur clé USB.</li>
+<li>[ ] Autorisation signée imprimée.</li>
+<li>[ ] Rapport imprimé ou accessible.</li>
+<li>[ ] Chronomètre.</li>
+</ul>
+<hr>
+<h2 id="6-ordre-recommande">6. Ordre recommandé</h2>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Action</th>
+<th>Durée</th>
+<th>Bloquant ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Démarrer le lab et tester les scripts</td>
+<td>30 min</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Produire les captures F01, F03, F05, F06, F10, F12</td>
+<td>2–4 h</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Finaliser F02, F11, F19</td>
+<td>1–2 h</td>
+<td>Non (mais valorisé)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Construire la matrice A/B</td>
+<td>1 h</td>
+<td>Non</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compléter et signer l'autorisation</td>
+<td>15 min</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Insérer les captures dans le rapport et le support</td>
+<td>1 h</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Régénérer les PDF (<code>audit/scripts/build_docs.py</code>)</td>
+<td>5 min</td>
+<td>Non (déjà fait)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Répéter la soutenance</td>
+<td>1 h</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Repackager le dossier</td>
+<td>15 min</td>
+<td>Oui</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-points-de-vigilance">7. Points de vigilance</h2>
+<ul>
+<li><strong>Ne jamais fabriquer de capture.</strong> Si un test ne passe pas, documenter l'échec et conserver le statut partiel.</li>
+<li><strong>Ne pas exposer le lab</strong> sur le réseau : <code>127.0.0.1</code> uniquement.</li>
+<li><strong>Vérifier les sessions</strong> : deux profils distincts pour A/B, sinon les cookies résiduels faussent les résultats.</li>
+<li><strong>Ne pas confondre</strong> preuve HTTP brute et capture GUI : les deux sont complémentaires, pas interchangeables.</li>
+<li><strong>Mettre à jour tous les documents</strong> si un constat change de statut (fiche, index, journal, rapport, plan, support).</li>
+<li><strong>Sauvegarder</strong> avant modification : <code>git</code> ou copie datée.</li>
+</ul>
+<hr>
+<h2 id="8-en-cas-de-probleme">8. En cas de problème</h2>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker ne démarre pas</td>
+<td>Vérifier Docker Desktop, <code>docker info</code>, redémarrer le service</td>
+</tr>
+<tr>
+<td>Port 3000 occupé</td>
+<td><code>lsof -i :3000</code>, changer le port dans <code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>Juice Shop ne répond pas</td>
+<td><code>docker logs &lt;conteneur&gt;</code>, attendre 30 s, vérifier <code>curl</code></td>
+</tr>
+<tr>
+<td>Burp ne capture pas</td>
+<td>Vérifier le proxy Firefox, le certificat CA, l'état d'Intercept</td>
+</tr>
+<tr>
+<td>F02 UNION échoue</td>
+<td>Ajuster le nombre de colonnes et les parenthèses ; documenter l'échec</td>
+</tr>
+<tr>
+<td>F11 pas de callback</td>
+<td>Vérifier le listener, tester une URL externe, consulter les logs</td>
+</tr>
+<tr>
+<td>F19 code refusé</td>
+<td>Vérifier l'encodage URL (<code>%7D</code>, <code>%23</code>), tester sur un panier neuf</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Feuille de route établie le 10 décembre 2026. Mettre à jour au fur et à mesure de l'avancement.</em></p>
+</body>
+</html>

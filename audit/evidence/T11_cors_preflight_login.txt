@@ -1,0 +1,33 @@
+=== PREUVE T11 — cors preflight login ===
+Date (UTC)   : 2026-12-02T18:43:56Z
+Cible        : http://127.0.0.1:3000
+Compte       : -
+Outil        : script Python (requests) — à rejouer dans Caido Replay / Burp Repeater
+Référentiel  : A02:2025 Security Misconfiguration
+Observation  : réponse à la requête de pré-vérification CORS
+Verdict      : NON CONFORME
+
+--- REQUÊTE ---
+OPTIONS http://127.0.0.1:3000/rest/user/login HTTP/1.1
+User-Agent: python-requests/2.33.0
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Origin: https://evil.example
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+Content-Length: 0
+
+--- RÉPONSE ---
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Headers: content-type
+Content-Length: 0
+Date: Wed, 02 Dec 2026 18:43:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+

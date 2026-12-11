@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet d&#x27;audit — index des livrables</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<h1 id="projet-daudit-owasp-juice-shop-v2050">Projet d'audit — OWASP Juice Shop v20.5.0</h1>
+<p><strong>Audit des applications à l'aide de Caido et Burp Suite</strong><br>
+Module « Cybersécurité et audit de sécurité » — Sujet I.1</p>
+<hr>
+<h2 id="1-en-bref">1. En bref</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cible</strong></td>
+<td>OWASP Juice Shop v20.5.0, <code>http://127.0.0.1:3000</code></td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>Audit web/API, boîte grise, laboratoire local</td>
+</tr>
+<tr>
+<td><strong>Période des preuves</strong></td>
+<td>2 décembre 2026</td>
+</tr>
+<tr>
+<td><strong>Version du package</strong></td>
+<td>1.1 — 10 décembre 2026</td>
+</tr>
+<tr>
+<td><strong>Constats</strong></td>
+<td>19 documentés : <strong>16 confirmés</strong>, <strong>2 partiels</strong> (F02, F11), <strong>1 hypothèse</strong> (F19), <strong>1 contrôle négatif</strong> (F20)</td>
+</tr>
+<tr>
+<td><strong>Sévérités confirmées</strong></td>
+<td>2 critiques, 1 élevé, 13 moyens, 0 faible</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Honnêteté du décompte</strong> : F02 (SQLi recherche) et F11 (SSRF) sont partiels ; F19 (coupon) est une hypothèse non confirmée. Ils sont exclus du décompte des vulnérabilités confirmées. Aucune capture Burp/Caido n'a été fabriquée : les preuves sont des fichiers HTTP bruts produits par les scripts Python, et les captures GUI restent à produire.</p>
+</blockquote>
+<hr>
+<h2 id="2-livrables">2. Livrables</h2>
+<table>
+<thead>
+<tr>
+<th>Livrable</th>
+<th>Fichier</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rapport d'audit</strong></td>
+<td><code>rapport/rapport_audit.md</code></td>
+<td>Rapport complet : résumé exécutif, méthodologie, 19 constats, plan, conformité, limites, annexes</td>
+</tr>
+<tr>
+<td><strong>Dossier théorique</strong></td>
+<td><code>theorique/dossier_theorique.md</code></td>
+<td>Concepts, proxy, Caido, Burp, référentiels, cadre légal, méthodologie</td>
+</tr>
+<tr>
+<td><strong>Support de soutenance</strong></td>
+<td><code>soutenance/support_soutenance.md</code></td>
+<td>18 diapositives + notes d'orateur + démo + questions probables</td>
+</tr>
+<tr>
+<td><strong>Journal de test</strong></td>
+<td><code>audit/journal_tests.md</code></td>
+<td>60 résultats, preuves R2/R3, correspondance constats ↔ preuves</td>
+</tr>
+<tr>
+<td><strong>Fiches de constat</strong></td>
+<td><code>audit/findings/</code></td>
+<td>20 fiches F01–F20 + <code>index.md</code></td>
+</tr>
+<tr>
+<td><strong>Grille de conformité</strong></td>
+<td><code>audit/grille_conformite.csv</code> / <code>.md</code></td>
+<td>Mapping OWASP/API/ASVS/WSTG/ISO/RGPD/PCI DSS</td>
+</tr>
+<tr>
+<td><strong>Plan de remédiation</strong></td>
+<td><code>audit/plan_remediation.csv</code> / <code>.md</code></td>
+<td>Actions P1/P2/P3, responsables, échéances, vérification</td>
+</tr>
+<tr>
+<td><strong>Lab reproductible</strong></td>
+<td><code>lab/docker-compose.yml</code>, <code>lab/README.md</code></td>
+<td>Juice Shop v20.5.0, port lié à <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><strong>Walkthrough GUI</strong></td>
+<td><code>walkthrough/burp_caido_walkthrough.md</code></td>
+<td>Manipulations Burp/Caido et captures à produire</td>
+</tr>
+<tr>
+<td><strong>Preuves brutes</strong></td>
+<td><code>audit/evidence/</code></td>
+<td>73 fichiers T01–T12, R2_<em>, R3_</em></td>
+</tr>
+<tr>
+<td><strong>Scripts</strong></td>
+<td><code>audit/scripts/</code></td>
+<td><code>run_audit.py</code>, <code>run2.py</code>, <code>run3.py</code>, <code>audit_lib.py</code>, <code>cvss_check.py</code>, <code>build_docs.py</code></td>
+</tr>
+<tr>
+<td><strong>Autorisation</strong></td>
+<td><code>templates/autorisation_test.md</code></td>
+<td>Modèle à compléter et signer</td>
+</tr>
+<tr>
+<td><strong>Feuille de route</strong></td>
+<td><code>RESTE_A_FAIRE.md</code></td>
+<td>Ce qui reste à faire, avec commandes et payloads</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-comment-lire-ce-package">3. Comment lire ce package</h2>
+<h3 id="pour-decouvrir-le-projet">Pour découvrir le projet</h3>
+<ol>
+<li>Lire le <strong>résumé exécutif</strong> du rapport (<code>rapport/rapport_audit.md</code>, début).</li>
+<li>Regarder la <strong>synthèse chiffrée</strong> et le <strong>tableau des constats</strong> (sections 4.1 et 4.2).</li>
+<li>Parcourir les <strong>trois risques majeurs</strong> (F01, F12, F03) et le plan P1/P2/P3.</li>
+</ol>
+<h3 id="pour-comprendre-la-demarche">Pour comprendre la démarche</h3>
+<ol>
+<li>Lire le <strong>dossier théorique</strong> (<code>theorique/dossier_theorique.md</code>).</li>
+<li>Lire la <strong>méthodologie</strong> du rapport (section 2).</li>
+<li>Consulter le <strong>journal de test</strong> (<code>audit/journal_tests.md</code>) pour la traçabilité.</li>
+</ol>
+<h3 id="pour-reproduire">Pour reproduire</h3>
+<ol>
+<li>Démarrer le lab : <code>cd lab &amp;&amp; docker compose up -d</code>.</li>
+<li>Vérifier <code>curl http://127.0.0.1:3000/</code> → <code>200</code>.</li>
+<li>Lancer les scripts : <code>python3 audit/scripts/run_audit.py</code>, <code>run2.py</code>, <code>run3.py</code>.</li>
+<li>Comparer avec <code>audit/evidence/</code>.</li>
+</ol>
+<h3 id="pour-preparer-la-soutenance">Pour préparer la soutenance</h3>
+<ol>
+<li>Lire <code>soutenance/support_soutenance.md</code>.</li>
+<li>Choisir une démo : F01 (Repeater) ou F05 (deux sessions A/B).</li>
+<li>Préparer un repli si le lab ne démarre pas : montrer les preuves brutes.</li>
+</ol>
+<hr>
+<h2 id="4-structure-du-dossier">4. Structure du dossier</h2>
+<pre><code class="language-text">projet_audit/
+├── README.md                        ← ce fichier
+├── RESTE_A_FAIRE.md                 ← feuille de route
+├── rapport/
+│   └── rapport_audit.md             ← rapport complet
+├── theorique/
+│   └── dossier_theorique.md         ← dossier théorique
+├── soutenance/
+│   └── support_soutenance.md        ← support de soutenance
+├── audit/
+│   ├── findings/                    ← 20 fiches + index
+│   ├── evidence/                    ← preuves HTTP brutes
+│   ├── scripts/                     ← scripts Python
+│   ├── journal_tests.md             ← journal consolidé
+│   ├── grille_conformite.csv/.md    ← conformité
+│   ├── plan_remediation.csv/.md     ← remédiation
+│   └── findings_meta.json           ← métadonnées canoniques
+├── lab/
+│   ├── docker-compose.yml           ← Juice Shop v20.5.0
+│   └── README.md                    ← démarrage/arrêt
+├── walkthrough/
+│   └── burp_caido_walkthrough.md    ← rejeu GUI
+├── templates/
+│   ├── autorisation_test.md         ← à signer
+│   └── rapport_audit.md             ← modèle
+└── captures/                        ← à remplir par l'auditeur
+</code></pre>
+<hr>
+<h2 id="5-statuts-utilises">5. Statuts utilisés</h2>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Définition</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confirmé</strong></td>
+<td>Preuve serveur non ambiguë, impact démontré</td>
+<td>F01, F05, F10, F12</td>
+</tr>
+<tr>
+<td><strong>Partiel</strong></td>
+<td>Vecteur démontré, impact non finalisé</td>
+<td>F02 (SQLi sans extraction), F11 (SSRF sans callback)</td>
+</tr>
+<tr>
+<td><strong>Non confirmé</strong></td>
+<td>Test invalide ou hypothèse non reproduite</td>
+<td>F19 (code coupon invalide)</td>
+</tr>
+<tr>
+<td><strong>Contrôle négatif</strong></td>
+<td>Absence de vulnérabilité sur le vecteur testé</td>
+<td>F20 (TRACE, XSS commentaires)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6-chiffres-cles">6. Chiffres clés</h2>
+<table>
+<thead>
+<tr>
+<th>Sévérité (CVSS v3.1)</th>
+<th style="text-align: right;">Confirmés</th>
+<th style="text-align: right;">Partiels</th>
+<th style="text-align: right;">Hypothèse</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critique</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Élevé</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Moyen</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Faible</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Top 3</strong> : F01 SQLi d'authentification (9.8), F12 reset de mot de passe (9.1), F03 JWT <code>alg=none</code> (8.2).</p>
+<hr>
+<h2 id="7-prerequis-et-reproductibilite">7. Prérequis et reproductibilité</h2>
+<ul>
+<li>Docker Engine/Desktop + Docker Compose v2.</li>
+<li>Python 3 avec <code>requests</code> (<code>python3 -m pip install requests</code>).</li>
+<li>Pour régénérer les PDF : <code>markdown</code> et <code>weasyprint</code> (<code>python3 -m pip install markdown weasyprint</code>), puis <code>python3 audit/scripts/build_docs.py</code>.</li>
+<li>Burp Suite Community et/ou Caido pour le rejeu GUI.</li>
+</ul>
+<p>Le lab est <strong>strictement local</strong> : <code>127.0.0.1:3000</code>. Ne jamais l'exposer sur le réseau.</p>
+<hr>
+<h2 id="8-limites-connues">8. Limites connues</h2>
+<ul>
+<li>Le lab n'était pas disponible lors de la revue finale (Docker arrêté, port 3000 fermé) : les preuves n'ont pas été rejouées le 10 décembre 2026.</li>
+<li>Les captures Burp/Caido ne sont pas encore produites.</li>
+<li>F02, F11 et F19 ne sont pas confirmés.</li>
+<li>Le re-test après remédiation n'a pas été réalisé.</li>
+<li>crAPI n'a pas été audité.</li>
+</ul>
+<p>Voir <code>RESTE_A_FAIRE.md</code> pour la liste actionnable.</p>
+<hr>
+<h2 id="9-version-et-contact">9. Version et contact</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Version</strong></td>
+<td>1.1 — 10 décembre 2026</td>
+</tr>
+<tr>
+<td><strong>Auteur</strong></td>
+<td><code>[Nom Prénom]</code></td>
+</tr>
+<tr>
+<td><strong>Établissement</strong></td>
+<td><code>[Établissement]</code></td>
+</tr>
+<tr>
+<td><strong>Encadrant</strong></td>
+<td><code>[Nom de l'encadrant]</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Package pédagogique. Les preuves sont synthétiques et proviennent d'un laboratoire local ; aucune donnée de production n'a été utilisée.</em></p>
+</body>
+</html>

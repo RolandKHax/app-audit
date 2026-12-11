@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index des constats — OWASP Juice Shop v20.5.0</title>
+<style>
+@page {
+  size: A4 landscape;
+  margin: 16mm 14mm 15mm 14mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<h1 id="index-des-constats-daudit-owasp-juice-shop-v2050-lab-local-1270013000">Index des constats d'audit — OWASP Juice Shop v20.5.0 (lab local 127.0.0.1:3000)</h1>
+<p><strong>Date de l'audit</strong> : 2 décembre 2026 (preuves horodatées) — <strong>Version du rapport</strong> : 1.1 (10 décembre 2026)<br>
+<strong>Cible</strong> : <code>http://127.0.0.1:3000</code> — OWASP Juice Shop v20.5.0, Node.js 22, base SQLite<br>
+<strong>Méthode</strong> : OWASP WSTG 4.2, ASVS 5.0.0, OWASP Top 10:2025, OWASP API Top 10:2023<br>
+<strong>Outillage</strong> : scripts Python (<code>requests</code>) pour les preuves brutes reproductibles ; Burp Suite / Caido pour le rejeu GUI (captures à compléter par l'auditeur — voir <code>walkthrough/burp_caido_walkthrough.md</code>)</p>
+<blockquote>
+<p><strong>Périmètre et honnêteté du décompte.</strong> 19 vulnérabilités sont documentées. <strong>16 sont confirmées</strong> par une preuve serveur reproductible. <strong>F02 (SQLi) et F11 (SSRF) sont partiellement confirmées</strong> : pour F02, les erreurs SQL sont démontrées mais l'extraction UNION ne l'est pas ; pour F11, le vecteur est identifié mais aucun callback vers un listener n'a été observé. <strong>F19 (coupon) est une hypothèse non confirmée</strong> : le code testé était invalide. Ces trois constats sont exclus du décompte des vulnérabilités confirmées et présentés comme limites/à finaliser. Le contrôle négatif F20 ne compte pas comme vulnérabilité.</p>
+</blockquote>
+<h2 id="1-constats-confirmes-16">1. Constats confirmés (16)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constat</th>
+<th>OWASP Top 10 2025</th>
+<th>API Top 10 2023</th>
+<th>CVSS v3.1</th>
+<th>Score</th>
+<th>Sévérité</th>
+<th>Statut</th>
+<th>Preuves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>SQLi sur /rest/user/login (<code>' OR 1=1--</code> → admin)</td>
+<td>A05 Injection</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></td>
+<td>9.8</td>
+<td>Critique</td>
+<td>Confirmé</td>
+<td>T06_contournement_authentification.txt, T06_temoin_authentification.txt, R2_10_jeton_apres_logout.txt</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Réponse de sécurité devinée + reset sans verrouillage</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></td>
+<td>9.1</td>
+<td>Critique</td>
+<td>Confirmé</td>
+<td>R2_04_reinitialisation_mdp.txt, R3_07_reset_password_jim.txt</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>JWT forgé avec algorithme <code>none</code> accepté</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</code></td>
+<td>8.2</td>
+<td>Élevé</td>
+<td>Confirmé</td>
+<td>R2_07_jwt_alg_none.txt, R3_05_jwt_alg_none.txt</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>Réutilisation du jeton après logout</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</code></td>
+<td>5.4</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>R2_10, T04_reutilisation_du_jeton_apres_logout.txt</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>BOLA panier + BFLA annuaire (<code>/api/Users</code>)</td>
+<td>A01 Broken Access Control</td>
+<td>API1 BOLA ; API5 BFLA</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</code></td>
+<td>6.5</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T05_bola_panier_d_un_autre_utilisateur.txt, T05_bola_lecture_article_panier.txt, T05_bola_fiche_utilisateur.txt, T05_bfla_liste_des_utilisateurs.txt, R2_10</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>Modification d'un item de panier tiers via <code>/api/BasketItems/:id</code></td>
+<td>A01 Broken Access Control</td>
+<td>API1 Broken Object Level Authorization (BOLA)</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N</code></td>
+<td>4.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>R2_08_bola_panier_tiers.txt, R3_06_bola_item_panier.txt</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>Champ <code>role</code> contrôlable à l'inscription</td>
+<td>A01 Broken Access Control</td>
+<td>API3 Broken Object Property Level Authorization</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></td>
+<td>6.5</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T02_mass_assignment_role_admin.txt</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>Politique de mot de passe absente (<code>1</code> accepté)</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></td>
+<td>6.5</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T02_inscription_mot_de_passe_faible.txt</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>15 échecs en ~0,3 s, aucun 429</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication ; API4 Unrestricted Resource Consumption</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></td>
+<td>6.5</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T03_limitation_des_tentatives.txt</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Entité externe XML résolue (lecture de <code>/etc/passwd</code>)</td>
+<td>A05 Injection</td>
+<td>—</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</code></td>
+<td>6.5</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T09_upload_xml_avec_entite_externe.txt</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>Question de sécurité accessible sans authentification</td>
+<td>A07 Authentication Failures</td>
+<td>API2 Broken Authentication</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>5.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T03_question_secrete_d_un_tiers.txt, R3_07</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Origine wildcard sur les API</td>
+<td>A02 Security Misconfiguration</td>
+<td>API8 Security Misconfiguration</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>5.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T11_cors_api_publique.txt, T11_cors_preflight_login.txt</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>HSTS, CSP, Referrer-Policy, COOP, CORP absents</td>
+<td>A02 Security Misconfiguration</td>
+<td>API8 Security Misconfiguration</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>5.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T01_en_tetes_page_d_accueil.txt, T01_en_tetes_api_produits.txt</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>Stacktraces et <code>SQLITE_ERROR</code> renvoyés au client</td>
+<td>A10 Mishandling of Exceptional Conditions</td>
+<td>API8 Security Misconfiguration</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>5.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T11_erreur_500_commandes.txt, T11_erreur_json_malforme.txt, T09_upload_xml_avec_entite_externe.txt</td>
+</tr>
+<tr>
+<td>F17</td>
+<td><code>/ftp</code>, <code>/support/logs</code>, <code>/metrics</code>, <code>/api-docs</code> exposés</td>
+<td>A02 Security Misconfiguration</td>
+<td>API9 Improper Inventory Management</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>5.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T08_listing_repertoire_ftp.txt, T08_journaux_exposes.txt, T11_endpoint_metrics.txt, T11_documentation_api.txt</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>Quantité négative acceptée, commande de panier vide</td>
+<td>A06 Insecure Design</td>
+<td>API6 Unrestricted Access to Sensitive Business Flows</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N</code></td>
+<td>4.3</td>
+<td>Moyen</td>
+<td>Confirmé</td>
+<td>T12_quantite_negative.txt, T12_commande_panier_vide.txt, T12_verification_quantite.txt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-constats-partiels-2">2. Constats partiels (2)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constat</th>
+<th>OWASP Top 10 2025</th>
+<th>API Top 10 2023</th>
+<th>CVSS v3.1</th>
+<th>Score</th>
+<th>Sévérité</th>
+<th>Statut</th>
+<th>Preuves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F02</td>
+<td>SQLi potentielle sur <code>/rest/products/search</code> (extraction non démontrée)</td>
+<td>A05 Injection</td>
+<td>—</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></td>
+<td>7.5</td>
+<td>Élevé (potentiel)</td>
+<td>Partiel</td>
+<td>T06_erreur_sql_recherche.txt, T06_injection_booleenne_vrai.txt, T06_injection_booleenne_faux.txt, R2_05, R3_02</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>SSRF potentielle sur <code>/profile/image/url</code> (callback non observé)</td>
+<td>A01 Broken Access Control (SSRF rattachée en 2025)</td>
+<td>API7 Server Side Request Forgery (SSRF)</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:L</code></td>
+<td>5.4</td>
+<td>Moyen</td>
+<td>Partiel</td>
+<td>R2_06_ssrf_listener.txt, R3_04_ssrf_url_utilisateur.txt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-hypothese-non-confirmee-1">3. Hypothèse non confirmée (1)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constat</th>
+<th>OWASP Top 10 2025</th>
+<th>API Top 10 2023</th>
+<th>CVSS v3.1</th>
+<th>Score</th>
+<th>Sévérité</th>
+<th>Statut</th>
+<th>Preuves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F19</td>
+<td>Coupon Z85 prévisible — test invalide, à refaire (<code>l}6D#hz3Tq</code>)</td>
+<td>A06 Insecure Design</td>
+<td>API6 Unrestricted Access to Sensitive Business Flows</td>
+<td><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N</code></td>
+<td>4.3</td>
+<td>Moyen (hypothèse)</td>
+<td>Non confirmé</td>
+<td>R2_03_coupon_valide.txt, R3_03_coupon_z85.txt, T12_coupon_obsolete.txt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-repartition">4. Répartition</h2>
+<table>
+<thead>
+<tr>
+<th>Sévérité (CVSS v3.1)</th>
+<th style="text-align: right;">Confirmés</th>
+<th style="text-align: right;">Partiels</th>
+<th style="text-align: right;">Hypothèse</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critique</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Élevé</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Moyen</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Faible</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lecture</strong> : le risque confirmé est dominé par deux constats critiques (F01 contournement d'authentification, F12 réinitialisation du compte <code>jim</code>) et un constat élevé (F03 JWT <code>alg=none</code>). Les 13 constats moyens confirmés portent sur le contrôle d'accès (F05, F06), l'authentification (F04, F08, F09, F13), l'injection XXE (F10), la configuration (F14, F15, F16, F17) et la logique métier (F18).</p>
+<h2 id="5-controles-negatifs-non-vulnerables-dans-le-perimetre-teste">5. Contrôles négatifs (non vulnérables dans le périmètre testé)</h2>
+<ul>
+<li><strong>TRACE</strong> : non réflexif (redirection vers la page d'accueil) — voir <code>R3_08_trace.txt</code>.</li>
+<li><strong>XSS stocké via commentaires</strong> : le commentaire est neutralisé (stocké vide : <code>comment: ""</code>) par le nettoyage HTML et le CAPTCHA — voir <code>R2_02_stockage_commentaire_xss.txt</code>. Le test ne couvre que ce vecteur ; les autres surfaces de saisie restent à tester au navigateur.</li>
+<li><strong>Réinitialisation sur les comptes auditeurs</strong> : aucun n'a de réponse de sécurité configurée ; le test positif a été réalisé sur le compte démo <code>jim</code> (réponse <code>Samuel</code>).</li>
+</ul>
+<h2 id="6-methode-de-cotation">6. Méthode de cotation</h2>
+<p>Les scores CVSS v3.1 sont calculés avec l'implémentation de la formule officielle FIRST (<code>audit/scripts/audit_lib.py</code>, fonction <code>cvss31</code>), vérifiée sur les vecteurs de référence (<code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code> → 9.8 ; <code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code> → 7.5). Les 19 vecteurs ont été recalculés lors de la revue qualité du 10 décembre 2026 : tous sont cohérents avec les scores affichés. La règle d'arrondi officielle (roundup au dixième supérieur) est appliquée.</p>
+<p><strong>Seuils qualitatifs CVSS v3.1</strong> : Critique 9.0–10.0 ; Élevé 7.0–8.9 ; Moyen 4.0–6.9 ; Faible 0.1–3.9. Les fiches F07–F10 (6.5) sont des constats <strong>Moyens</strong> ; F18 (4.3) est <strong>Moyen</strong>. Les libellés ont été corrigés lors de la revue.</p>
+<h2 id="7-preuves-brutes">7. Preuves brutes</h2>
+<p>Répertoire <code>audit/evidence/</code> : 73 fichiers (première passe T01–T12, deuxième passe R2_<em>, troisième passe R3_</em>). Chaque preuve contient la requête HTTP brute, la réponse, la date, la cible et le verdict. Les preuves sont référencées dans le journal consolidé (<code>audit/journal_tests.md</code>).</p>
+<h2 id="8-limites">8. Limites</h2>
+<ul>
+<li><strong>F02</strong> : l'extraction UNION n'est pas démontrée ; le payload doit être ajusté au nombre de colonnes et rejoué.</li>
+<li><strong>F11</strong> : aucun callback vers le listener ; la preuve réseau doit être produite avec Burp Collaborator, Caido ou un listener contrôlé.</li>
+<li><strong>F19</strong> : le code testé (<code>l$G&lt;-hz3Tq</code>) ne correspond pas à <code>DEC26-10</code> (encodage correct : <code>l}6D#hz3Tq</code>) ; le test doit être refait.</li>
+<li><strong>Captures GUI Burp/Caido</strong> : non encore intégrées ; le walkthrough décrit les manipulations à reproduire.</li>
+<li><strong>Sessions de test</strong> : certaines preuves T05 contiennent un cookie résiduel de la session administrateur ; le rejeu GUI doit utiliser deux profils de navigateur distincts pour lever toute ambiguïté. Les preuves R2_08, R3_06 et R2_10 sont, elles, produites avec des sessions propres.</li>
+<li><strong>Re-test après remédiation</strong> : non réalisé à ce stade ; le plan de remédiation définit les critères de vérification.</li>
+</ul>
+</body>
+</html>

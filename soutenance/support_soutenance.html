@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support de soutenance — audit Juice Shop</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @top-right {
+    content: "Audit Juice Shop v20.5.0 — v1.1";
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 7.5pt;
+    color: #6b7a8c;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+    font-size: 8pt;
+    color: #6b7a8c;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+html { font-size: 10.2pt; }
+body {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #1d2733;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: auto;
+}
+h1, h2, h3, h4 {
+  font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
+  color: #0f2a44;
+  line-height: 1.22;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  margin: 0 0 8mm 0;
+  padding-bottom: 2.5mm;
+  border-bottom: 2.2pt solid #0f2a44;
+  string-set: doc-title content();
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c7d2de;
+}
+h3 { font-size: 11.6pt; margin: 5.5mm 0 2mm 0; }
+h4 { font-size: 10.4pt; margin: 4mm 0 1.5mm 0; }
+p { margin: 0 0 2.6mm 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 0.8mm; }
+strong { color: #0c2237; }
+a { color: #165a92; text-decoration: none; }
+hr { border: none; border-top: 0.6pt solid #d5dde6; margin: 5mm 0; }
+blockquote {
+  margin: 3mm 0;
+  padding: 2.4mm 4mm;
+  border-left: 3pt solid #c8963e;
+  background: #fbf7ee;
+  color: #3c4652;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "Adwaita Mono", "Nimbus Mono PS", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0.2mm 1mm;
+  border-radius: 1.2mm;
+  word-wrap: break-word;
+}
+pre {
+  background: #f4f6f9;
+  border: 0.5pt solid #d8e0e8;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.35; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+thead { display: table-header-group; }
+th {
+  background: #0f2a44;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 1.6mm;
+  border: 0.4pt solid #0f2a44;
+  vertical-align: bottom;
+}
+td {
+  padding: 1.3mm 1.6mm;
+  border: 0.4pt solid #c9d3de;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { page-break-inside: avoid; }
+td, th { hyphens: manual; }
+td:nth-child(11), th:nth-child(11) { min-width: 18mm; }
+img { max-width: 100%; }
+.page-break { page-break-before: always; }
+.cover {
+  page-break-after: always;
+  padding-top: 30mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 1.6pt;
+  text-transform: uppercase;
+  color: #b07a1e;
+  margin-bottom: 4mm;
+}
+.cover h1 {
+  page-break-before: avoid;
+  font-size: 30pt;
+  border-bottom: 3pt solid #0f2a44;
+  margin-bottom: 6mm;
+  string-set: doc-title content();
+}
+.cover .subtitle { font-size: 15pt; color: #41556b; margin-bottom: 18mm; }
+.cover .meta { font-size: 10.5pt; color: #253548; }
+.cover .meta td { border: none; padding: 1.2mm 0; background: none !important; }
+.cover .meta td:first-child { width: 42mm; color: #6b7a8c; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc a { color: #1d2733; }
+.toc li { margin: 1mm 0; }
+.small { font-size: 8.5pt; color: #5a6978; }
+</style>
+</head>
+<body>
+<section class="cover"><div class="kicker">Module Cybersécurité et audit de sécurité — Sujet I.1</div><h1>Support de soutenance</h1><div class="subtitle">Audit de OWASP Juice Shop v20.5.0 avec Caido et Burp Suite</div><table class="meta"><tr><td>Présentateur</td><td>[Nom Prénom]</td></tr><tr><td>Établissement</td><td>[Établissement / filière]</td></tr><tr><td>Durée</td><td>12 min + 3 min de démonstration + 5 min de questions</td></tr><tr><td>Version</td><td>1.1 — 10 décembre 2026</td></tr></table></section><h2 id="fiche-documentaire">Fiche documentaire</h2>
+<h2 id="diapositive-1-titre">Diapositive 1 — Titre</h2>
+<p><strong>Audit de sécurité de OWASP Juice Shop v20.5.0</strong><br>
+<em>Applications web et API avec Caido et Burp Suite</em></p>
+<ul>
+<li>Module Cybersécurité et audit de sécurité — Sujet I.1</li>
+<li><code>[Nom Prénom]</code></li>
+<li><code>[Établissement]</code>, <code>[Date]</code></li>
+</ul>
+<p><strong>Notes</strong> : « Bonjour. Je vais présenter l'audit de sécurité que j'ai mené sur OWASP Juice Shop v20.5.0, une application web volontairement vulnérable, avec une démarche structurée autour de Caido et Burp Suite. Je présenterai le périmètre, la méthodologie, les constats principaux, le plan de remédiation et les limites. »</p>
+<hr>
+<h2 id="diapositive-2-problematique-et-objectifs">Diapositive 2 — Problématique et objectifs</h2>
+<p><strong>Problématique</strong> : comment auditer une application web et son API de manière reproductible, priorisée et défendable ?</p>
+<p><strong>Objectifs</strong> :</p>
+<ol>
+<li>Cadrer un périmètre et une autorisation.</li>
+<li>Cartographier l'application et son API.</li>
+<li>Identifier et valider des vulnérabilités.</li>
+<li>Coter le risque (CVSS v3.1).</li>
+<li>Relier les constats aux référentiels.</li>
+<li>Produire un plan de remédiation vérifiable.</li>
+</ol>
+<p><strong>Notes</strong> : « L'objectif n'est pas de lancer un scanner et de recopier des alertes. Il s'agit de comprendre l'application, de reproduire les faiblesses, de distinguer le confirmé du potentiel et de proposer des corrections priorisées. »</p>
+<hr>
+<h2 id="diapositive-3-perimetre-et-cadre">Diapositive 3 — Périmètre et cadre</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cible</td>
+<td>OWASP Juice Shop v20.5.0</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:3000</code></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Audit web/API, boîte grise, lab local</td>
+</tr>
+<tr>
+<td>Périmètre</td>
+<td>Authentification, session, autorisation, injection, configuration, logique métier</td>
+</tr>
+<tr>
+<td>Exclusions</td>
+<td>Production, DoS, ingénierie sociale, crAPI</td>
+</tr>
+<tr>
+<td>Cadre</td>
+<td>Autorisation écrite, données synthétiques, non-dommage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong> : « La cible est un laboratoire local, accessible uniquement sur la boucle locale. Même si l'application est volontairement vulnérable, j'ai formalisé une autorisation et un périmètre. Les tests de déni de service et d'ingénierie sociale sont exclus. »</p>
+<hr>
+<h2 id="diapositive-4-methodologie">Diapositive 4 — Méthodologie</h2>
+<pre><code class="language-text">Cadrage → Reconnaissance → Cartographie → Tests
+   → Validation → Cotation CVSS → Rapport → Restitution
+</code></pre>
+<p><strong>Référentiels</strong> :</p>
+<ul>
+<li>OWASP WSTG 4.2 (comment tester)</li>
+<li>OWASP ASVS 5.0 (exigences)</li>
+<li>OWASP Top 10:2025 (risques applicatifs)</li>
+<li>OWASP API Top 10:2023 (risques API)</li>
+<li>CVSS v3.1 (sévérité)</li>
+<li>ISO 27001 / RGPD / PCI DSS (gouvernance)</li>
+</ul>
+<p><strong>Notes</strong> : « La méthodologie combine le WSTG pour les tests, l'ASVS pour les exigences, le Top 10 pour la classification et CVSS pour la priorisation. Chaque constat est qualifié : confirmé, partiel, non confirmé ou contrôle négatif. »</p>
+<hr>
+<h2 id="diapositive-5-architecture-du-lab">Diapositive 5 — Architecture du lab</h2>
+<pre><code class="language-text">Navigateur ──► Burp / Caido ──► Juice Shop (Node 22)
+                                     │
+                                     ├── API REST /api/
+                                     ├── API REST /rest/
+                                     └── SQLite
+</code></pre>
+<ul>
+<li>Conteneur <code>bkimminich/juice-shop:v20.5.0</code></li>
+<li>Port <code>127.0.0.1:3000</code> uniquement</li>
+<li>Frontend Angular, backend Express</li>
+<li>Comptes de test A/B, compte admin, compte <code>jim</code></li>
+</ul>
+<p><strong>Notes</strong> : « L'application est une SPA Angular avec une API Express et une base SQLite. Le proxy s'intercale entre le navigateur et l'application. Le lab est déployé par Docker Compose, avec un port lié à la boucle locale. »</p>
+<hr>
+<h2 id="diapositive-6-outils-burp-suite-et-caido">Diapositive 6 — Outils : Burp Suite et Caido</h2>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Burp Community</th>
+<th>Caido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxy/Repeater</td>
+<td>Oui</td>
+<td>Oui (Replay)</td>
+</tr>
+<tr>
+<td>Automatisation</td>
+<td>Intruder bridé</td>
+<td>Automate + Workflows</td>
+</tr>
+<tr>
+<td>Scanner</td>
+<td>Non</td>
+<td>Plugin</td>
+</tr>
+<tr>
+<td>OAST</td>
+<td>Non (Pro)</td>
+<td>Non natif</td>
+</tr>
+<tr>
+<td>Points forts</td>
+<td>Écosystème, référence</td>
+<td>Légèreté, interface moderne, Student Plan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Complémentarité</strong> : Burp pour la richesse et les preuves GUI ; Caido pour la fluidité et les workflows.</p>
+<p><strong>Notes</strong> : « Burp Community est la référence, mais limité : pas de scanner, pas de Collaborator. Caido est plus léger et moderne. Le projet montre leur complémentarité : Burp pour le rejeu et les captures, Caido pour l'exploration et l'automatisation. »</p>
+<hr>
+<h2 id="diapositive-7-synthese-chiffree">Diapositive 7 — Synthèse chiffrée</h2>
+<table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th style="text-align: right;">Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constats documentés</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>Confirmés</td>
+<td style="text-align: right;"><strong>16</strong></td>
+</tr>
+<tr>
+<td>Partiels</td>
+<td style="text-align: right;"><strong>2</strong> (F02, F11)</td>
+</tr>
+<tr>
+<td>Hypothèse</td>
+<td style="text-align: right;"><strong>1</strong> (F19)</td>
+</tr>
+<tr>
+<td>Contrôle négatif</td>
+<td style="text-align: right;">1 (F20)</td>
+</tr>
+<tr>
+<td>Critiques</td>
+<td style="text-align: right;"><strong>2</strong></td>
+</tr>
+<tr>
+<td>Élevés</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td>Moyens</td>
+<td style="text-align: right;"><strong>13</strong></td>
+</tr>
+<tr>
+<td>Faibles</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong> : « 19 constats documentés, 16 confirmés, 2 partiels, 1 hypothèse. Les deux critiques sont F01 et F12 ; l'élevé est F03. Je distingue volontairement les constats confirmés des pistes non finalisées. »</p>
+<hr>
+<h2 id="diapositive-8-risque-n1-sqli-dauthentification-f01-98">Diapositive 8 — Risque n°1 : SQLi d'authentification (F01, 9.8)</h2>
+<pre><code class="language-http">POST /rest/user/login
+{&quot;email&quot;:&quot;' OR 1=1--&quot;,&quot;password&quot;:&quot;x&quot;}
+→ 200 OK, JWT admin
+</code></pre>
+<ul>
+<li>Aucune authentification nécessaire</li>
+<li>Prise de contrôle de l'application</li>
+<li>Impact : accès aux données et fonctions admin</li>
+</ul>
+<p><strong>Remédiation</strong> : requêtes paramétrées, validation, tests de non-régression.</p>
+<p><code>[CAPTURE F01 — Repeater + réponse + JWT décodé]</code></p>
+<p><strong>Notes</strong> : « C'est le constat le plus grave. La charge <code>' OR 1=1--</code> neutralise la clause de mot de passe et retourne le compte admin. Un attaquant non authentifié obtient un jeton administrateur. La correction est classique : requêtes paramétrées. »</p>
+<hr>
+<h2 id="diapositive-9-risque-n2-reset-de-mot-de-passe-f12-91">Diapositive 9 — Risque n°2 : reset de mot de passe (F12, 9.1)</h2>
+<ol>
+<li><code>GET /rest/user/security-question?email=jim@juice-sh.op</code> → question divulguée.</li>
+<li>Réponse <code>Samuel</code> devinée.</li>
+<li><code>POST /rest/user/reset-password</code> → <code>200</code>, mot de passe changé.</li>
+</ol>
+<ul>
+<li>Aucune authentification, aucun verrouillage efficace.</li>
+<li>20 tentatives sans <code>429</code>.</li>
+</ul>
+<p><strong>Remédiation</strong> : reset par jeton à usage unique, rate-limiting, notification, suppression des questions.</p>
+<p><code>[CAPTURE F12 — question + reset + réponse]</code></p>
+<p><strong>Notes</strong> : « Le deuxième critique est une chaîne : on découvre la question de sécurité, on devine la réponse, on change le mot de passe. Les questions de sécurité sont un mécanisme faible ; il faut les remplacer par un jeton à usage unique. »</p>
+<hr>
+<h2 id="diapositive-10-jwt-algnone-f03-82">Diapositive 10 — JWT <code>alg=none</code> (F03, 8.2)</h2>
+<ul>
+<li>Jeton forgé : <code>{"alg":"none","typ":"JWT"}</code></li>
+<li>Payload : <code>{"data":{"id":1,"role":"admin"}}</code></li>
+<li><code>GET /api/Users</code> → <code>200</code>, liste des 29 comptes.</li>
+</ul>
+<p><strong>Remédiation</strong> : liste blanche d'algorithmes, vérification obligatoire de la signature, rejet de <code>none</code>.</p>
+<p><code>[CAPTURE F03 — Decoder + requête + réponse]</code></p>
+<p><strong>Notes</strong> : « L'application accepte un JWT non signé. C'est une erreur de configuration classique : le serveur doit imposer une liste blanche d'algorithmes et vérifier la signature. »</p>
+<hr>
+<h2 id="diapositive-11-bolabfla-f05-65-f06-43">Diapositive 11 — BOLA/BFLA (F05, 6.5 ; F06, 4.3)</h2>
+<p>Avec un compte client A :</p>
+<ul>
+<li><code>GET /rest/basket/8</code> → panier de B</li>
+<li><code>GET /api/BasketItems/10</code> → item de B</li>
+<li><code>PUT /api/BasketItems/10</code> → modification du panier de B</li>
+<li><code>GET /api/Users/</code> → 29 comptes (e-mails, rôles, IP)</li>
+</ul>
+<p><strong>Cause</strong> : autorisation au niveau de l'authentification, pas de l'objet ni de la fonction.</p>
+<p><strong>Remédiation</strong> : contrôle de propriété, <code>/api/Users</code> admin only, tests A/B.</p>
+<p><code>[CAPTURE F05/F06 — deux sessions A/B + jeton décodé]</code></p>
+<p><strong>Notes</strong> : « Un client authentifié peut lire et modifier les paniers d'autres clients, et lister l'annuaire complet. C'est un défaut d'autorisation objet et fonction. La correction consiste à vérifier l'appartenance et le rôle à chaque requête. »</p>
+<hr>
+<h2 id="diapositive-12-xxe-f10-65">Diapositive 12 — XXE (F10, 6.5)</h2>
+<pre><code class="language-xml">&lt;!DOCTYPE foo [ &lt;!ENTITY xxe SYSTEM &quot;file:///etc/passwd&quot;&gt; ]&gt;
+&lt;root&gt;&amp;xxe;&lt;/root&gt;
+</code></pre>
+<ul>
+<li><code>POST /file-upload</code> → <code>410 Gone</code></li>
+<li>Le titre de l'erreur contient <code>root:x:0:0:root:/root:/bin/bash...</code></li>
+<li>Lecture de fichiers serveur démontrée.</li>
+</ul>
+<p><strong>Remédiation</strong> : désactiver DTD/entités externes, supprimer l'endpoint déprécié.</p>
+<p><code>[CAPTURE F10 — requête multipart + réponse 410]</code></p>
+<p><strong>Notes</strong> : « L'endpoint est déprécié et retourne 410, mais il traite quand même le XML et reflète <code>/etc/passwd</code> dans l'erreur. La correction est de désactiver les entités externes et de supprimer l'endpoint. »</p>
+<hr>
+<h2 id="diapositive-13-configuration-et-logique-metier">Diapositive 13 — Configuration et logique métier</h2>
+<table>
+<thead>
+<tr>
+<th>Constat</th>
+<th style="text-align: right;">CVSS</th>
+<th>Résumé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F14 CORS <code>*</code></td>
+<td style="text-align: right;">5.3</td>
+<td>Origine wildcard</td>
+</tr>
+<tr>
+<td>F15 En-têtes manquants</td>
+<td style="text-align: right;">5.3</td>
+<td>HSTS, CSP, Referrer-Policy, COOP/CORP</td>
+</tr>
+<tr>
+<td>F16 Erreurs détaillées</td>
+<td style="text-align: right;">5.3</td>
+<td>Stacktraces, SQLITE_ERROR</td>
+</tr>
+<tr>
+<td>F17 Endpoints publics</td>
+<td style="text-align: right;">5.3</td>
+<td><code>/ftp</code>, <code>/logs</code>, <code>/metrics</code>, <code>/api-docs</code></td>
+</tr>
+<tr>
+<td>F18 Logique panier</td>
+<td style="text-align: right;">4.3</td>
+<td>Quantité négative, panier vide</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong> : « Ces constats sont moins spectaculaires mais révèlent une maturité insuffisante. Ils sont souvent faciles à corriger : en-têtes, restriction d'endpoints, validation métier. »</p>
+<hr>
+<h2 id="diapositive-14-constats-partiels-et-hypothese-lhonnetete-de-laudit">Diapositive 14 — Constats partiels et hypothèse : l'honnêteté de l'audit</h2>
+<table>
+<thead>
+<tr>
+<th>Constat</th>
+<th>Statut</th>
+<th>Ce qui manque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F02 SQLi recherche</td>
+<td>Partiel</td>
+<td>Extraction UNION non démontrée</td>
+</tr>
+<tr>
+<td>F11 SSRF</td>
+<td>Partiel</td>
+<td>Aucun callback listener</td>
+</tr>
+<tr>
+<td>F19 Coupon</td>
+<td>Non confirmé</td>
+<td>Code testé invalide (<code>l$G&lt;-hz3Tq</code> ≠ <code>l}6D#hz3Tq</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Message</strong> : un audit crédible distingue le prouvé du potentiel.</p>
+<p><strong>Notes</strong> : « Je tiens à être transparent : trois constats ne sont pas finalisés. F02 montre des erreurs SQL mais pas d'extraction ; F11 n'a pas reçu de callback ; F19 a été testé avec un code invalide. Je les exclus du décompte confirmé et je propose des actions de confirmation. »</p>
+<hr>
+<h2 id="diapositive-15-plan-de-remediation">Diapositive 15 — Plan de remédiation</h2>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Constats</th>
+<th>Délai</th>
+<th>Exemples d'actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>F01, F12, F13, F03</td>
+<td>7 jours</td>
+<td>Requêtes paramétrées, reset par jeton, JWT signé</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>F05, F06, F07, F10, F02, F11</td>
+<td>30 jours</td>
+<td>Autorisation objet/fonction, XXE, SSRF</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>F04, F08, F09, F14–F19</td>
+<td>90 jours</td>
+<td>Session, mot de passe, rate-limit, en-têtes, CORS, endpoints, logique</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Suivi</strong> : taux de correction, délai moyen, taux de régression, couverture des tests A/B.</p>
+<p><strong>Notes</strong> : « Le plan est priorisé par risque et par impact. Les P1 sont à corriger avant toute mise en production. Chaque correction a un critère de vérification et un re-test. »</p>
+<hr>
+<h2 id="diapositive-16-conformite-et-gouvernance">Diapositive 16 — Conformité et gouvernance</h2>
+<table>
+<thead>
+<tr>
+<th>Référentiel</th>
+<th>Couverture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OWASP Top 10:2025</td>
+<td>A01, A02, A05, A06, A07, A10</td>
+</tr>
+<tr>
+<td>API Top 10:2023</td>
+<td>API1–API6, API8, API9 (API7 partiel)</td>
+</tr>
+<tr>
+<td>ASVS 5.0</td>
+<td>V1, V2, V3, V5, V6, V7, V8, V9, V13, V15, V16</td>
+</tr>
+<tr>
+<td>ISO 27001</td>
+<td>A.8.9, A.8.26, A.8.28, A.8.29…</td>
+</tr>
+<tr>
+<td>RGPD</td>
+<td>Art. 25, Art. 32</td>
+</tr>
+<tr>
+<td>PCI DSS</td>
+<td>6.2.4, 8.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong> : « Les constats sont reliés aux référentiels. Ce n'est pas une certification : c'est une lecture de conformité qui aide la gouvernance à prioriser. »</p>
+<hr>
+<h2 id="diapositive-17-limites-et-perspectives">Diapositive 17 — Limites et perspectives</h2>
+<p><strong>Limites</strong> :</p>
+<ul>
+<li>F02, F11, F19 non confirmés ;</li>
+<li>captures GUI à produire ;</li>
+<li>pas de re-test ;</li>
+<li>pas de crAPI ;</li>
+<li>pas de tests client-side exhaustifs ;</li>
+<li>pas de SCA/SAST.</li>
+</ul>
+<p><strong>Perspectives</strong> :</p>
+<ul>
+<li>finaliser les constats avec le lab ;</li>
+<li>étendre à crAPI ;</li>
+<li>automatiser les tests A/B dans la CI ;</li>
+<li>intégrer SAST/SCA/SBOM ;</li>
+<li>mesurer la maturité.</li>
+</ul>
+<p><strong>Notes</strong> : « Un audit honnête a des limites. Les perspectives montrent comment passer d'un exercice pédagogique à une démarche industrielle. »</p>
+<hr>
+<h2 id="diapositive-18-conclusion-et-questions">Diapositive 18 — Conclusion et questions</h2>
+<p><strong>3 messages à retenir</strong> :</p>
+<ol>
+<li>Les vulnérabilités les plus graves sont souvent <strong>simples</strong> : SQLi, reset, JWT.</li>
+<li>La <strong>méthode</strong> (WSTG, ASVS, CVSS) compte autant que l'outil.</li>
+<li>La <strong>correction vérifiée</strong> est la seule mesure qui compte.</li>
+</ol>
+<p><strong>Merci — Questions ?</strong></p>
+<p><code>[CAPTURE Site map / dashboard final]</code></p>
+<p><strong>Notes</strong> : « Pour conclure : les risques majeurs sont une injection SQL d'authentification et un reset de mot de passe devinable. La méthode et la preuve font la différence. La valeur de l'audit se mesure à la correction effective. Merci ; je suis disponible pour vos questions. »</p>
+<hr>
+<h2 id="scenario-de-demonstration-live-3-minutes">Scénario de démonstration live (3 minutes)</h2>
+<h3 id="option-a-demo-f01-recommandee">Option A — Démo F01 (recommandée)</h3>
+<ol>
+<li>Ouvrir Burp → Proxy → HTTP history, montrer <code>POST /rest/user/login</code>.</li>
+<li>Envoyer dans Repeater.</li>
+<li>Témoin : mauvais mot de passe → <code>401</code>.</li>
+<li>Attaque : <code>{"email":"' OR 1=1--","password":"x"}</code> → <code>200</code>.</li>
+<li>Decoder le JWT, montrer <code>role: admin</code>.</li>
+<li>Ouvrir <code>/api/Users</code> avec le jeton → liste des comptes.</li>
+</ol>
+<p><strong>Phrase de transition</strong> : « Une seule requête suffit à passer de non authentifié à administrateur. »</p>
+<h3 id="option-b-demo-f05-si-f01-est-bloquee">Option B — Démo F05 (si F01 est bloquée)</h3>
+<ol>
+<li>Deux navigateurs/profils A et B.</li>
+<li>Connexion A, puis <code>GET /rest/basket/&lt;id-B&gt;</code> → <code>200</code>.</li>
+<li>Montrer le jeton de A (<code>role: customer</code>) et le panier de B.</li>
+</ol>
+<h3 id="option-c-repli-sans-lab">Option C — Repli sans lab</h3>
+<p>Si le lab n'est pas disponible :</p>
+<ul>
+<li>montrer les fichiers de preuve <code>T06_contournement_authentification.txt</code> et <code>R2_10_jeton_apres_logout.txt</code> ;</li>
+<li>expliquer la requête et la réponse ;</li>
+<li>montrer la fiche F01 et le journal de test ;</li>
+<li>assumer : « Les preuves sont brutes et reproductibles ; les captures GUI sont dans le dossier de rendu. »</li>
+</ul>
+<hr>
+<h2 id="plan-de-presentation-12-minutes">Plan de présentation (12 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Diapositives</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–1:00</td>
+<td>1–2</td>
+<td>Titre, problématique, objectifs</td>
+</tr>
+<tr>
+<td>1:00–2:30</td>
+<td>3–5</td>
+<td>Périmètre, méthodologie, architecture</td>
+</tr>
+<tr>
+<td>2:30–4:00</td>
+<td>6–7</td>
+<td>Outils, synthèse chiffrée</td>
+</tr>
+<tr>
+<td>4:00–7:00</td>
+<td>8–11</td>
+<td>F01, F12, F03, F05/F06</td>
+</tr>
+<tr>
+<td>7:00–8:30</td>
+<td>12–14</td>
+<td>XXE, configuration, constats partiels</td>
+</tr>
+<tr>
+<td>8:30–10:00</td>
+<td>15–16</td>
+<td>Remédiation, conformité</td>
+</tr>
+<tr>
+<td>10:00–11:00</td>
+<td>17</td>
+<td>Limites, perspectives</td>
+</tr>
+<tr>
+<td>11:00–12:00</td>
+<td>18</td>
+<td>Conclusion, questions</td>
+</tr>
+<tr>
+<td>12:00–15:00</td>
+<td>Démo</td>
+<td>F01 ou F05</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="questions-probables-du-jury">Questions probables du jury</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Réponse courte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pourquoi 16 confirmés et pas 19 ?</td>
+<td>F02 et F11 sont partiels (impact non prouvé), F19 est une hypothèse avec un code invalide. Nous ne comptons que le prouvé.</td>
+</tr>
+<tr>
+<td>Pourquoi CVSS 6.5 pour F05 ?</td>
+<td>Le vecteur inclut la confidentialité élevée de l'annuaire (<code>C:H</code>), pas seulement le panier (<code>C:L</code>).</td>
+</tr>
+<tr>
+<td>Burp ou Caido ?</td>
+<td>Les deux sont complémentaires : Burp pour la référence et les captures, Caido pour la légèreté et les workflows.</td>
+</tr>
+<tr>
+<td>Avez-vous testé crAPI ?</td>
+<td>Non, c'est une limite assumée ; c'est une perspective pour couvrir l'API Top 10.</td>
+</tr>
+<tr>
+<td>Comment avez-vous évité les faux positifs ?</td>
+<td>Reproduction, témoin, comparaison, statut partiel lorsque l'impact n'est pas prouvé.</td>
+</tr>
+<tr>
+<td>Les captures sont-elles authentiques ?</td>
+<td>Les preuves HTTP sont brutes et horodatées ; les captures GUI sont à produire et clairement identifiées.</td>
+</tr>
+<tr>
+<td>Quel est le risque le plus grave ?</td>
+<td>F01 : SQLi d'authentification, 9.8, prise de contrôle admin sans authentification.</td>
+</tr>
+<tr>
+<td>Que faire en premier ?</td>
+<td>P1 : F01, F12, F13, F03 sous 7 jours.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="check-list-avant-la-soutenance">Check-list avant la soutenance</h2>
+<ul>
+<li>[ ] Relire le rapport et les 20 fiches (F01–F20).</li>
+<li>[ ] Vérifier que les chiffres sont cohérents (16/2/1).</li>
+<li>[ ] Insérer les captures GUI dans <code>captures/</code> et dans le support.</li>
+<li>[ ] Tester la démo F01 ou F05 dans le lab.</li>
+<li>[ ] Préparer un repli si le lab ne démarre pas.</li>
+<li>[ ] Vérifier l'autorisation signée.</li>
+<li>[ ] Chronométrer la présentation (12 minutes).</li>
+<li>[ ] Préparer les réponses aux questions probables.</li>
+<li>[ ] Sauvegarder le support en PDF et PPTX.</li>
+<li>[ ] Arriver avec une copie du rapport et du journal de test.</li>
+</ul>
+</body>
+</html>
