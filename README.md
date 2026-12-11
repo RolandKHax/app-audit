@@ -131,7 +131,7 @@ projet_audit/
 
 - Docker Engine/Desktop + Docker Compose v2.
 - Python 3 avec `requests` (`python3 -m pip install requests`).
-- Pour régénérer les PDF : `markdown` et `weasyprint` (`python3 -m pip install markdown weasyprint`), puis `python3 audit/scripts/build_docs.py`.
+- Pour régénérer les PDF : `markdown` et `weasyprint` (`python3 -m pip install markdown weasyprint`), puis `python3 audit/scripts/build_docs.py`. Le HTML intermédiaire n'est plus conservé : seuls les `.md` et `.pdf` sont versionnés.
 - Burp Suite Community et/ou Caido pour le rejeu GUI.
 
 Le lab est **strictement local** : `127.0.0.1:3000`. Ne jamais l'exposer sur le réseau.

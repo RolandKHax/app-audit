@@ -1,3 +1,6 @@
+# Artefacts de build (le HTML intermédiaire n'est pas versionné)
+*.html
+
 # Python
 __pycache__/
 *.py[cod]

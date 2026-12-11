@@ -179,7 +179,7 @@ Le contrôle négatif F20 ne couvre que les commentaires. Les autres surfaces (p
 
 ### 4.1 Régénérer les PDF (déjà fait)
 
-Les versions HTML et PDF sont générées par `audit/scripts/build_docs.py` (WeasyPrint). Le script utilise des chemins relatifs et produit les tableaux larges (journal, index, grille, plan) en **A4 paysage**.
+Les versions PDF sont générées par `audit/scripts/build_docs.py` (WeasyPrint). Le script utilise des chemins relatifs et produit les tableaux larges (journal, index, grille, plan) en **A4 paysage**. Le HTML intermédiaire n'est pas conservé.
 
 ```bash
 cd projet_audit
@@ -187,7 +187,7 @@ python3 -m pip install markdown weasyprint   # une seule fois
 python3 audit/scripts/build_docs.py
 ```
 
-La commande régénère tous les `.html` et `.pdf` à côté des sources Markdown. Elle doit être relancée après toute modification d'un livrable.
+La commande régénère tous les `.pdf` à côté des sources Markdown. Elle doit être relancée après toute modification d'un livrable.
 
 ### 4.2 Support de soutenance
 

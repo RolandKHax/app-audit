@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Génère les versions HTML et PDF des livrables Markdown du projet d'audit.
+"""Génère les versions PDF des livrables Markdown du projet d'audit.
 
 Prérequis : Python 3, `markdown` et `weasyprint`.
 Usage : depuis la racine du package, `python3 audit/scripts/build_docs.py`.
@@ -220,9 +220,7 @@ def build(md_path: Path, title: str, cover: dict | None = None, landscape: bool 
             f"</section>" + body
         )
     doc = TEMPLATE.format(title=html.escape(title), css=css, body=body)
-    html_path = md_path.with_suffix(".html")
     pdf_path = md_path.with_suffix(".pdf")
-    html_path.write_text(doc, encoding="utf-8")
     HTML(string=doc, base_url=str(md_path.parent)).write_pdf(str(pdf_path))
     print(f"OK  {pdf_path.relative_to(BASE)}  ({pdf_path.stat().st_size // 1024} Ko)")
 
@@ -264,9 +262,7 @@ def build_compiled_pdf(md_path: Path) -> None:
     text = md_path.read_text(encoding="utf-8")
     body = md_to_html(text)
     doc = TEMPLATE.format(title="Constats d'audit — fiches F01 à F20", css=CSS, body=body)
-    html_path = BASE / "audit/findings/constats_compiles.html"
     pdf_path = BASE / "audit/findings/constats_compiles.pdf"
-    html_path.write_text(doc, encoding="utf-8")
     HTML(string=doc, base_url=str(md_path.parent)).write_pdf(str(pdf_path))
     print(f"OK  {pdf_path.relative_to(BASE)}  ({pdf_path.stat().st_size // 1024} Ko)")
 
