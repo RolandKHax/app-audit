@@ -38,6 +38,8 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 | **Autorisation** | `templates/autorisation_test.md` | Modèle à compléter et signer |
 | **Feuille de route** | `RESTE_A_FAIRE.md` | Ce qui reste à faire, avec commandes et payloads |
 
+> **Formats** : chaque livrable principal est fourni en `.md` (source éditable) et `.pdf` (version finale). Le HTML intermédiaire n'est pas conservé ; le README et la feuille de route restent en Markdown, car GitHub les affiche directement.
+
 ---
 
 ## 3. Comment lire ce package

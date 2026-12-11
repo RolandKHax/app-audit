@@ -319,7 +319,5 @@ if __name__ == "__main__":
     build(BASE / "audit/findings/index.md", "Index des constats — OWASP Juice Shop v20.5.0", landscape=True)
     build(BASE / "audit/grille_conformite.md", "Grille de conformité — OWASP Juice Shop v20.5.0", landscape=True)
     build(BASE / "audit/plan_remediation.md", "Plan de remédiation — OWASP Juice Shop v20.5.0", landscape=True)
-    build(BASE / "README.md", "Projet d'audit — index des livrables")
-    build(BASE / "RESTE_A_FAIRE.md", "Ce qui reste à faire")
     build_compiled()
     print("Terminé.")
