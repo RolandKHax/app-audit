@@ -16,7 +16,7 @@ Connection: keep-alive
 Origin: https://evil.example
 Access-Control-Request-Method: POST
 Access-Control-Request-Headers: content-type
-Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+Cookie: token=[JETON_MASQUÉ]
 Content-Length: 0
 
 --- RÉPONSE ---

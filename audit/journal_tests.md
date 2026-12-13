@@ -1,10 +1,10 @@
 # Journal de test consolidé — OWASP Juice Shop v20.5.0
 
-**Cible** : `http://127.0.0.1:3000` — **Période** : 2 décembre 2026 — **Version** : 1.1 (10 décembre 2026)  
-**Méthode** : OWASP WSTG 4.2 / ASVS 5.0.0 — preuves brutes dans `audit/evidence/`  
-**Outillage** : scripts Python `requests` (reproductibilité) ; Burp Suite / Caido pour le rejeu GUI (captures à compléter).
+**Cible** : `http://127.0.0.1:3000` — **Période** : 2–13 décembre 2026 — **Version** : 1.2 (13 décembre 2026)  
+**Méthode** : OWASP WSTG 4.2 / ASVS 5.0.0 — preuves brutes expurgées dans `audit/evidence/`  
+**Outillage** : scripts Python `requests` pour les preuves reproductibles ; Burp Suite / Caido pour le rejeu GUI. Une sélection de captures expurgées est référencée en annexe H du rapport.
 
-> **Synthèse** : 19 vulnérabilités documentées — 16 confirmées, 2 partiels (F02 SQLi, F11 SSRF), 1 hypothèse non confirmée (F19 coupon). Le contrôle négatif F20 ne compte pas. Les verdicts ci-dessous sont ceux observés côté serveur ; les faux positifs et tests invalides sont signalés.
+> **Synthèse** : 19 vulnérabilités documentées — 16 confirmées, 3 partielles (F02 SQLi, F10 XXE à réconcilier, F11 SSRF), aucune hypothèse restante. F19 est confirmé par le code dérivé accepté avec une remise de 10 %. Le contrôle négatif F20 ne compte pas. Les verdicts ci-dessous sont ceux observés côté serveur ; les faux positifs et tests invalides sont signalés.
 
 ## 1. Première passe — 60 résultats
 
@@ -117,30 +117,31 @@ Les verdicts ci-dessus sont ceux de la première passe. La revue du 10 décembre
 | F07 | `T02_mass_assignment_role_admin.txt` | Confirmé |
 | F08 | `T02_inscription_mot_de_passe_faible.txt` | Confirmé |
 | F09 | `T03_limitation_des_tentatives.txt` | Confirmé |
-| F10 | `T09_upload_xml_avec_entite_externe.txt` | Confirmé |
+| F10 | `T09_upload_xml_avec_entite_externe.txt` ; `capture_F10_upload_410_no_file_content_A_MASQUER.png` | Partiel / à réconcilier |
 | F11 | `R2_06` ; `R3_04` | Partiel |
 | F12 | `R2_04` ; `R3_07` | Confirmé |
 | F13 | `T03_question_secrete_d_un_tiers.txt` ; `R3_07` | Confirmé |
-| F14 | `T11_cors_api_publique.txt` ; `T11_cors_preflight_login.txt` | Confirmé |
+| F14 | `T11_cors_api_publique.txt` ; `T11_cors_preflight_login.txt` ; `capture_F14_cors_preflight_wildcard_A_MASQUER.png` | Wildcard confirmé ; lecture authentifiée non démontrée |
 | F15 | `T01_en_tetes_page_d_accueil.txt` ; `T01_en_tetes_api_produits.txt` | Confirmé |
-| F16 | `T11_erreur_500_commandes.txt` ; `T11_erreur_json_malforme.txt` ; `T09_upload_xml_avec_entite_externe.txt` | Confirmé |
+| F16 | `T11_erreur_500_commandes.txt` ; `T11_erreur_json_malforme.txt` ; `BURP_2026-12-13_F16_json_malforme.txt` ; capture cas Orders | Confirmé (cas Orders et cas B JSON malformé) |
 | F17 | `T08_listing_repertoire_ftp.txt` ; `T08_journaux_exposes.txt` ; `T11_endpoint_metrics.txt` ; `T11_documentation_api.txt` | Confirmé |
-| F18 | `T12_quantite_negative.txt` ; `T12_commande_panier_vide.txt` ; `T12_verification_quantite.txt` | Confirmé |
-| F19 | `R2_03` ; `R3_03` ; `T12_coupon_obsolete.txt` | Non confirmé |
-| F20 | `R3_08` ; `R2_02_stockage_commentaire_xss.txt` | Contrôle négatif |
+| F18 | `T12_quantite_negative.txt` ; `T12_verification_quantite.txt` ; `T12_commande_panier_vide.txt` ; captures F18 | Confirmé pour `-5` et checkout vide ; l'auditeur confirme l'état initial vide, non visible dans la capture |
+| F19 | Captures coupon accepté (`discount: 10`), état du panier et code témoin `404` | Confirmé |
+| F20 | `R3_08` ; `R2_02_stockage_commentaire_xss.txt` ; `BURP_2026-12-13_F20_TRACE.txt` ; capture TRACE | Contrôle négatif ; le marqueur n'est pas reflété, requête Burp avec en-têtes dupliqués |
 
 ## 4. Chronologie de la campagne
 
 - **2026-12-02, 18:43 UTC** — première passe automatisée (`run_audit.py`) : 60 résultats, 57 preuves T01–T12.
 - **2026-12-02, 18:50 UTC** — deuxième passe (`run2.py`) : captcha/feedback, coupon, reset jim, SQLi UNION, SSRF, JWT, BOLA.
 - **2026-12-02, 18:55 UTC** — troisième passe (`run3.py`) : UNION, coupon, SSRF, JWT, BOLA, reset jim, TRACE.
-- **2026-12-10** — revue qualité : recalcul CVSS, correction des mappings OWASP/API/ASVS/WSTG, reclassement de F02 (partiel) et F19 (hypothèse non confirmée), extension de F05 au BFLA, consolidation du journal.
+- **2026-12-10** — revue qualité : recalcul CVSS, correction des mappings OWASP/API/ASVS/WSTG, reclassement de F02 (partiel) et F19 (confirmé après observation de la remise), extension de F05 au BFLA, consolidation du journal.
+- **2026-12-13** — preuves GUI reçues pour F12–F20 ; F16 cas B reproduit en `500`, F18 complété selon confirmation de l'auditeur, F19 confirmé avec remise de 10 %, TRACE non réflexif observé dans une capture Caido propre.
 
 ## 5. Limites et points à compléter
 
 - **F02 (SQLi)** : les erreurs SQL sont démontrées, mais aucune extraction UNION n'a abouti. Le payload doit être adapté au nombre de colonnes ; à rejouer avant de qualifier l'impact de confidentialité.
 - **F11 (SSRF)** : aucun callback vers le listener. La preuve réseau reste à produire (Burp Collaborator, Caido ou listener local).
-- **F19 (coupon)** : le code testé (`l$G<-hz3Tq`) était invalide ; l'encodage Z85 de `DEC26-10` est `l}6D#hz3Tq`. Le test doit être refait avec ce code et un encodage URL correct.
+- **F19 (coupon)** : le code dérivé `l}6D#hz3Tq` est accepté avec une remise de 10 %. Les anciens résultats invalides restent dans l'historique ; joindre les captures GUI récentes pour montrer le constat confirmé.
 - **Captures Burp/Caido** : à insérer dans le rapport final (voir `walkthrough/burp_caido_walkthrough.md`, section 4).
 - **Matrice A/B** : à produire dans les outils, avec deux sessions de navigateur distinctes, puis à intégrer au rapport (section 4.3).
 - **Re-test** : à exécuter après remédiation, avec les critères du plan (`audit/plan_remediation.csv`).

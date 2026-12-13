@@ -1,11 +1,11 @@
 # Index des constats d'audit — OWASP Juice Shop v20.5.0 (lab local 127.0.0.1:3000)
 
-**Date de l'audit** : 2 décembre 2026 (preuves horodatées) — **Version du rapport** : 1.1 (10 décembre 2026)  
+**Date de l'audit** : 2–13 décembre 2026 (preuves horodatées) — **Version du rapport** : 1.3 (13 décembre 2026)  
 **Cible** : `http://127.0.0.1:3000` — OWASP Juice Shop v20.5.0, Node.js 22, base SQLite  
 **Méthode** : OWASP WSTG 4.2, ASVS 5.0.0, OWASP Top 10:2025, OWASP API Top 10:2023  
-**Outillage** : scripts Python (`requests`) pour les preuves brutes reproductibles ; Burp Suite / Caido pour le rejeu GUI (captures à compléter par l'auditeur — voir `walkthrough/burp_caido_walkthrough.md`)
+**Outillage** : scripts Python (`requests`) pour les preuves brutes reproductibles ; Burp Suite / Caido pour le rejeu GUI (sélection expurgée dans l'annexe H du rapport)
 
-> **Périmètre et honnêteté du décompte.** 19 vulnérabilités sont documentées. **16 sont confirmées** par une preuve serveur reproductible. **F02 (SQLi) et F11 (SSRF) sont partiellement confirmées** : pour F02, les erreurs SQL sont démontrées mais l'extraction UNION ne l'est pas ; pour F11, le vecteur est identifié mais aucun callback vers un listener n'a été observé. **F19 (coupon) est une hypothèse non confirmée** : le code testé était invalide. Ces trois constats sont exclus du décompte des vulnérabilités confirmées et présentés comme limites/à finaliser. Le contrôle négatif F20 ne compte pas comme vulnérabilité.
+> **Périmètre et honnêteté du décompte.** 19 vulnérabilités sont documentées. **16 sont confirmées** par une preuve serveur reproductible. **F02 (SQLi), F10 (XXE) et F11 (SSRF) sont partiellement confirmées** : extraction UNION non obtenue pour F02, rejeu actuel F10 retournant `410` sans contenu de fichier malgré une ancienne preuve positive, et aucun callback observé pour F11. **F19 (coupon) est confirmé** : le code dérivé a été accepté avec une remise de 10 %. F20 reste un contrôle négatif, hors décompte.
 
 ## 1. Constats confirmés (16)
 
@@ -20,26 +20,21 @@
 | F07 | Champ `role` contrôlable à l'inscription | A01 Broken Access Control | API3 Broken Object Property Level Authorization | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N` | 6.5 | Moyen | Confirmé | T02_mass_assignment_role_admin.txt |
 | F08 | Politique de mot de passe absente (`1` accepté) | A07 Authentication Failures | API2 Broken Authentication | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N` | 6.5 | Moyen | Confirmé | T02_inscription_mot_de_passe_faible.txt |
 | F09 | 15 échecs en ~0,3 s, aucun 429 | A07 Authentication Failures | API2 Broken Authentication ; API4 Unrestricted Resource Consumption | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N` | 6.5 | Moyen | Confirmé | T03_limitation_des_tentatives.txt |
-| F10 | Entité externe XML résolue (lecture de `/etc/passwd`) | A05 Injection | — | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` | 6.5 | Moyen | Confirmé | T09_upload_xml_avec_entite_externe.txt |
 | F13 | Question de sécurité accessible sans authentification | A07 Authentication Failures | API2 Broken Authentication | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T03_question_secrete_d_un_tiers.txt, R3_07 |
 | F14 | Origine wildcard sur les API | A02 Security Misconfiguration | API8 Security Misconfiguration | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T11_cors_api_publique.txt, T11_cors_preflight_login.txt |
 | F15 | HSTS, CSP, Referrer-Policy, COOP, CORP absents | A02 Security Misconfiguration | API8 Security Misconfiguration | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T01_en_tetes_page_d_accueil.txt, T01_en_tetes_api_produits.txt |
-| F16 | Stacktraces et `SQLITE_ERROR` renvoyés au client | A10 Mishandling of Exceptional Conditions | API8 Security Misconfiguration | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T11_erreur_500_commandes.txt, T11_erreur_json_malforme.txt, T09_upload_xml_avec_entite_externe.txt |
+| F16 | Stacktraces, erreurs SQL et détails de parsing renvoyés au client | A10 Mishandling of Exceptional Conditions | API8 Security Misconfiguration | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T11_erreur_500_commandes.txt, T11_erreur_json_malforme.txt, BURP_2026-12-13_F16_json_malforme.txt |
 | F17 | `/ftp`, `/support/logs`, `/metrics`, `/api-docs` exposés | A02 Security Misconfiguration | API9 Improper Inventory Management | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen | Confirmé | T08_listing_repertoire_ftp.txt, T08_journaux_exposes.txt, T11_endpoint_metrics.txt, T11_documentation_api.txt |
-| F18 | Quantité négative acceptée, commande de panier vide | A06 Insecure Design | API6 Unrestricted Access to Sensitive Business Flows | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen | Confirmé | T12_quantite_negative.txt, T12_commande_panier_vide.txt, T12_verification_quantite.txt |
+| F18 | Quantité négative et checkout d'un panier vide | A06 Insecure Design | API6 Unrestricted Access to Sensitive Business Flows | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen | Confirmé | T12_quantite_negative.txt, T12_verification_quantite.txt, T12_commande_panier_vide.txt, captures F18 |
+| F19 | Coupon dérivé accepté avec remise de 10 % | A06 Insecure Design | API6 Unrestricted Access to Sensitive Business Flows | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen | Confirmé | captures F19 : coupon accepté, panier, code témoin rejeté |
 
-## 2. Constats partiels (2)
+## 2. Constats partiels (3)
 
 | ID | Constat | OWASP Top 10 2025 | API Top 10 2023 | CVSS v3.1 | Score | Sévérité | Statut | Preuves |
 |----|---------|-------------------|-----------------|-----------|-------|----------|--------|---------|
 | F02 | SQLi potentielle sur `/rest/products/search` (extraction non démontrée) | A05 Injection | — | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` | 7.5 | Élevé (potentiel) | Partiel | T06_erreur_sql_recherche.txt, T06_injection_booleenne_vrai.txt, T06_injection_booleenne_faux.txt, R2_05, R3_02 |
+| F10 | XXE — ancienne preuve positive, rejeu actuel `410` sans contenu du fichier | A05 Injection | — | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` | 6.5 | Moyen (à réconcilier) | Partiel | T09_upload_xml_avec_entite_externe.txt, capture_F10_upload_410_no_file_content_A_MASQUER.png |
 | F11 | SSRF potentielle sur `/profile/image/url` (callback non observé) | A01 Broken Access Control (SSRF rattachée en 2025) | API7 Server Side Request Forgery (SSRF) | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:L` | 5.4 | Moyen | Partiel | R2_06_ssrf_listener.txt, R3_04_ssrf_url_utilisateur.txt |
-
-## 3. Hypothèse non confirmée (1)
-
-| ID | Constat | OWASP Top 10 2025 | API Top 10 2023 | CVSS v3.1 | Score | Sévérité | Statut | Preuves |
-|----|---------|-------------------|-----------------|-----------|-------|----------|--------|---------|
-| F19 | Coupon Z85 prévisible — test invalide, à refaire (`l}6D#hz3Tq`) | A06 Insecure Design | API6 Unrestricted Access to Sensitive Business Flows | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen (hypothèse) | Non confirmé | R2_03_coupon_valide.txt, R3_03_coupon_z85.txt, T12_coupon_obsolete.txt |
 
 ## 4. Répartition
 
@@ -47,11 +42,11 @@
 |---|---:|---:|---:|---:|
 | Critique | 2 | 0 | 0 | 2 |
 | Élevé | 1 | 1 | 0 | 2 |
-| Moyen | 13 | 1 | 1 | 15 |
+| Moyen | 13 | 2 | 0 | 15 |
 | Faible | 0 | 0 | 0 | 0 |
-| **Total** | **16** | **2** | **1** | **19** |
+| **Total** | **16** | **3** | **0** | **19** |
 
-**Lecture** : le risque confirmé est dominé par deux constats critiques (F01 contournement d'authentification, F12 réinitialisation du compte `jim`) et un constat élevé (F03 JWT `alg=none`). Les 13 constats moyens confirmés portent sur le contrôle d'accès (F05, F06), l'authentification (F04, F08, F09, F13), l'injection XXE (F10), la configuration (F14, F15, F16, F17) et la logique métier (F18).
+**Lecture** : le risque confirmé est dominé par deux constats critiques (F01 contournement d'authentification, F12 réinitialisation du compte `jim`) et un constat élevé (F03 JWT `alg=none`). Les 13 constats moyens confirmés portent sur le contrôle d'accès (F05, F06), l'authentification (F04, F08, F09, F13), la configuration (F14, F15, F16, F17) et la logique métier (F18, F19). F10 reste partiel jusqu'à réconciliation du rejeu actuel avec l'ancienne preuve.
 
 ## 5. Contrôles négatifs (non vulnérables dans le périmètre testé)
 
@@ -73,7 +68,7 @@ Répertoire `audit/evidence/` : 73 fichiers (première passe T01–T12, deuxièm
 
 - **F02** : l'extraction UNION n'est pas démontrée ; le payload doit être ajusté au nombre de colonnes et rejoué.
 - **F11** : aucun callback vers le listener ; la preuve réseau doit être produite avec Burp Collaborator, Caido ou un listener contrôlé.
-- **F19** : le code testé (`l$G<-hz3Tq`) ne correspond pas à `DEC26-10` (encodage correct : `l}6D#hz3Tq`) ; le test doit être refait.
+- **F19** : le code dérivé `l}6D#hz3Tq` a été accepté avec une remise de 10 % ; documenter dans le rapport l'origine de la règle de génération et conserver le code témoin rejeté.
 - **Captures GUI Burp/Caido** : non encore intégrées ; le walkthrough décrit les manipulations à reproduire.
 - **Sessions de test** : certaines preuves T05 contiennent un cookie résiduel de la session administrateur ; le rejeu GUI doit utiliser deux profils de navigateur distincts pour lever toute ambiguïté. Les preuves R2_08, R3_06 et R2_10 sont, elles, produites avec des sessions propres.
 - **Re-test après remédiation** : non réalisé à ce stade ; le plan de remédiation définit les critères de vérification.

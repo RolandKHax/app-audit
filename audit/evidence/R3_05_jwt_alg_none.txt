@@ -11,7 +11,7 @@ User-Agent: python-requests/2.33.0
 Accept-Encoding: gzip, deflate
 Accept: */*
 Connection: keep-alive
-Authorization: Bearer eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3NzE2LCAiZXhwIjogMTc5NjI0MTMxNn0.
+Authorization: Bearer [JETON_MASQUÉ]
 
 
 
@@ -22,7 +22,7 @@ X-Content-Type-Options: nosniff
 X-Frame-Options: SAMEORIGIN
 Permissions-Policy: payment=(self)
 X-Recruiting: /#/jobs
-Set-Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3NzE2LCAiZXhwIjogMTc5NjI0MTMxNn0.; Path=/
+Set-Cookie: token=[JETON_MASQUÉ]; Path=/
 Content-Type: application/json; charset=utf-8
 ETag: W/"20b5-EytGFm3+JATJevgM02ODhtrCusE"
 Vary: Accept-Encoding

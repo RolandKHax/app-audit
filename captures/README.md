@@ -1,24 +1,13 @@
-# Captures GUI — à produire
+# Captures publiables
 
-Ce dossier est réservé aux captures d'écran authentiques de Burp Suite et de Caido.
+Ce dossier de dépôt ne contient que les copies expurgées listées ci-dessous. Les originaux PNG Burp/Caido restent dans l’espace de travail et sont exclus du dépôt par `.gitignore`, car plusieurs contiennent des Bearer, cookies, OTP ou données personnelles. Ne jamais enlever cette exclusion sans anonymiser et vérifier chaque capture.
 
-**Aucune capture n'est fournie dans le package** : l'auditeur doit les produire lui-même en suivant `walkthrough/burp_caido_walkthrough.md`. Les preuves HTTP brutes de `audit/evidence/` ne remplacent pas une capture GUI et ne doivent pas être présentées comme telles.
+| Fichier | Preuve | Données masquées |
+|---|---|---|
+| `capture_F01_login_sqli_redacted.jpg` | Juice Shop F01 — requête et réponse `200` | JWT et adresse du compte |
+| `capture_F18_negative_quantity_ui.jpg` | Juice Shop F18 — panier affichant la quantité `-5` | Aucune donnée de compte visible |
+| `capture_F20_TRACE_caido_clean_redacted.jpg` | Juice Shop F20 — TRACE `200`, marqueur non reflété | Marqueur et adresse de test |
+| `capture_crapi_vehicle_location_B_witness_redacted.jpg` | crAPI CAPI-01 — B consulte son véhicule (`200`) | Bearer, coordonnées, nom, e-mail |
+| `capture_crapi_vehicle_location_A_reads_B_redacted.jpg` | crAPI CAPI-01 — A consulte le même véhicule (`200`) | Bearer, coordonnées, nom, e-mail |
 
-## Nomenclature attendue
-
-```text
-capture_F01_login_sqli.png
-capture_F03_jwt_none.png
-capture_F05_bola_bfa.png
-capture_F06_bola_ecriture.png
-capture_F10_xxe.png
-capture_F12_reset_jim.png
-...
-```
-
-## Règles
-
-- Capturer la requête **et** la réponse, avec le statut HTTP visible.
-- Masquer les cookies et jetons sensibles s'ils ne sont pas nécessaires à la démonstration.
-- Ne jamais retoucher une capture pour simuler un résultat.
-- Consigner la date, l'outil (Burp/Caido) et le constat associé dans le journal de test.
+Les autres requêtes/réponses sont documentées dans `audit/evidence/` et les journaux. Les captures privées peuvent être conservées pour les travaux, mais ne doivent pas être copiées dans une version publique avant expurgation vérifiée.

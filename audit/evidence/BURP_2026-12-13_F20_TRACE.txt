@@ -1,0 +1,20 @@
+=== NOTE DE PREUVE BURP — F20, méthode TRACE ===
+Date/heure fournie : 2026-12-13 19:41:52
+Cible : http://127.0.0.1:3000
+Outil : Burp (requête capturée en image ; réponse copiée depuis le message de l'auditeur)
+
+--- REQUÊTE (valeurs sensibles omises) ---
+TRACE / HTTP/1.1
+Host: 127.0.0.1:3000
+X-Test-Trace: marker-123
+Connection: close
+
+La première capture contenait Host et Connection en double. Une capture Caido plus récente présente une seule occurrence de ces en-têtes ; elle inclut un e-mail de test à masquer.
+
+--- RÉPONSE (éléments fournis) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Corps : page HTML OWASP Juice Shop (document d'accueil, sans reflet visible du marqueur X-Test-Trace).
+
+Conclusion : dans ce test, TRACE retourne le document d'accueil et ne reflète pas le marqueur fourni.
+Limite : la réponse complète a été fournie en texte et la capture Caido montre les deux panneaux, mais le corps est affiché au début seulement. Masquer l'e-mail et vérifier Content-Length avant insertion au rapport.

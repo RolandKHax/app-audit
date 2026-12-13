@@ -16,5 +16,23 @@ Thumbs.db
 .idea/
 *.swp
 
+# LaTeX local build files (keep the compiled PDFs)
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+
 # Archives locales
 *.zip
+
+# Dépôt source crAPI cloné pour le laboratoire (ne pas embarquer le checkout upstream)
+lab/crapi/crapi-src/
+
+# Captures PNG originales de travail : elles peuvent contenir des jetons,
+# cookies, OTP, e-mails ou coordonnées. Publier uniquement des copies expurgées.
+captures/*.png

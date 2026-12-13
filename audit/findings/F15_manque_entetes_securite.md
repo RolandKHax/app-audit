@@ -8,16 +8,17 @@
 **Preuves** : `audit/evidence/T01_en_tetes_page_d_accueil.txt`, `audit/evidence/T01_en_tetes_api_produits.txt` (réponses racines et API)
 
 ## Constat
-Les réponses racines et API ne comportent pas `Content-Security-Policy` (présent seulement partiellement sur `/profile` : `img-src 'self' ...; script-src 'self' 'unsafe-eval'`), ni `Strict-Transport-Security`, ni `Referrer-Policy`, ni `Cross-Origin-Opener-Policy`, ni `Cross-Origin-Resource-Policy`. Sont présents : `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy: payment=(self)`.
+Les réponses HTTP racines et API examinées ne comportent pas `Content-Security-Policy`, `Referrer-Policy`, `Cross-Origin-Opener-Policy` ni `Cross-Origin-Resource-Policy`. Sont présents : `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy: payment=(self)`. Comme les essais ont été effectués sur `http://127.0.0.1:3000`, l'absence de `Strict-Transport-Security` n'est pas retenue comme preuve : HSTS doit être vérifié sur HTTPS.
 
 Sur `/metrics`, `/api-docs` et les réponses racines : absence de CSP et HSTS.
 
 ## Étapes de reproduction
-1. Requête `GET /` et `GET /api/Users`.
-2. Vérifier l'absence des en-têtes `Strict-Transport-Security`, `Content-Security-Policy`, `Referrer-Policy`, `COOP`, `CORP`.
+1. Requête `GET /` et `GET /api/Users` sur la cible HTTP.
+2. Vérifier l'absence de `Content-Security-Policy`, `Referrer-Policy`, `COOP` et `CORP`, et relever les protections présentes.
+3. Tester HSTS séparément sur la cible HTTPS, si elle existe.
 
 ## Impact
-Clickjacking (atténué partiellement par X-Frame-Options), MIME sniffing (atténué par X-Content-Type-Options), downgrade HTTPS, fuites d'URL via Referer.
+Défense en profondeur limitée pour le contenu et le référent. `X-Frame-Options` et `nosniff` sont présents ; HSTS n'est pas évalué sur le service HTTP testé.
 
 ## Remédiation
 - Déployer une CSP restrictive (`default-src 'self'`, interdiction d'`unsafe-eval` sauf nécessité documentée).

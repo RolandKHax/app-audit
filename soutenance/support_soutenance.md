@@ -3,7 +3,7 @@
 ## Audit de sécurité de OWASP Juice Shop v20.5.0 avec Caido et Burp Suite
 
 **Module « Cybersécurité et audit de sécurité » — Sujet I.1**  
-`[Nom Prénom]` — `[Établissement]` — `[Date]`
+Chafiq Boulghallat et KPADENOU Kossi Roland — ENSA Béni Mellal — 13 décembre 2026
 
 > **Mode d'emploi** : 18 diapositives, 12 minutes de présentation + 3 minutes de démonstration + 5 minutes de questions. Les notes d'orateur sont sous chaque diapositive. Les captures GUI sont à insérer dans les emplacements `[CAPTURE ...]` avant la soutenance.
 
@@ -15,8 +15,8 @@
 *Applications web et API avec Caido et Burp Suite*
 
 - Module Cybersécurité et audit de sécurité — Sujet I.1
-- `[Nom Prénom]`
-- `[Établissement]`, `[Date]`
+- Chafiq Boulghallat et KPADENOU Kossi Roland
+- ENSA Béni Mellal, 13 décembre 2026
 
 **Notes** : « Bonjour. Je vais présenter l'audit de sécurité que j'ai mené sur OWASP Juice Shop v20.5.0, une application web volontairement vulnérable, avec une démarche structurée autour de Caido et Burp Suite. Je présenterai le périmètre, la méthodologie, les constats principaux, le plan de remédiation et les limites. »
 
@@ -123,7 +123,7 @@ Navigateur ──► Burp / Caido ──► Juice Shop (Node 22)
 | Moyens | **13** |
 | Faibles | 0 |
 
-**Notes** : « 19 constats documentés, 16 confirmés, 2 partiels, 1 hypothèse. Les deux critiques sont F01 et F12 ; l'élevé est F03. Je distingue volontairement les constats confirmés des pistes non finalisées. »
+**Notes** : « 19 constats documentés, 16 confirmés, 3 partiels et aucune hypothèse restante. Les deux critiques sont F01 et F12 ; l'élevé est F03. Je distingue volontairement les constats confirmés des pistes non finalisées. »
 
 ---
 
@@ -205,14 +205,13 @@ Avec un compte client A :
 ```
 
 - `POST /file-upload` → `410 Gone`
-- Le titre de l'erreur contient `root:x:0:0:root:/root:/bin/bash...`
-- Lecture de fichiers serveur démontrée.
+- La réponse actuelle ne reflète ni le XML ni le contenu d’un fichier. Une ancienne preuve positive provient d’un runtime différent ; le résultat reste à réconcilier.
 
 **Remédiation** : désactiver DTD/entités externes, supprimer l'endpoint déprécié.
 
 `[CAPTURE F10 — requête multipart + réponse 410]`
 
-**Notes** : « L'endpoint est déprécié et retourne 410, mais il traite quand même le XML et reflète `/etc/passwd` dans l'erreur. La correction est de désactiver les entités externes et de supprimer l'endpoint. »
+**Notes** : « Le rejeu actuel retourne 410 sans contenu de fichier. Une ancienne preuve diffère ; je ne présente donc pas cette faille comme reproduite dans le runtime courant. »
 
 ---
 
@@ -230,17 +229,17 @@ Avec un compte client A :
 
 ---
 
-## Diapositive 14 — Constats partiels et hypothèse : l'honnêteté de l'audit
+## Diapositive 14 — Constats partiels : l'honnêteté de l'audit
 
 | Constat | Statut | Ce qui manque |
 |---|---|---|
 | F02 SQLi recherche | Partiel | Extraction UNION non démontrée |
+| F10 XXE | Partiel | Le rejeu actuel retourne `410` sans contenu de fichier |
 | F11 SSRF | Partiel | Aucun callback listener |
-| F19 Coupon | Non confirmé | Code testé invalide (`l$G<-hz3Tq` ≠ `l}6D#hz3Tq`) |
 
 **Message** : un audit crédible distingue le prouvé du potentiel.
 
-**Notes** : « Je tiens à être transparent : trois constats ne sont pas finalisés. F02 montre des erreurs SQL mais pas d'extraction ; F11 n'a pas reçu de callback ; F19 a été testé avec un code invalide. Je les exclus du décompte confirmé et je propose des actions de confirmation. »
+**Notes** : « Je tiens à être transparent : F02 ne démontre pas d'extraction, F10 reste à réconcilier car le rejeu actuel retourne `410` sans contenu de fichier et F11 n'a pas reçu de callback. Je les classe partiels et les exclus du décompte confirmé. F19, lui, est confirmé par l'application d'une remise de 10 %. »
 
 ---
 
@@ -249,8 +248,8 @@ Avec un compte client A :
 | Priorité | Constats | Délai | Exemples d'actions |
 |---|---|---|---|
 | **P1** | F01, F12, F13, F03 | 7 jours | Requêtes paramétrées, reset par jeton, JWT signé |
-| **P2** | F05, F06, F07, F10, F02, F11 | 30 jours | Autorisation objet/fonction, XXE, SSRF |
-| **P3** | F04, F08, F09, F14–F19 | 90 jours | Session, mot de passe, rate-limit, en-têtes, CORS, endpoints, logique |
+| **P2** | F05, F06, F07, F19 | 30 jours | Autorisation objet/fonction, contrôle des champs et règles de coupon |
+| **P3** | F02, F04, F08–F11, F13–F18 | 90 jours | Réconcilier les partiels ; session, mot de passe, rate-limit, configuration et logique métier |
 
 **Suivi** : taux de correction, délai moyen, taux de régression, couverture des tests A/B.
 
@@ -277,17 +276,16 @@ Avec un compte client A :
 
 **Limites** :
 
-- F02, F11, F19 non confirmés ;
-- captures GUI à produire ;
-- pas de re-test ;
-- pas de crAPI ;
-- pas de tests client-side exhaustifs ;
-- pas de SCA/SAST.
+- F02, F10 et F11 partiels ;
+- CAPI-01 est confirmé selon la comparaison A/B rapportée, sous réserve de vérification d'identité avant diffusion ;
+- changement de numéro crAPI partiel; mass assignment, rate limiting et SSRF non testés ;
+- pas de re-test après remédiation ;
+- tests client-side et SCA/SAST non exhaustifs.
 
 **Perspectives** :
 
-- finaliser les constats avec le lab ;
-- étendre à crAPI ;
+- finaliser F02/F11 et vérifier les identités A/B de CAPI-01 ;
+- compléter les tests crAPI non réalisés ;
 - automatiser les tests A/B dans la CI ;
 - intégrer SAST/SCA/SBOM ;
 - mesurer la maturité.
@@ -362,12 +360,12 @@ Si le lab n'est pas disponible :
 
 | Question | Réponse courte |
 |---|---|
-| Pourquoi 16 confirmés et pas 19 ? | F02 et F11 sont partiels (impact non prouvé), F19 est une hypothèse avec un code invalide. Nous ne comptons que le prouvé. |
+| Pourquoi 16 confirmés et pas 19 ? | F02, F10 et F11 restent partiels. F19 est confirmé; seuls les constats étayés par une preuve suffisante entrent dans les 16. |
 | Pourquoi CVSS 6.5 pour F05 ? | Le vecteur inclut la confidentialité élevée de l'annuaire (`C:H`), pas seulement le panier (`C:L`). |
 | Burp ou Caido ? | Les deux sont complémentaires : Burp pour la référence et les captures, Caido pour la légèreté et les workflows. |
-| Avez-vous testé crAPI ? | Non, c'est une limite assumée ; c'est une perspective pour couvrir l'API Top 10. |
+| Avez-vous testé crAPI ? | Oui, campagne ciblée : un accès BOLA à la localisation est rapporté, la validation JWT est un contrôle négatif et le changement de téléphone reste partiel. |
 | Comment avez-vous évité les faux positifs ? | Reproduction, témoin, comparaison, statut partiel lorsque l'impact n'est pas prouvé. |
-| Les captures sont-elles authentiques ? | Les preuves HTTP sont brutes et horodatées ; les captures GUI sont à produire et clairement identifiées. |
+| Les captures sont-elles authentiques ? | Oui. Le dépôt contient une sélection expurgée; les originaux avec jetons ou données personnelles restent hors publication. |
 | Quel est le risque le plus grave ? | F01 : SQLi d'authentification, 9.8, prise de contrôle admin sans authentification. |
 | Que faire en premier ? | P1 : F01, F12, F13, F03 sous 7 jours. |
 
@@ -377,7 +375,7 @@ Si le lab n'est pas disponible :
 
 - [ ] Relire le rapport et les 20 fiches (F01–F20).
 - [ ] Vérifier que les chiffres sont cohérents (16/2/1).
-- [ ] Insérer les captures GUI dans `captures/` et dans le support.
+- [ ] Vérifier les captures expurgées et les preuves A/B avant la présentation.
 - [ ] Tester la démo F01 ou F05 dans le lab.
 - [ ] Préparer un repli si le lab ne démarre pas.
 - [ ] Vérifier l'autorisation signée.

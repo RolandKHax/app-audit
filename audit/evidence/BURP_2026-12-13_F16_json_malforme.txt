@@ -1,0 +1,27 @@
+=== NOTE DE PREUVE BURP — F16, JSON malformé (cas B) ===
+Date/heure fournie : 2026-12-13 19:46:15
+Cible : http://127.0.0.1:3000
+Outil : Burp Repeater (résultat copié depuis le message de l'auditeur)
+Compte : aucun jeton/cookie fourni dans la requête copiée ; X-User-Email présent
+
+--- REQUÊTE (en-têtes non pertinents omis) ---
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Content-Length: 18
+
+{json   invalide
+
+--- RÉPONSE (extrait) ---
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json; charset=utf-8
+
+error.message: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+error.stack commence par :
+  SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+  at JSON.parse (<anonymous>)
+  at jsonParser (/juice-shop/build/server.js:358:33)
+  ... pile d'appels Express/raw-body exposée dans la réponse fournie ...
+
+Conclusion : le corps JSON malformé provoque une erreur 500 détaillée et révèle un chemin interne du runtime.
+Limite : transcription des éléments transmis dans la conversation ; ce fichier n'est pas un export HTTP original de Burp.

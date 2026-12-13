@@ -13,7 +13,7 @@ User-Agent: python-requests/2.33.0
 Accept-Encoding: gzip, deflate
 Accept: */*
 Connection: keep-alive
-Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+Cookie: token=[JETON_MASQUÉ]
 
 --- RÉPONSE ---
 HTTP/1.1 403 Forbidden

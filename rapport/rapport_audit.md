@@ -1,6 +1,6 @@
 # Rapport d'audit de sécurité applicative
 
-## OWASP Juice Shop v20.5.0 — laboratoire local
+## OWASP Juice Shop v20.5.0 et crAPI — laboratoires locaux
 
 **Audit des applications à l'aide de Caido et Burp Suite**  
 Module « Cybersécurité et audit de sécurité » — Sujet I.1
@@ -11,14 +11,14 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 |---|---|
 | **Cible** | OWASP Juice Shop v20.5.0, `http://127.0.0.1:3000` |
 | **Type d'audit** | Audit de sécurité web et API, boîte grise, environnement de laboratoire |
-| **Période des tests** | 2 décembre 2026 (preuves horodatées) |
-| **Version du rapport** | 1.1 — 10 décembre 2026 |
-| **Auditeur** | `[Nom Prénom]` |
-| **Établissement** | `[Établissement / filière]` |
-| **Encadrant** | `[Nom de l'encadrant]` |
+| **Période des tests** | 2–13 décembre 2026 (preuves horodatées) |
+| **Version du rapport** | 1.3 — 13 décembre 2026 |
+| **Auditeurs** | Chafiq Boulghallat et KPADENOU Kossi Roland |
+| **Établissement** | Université Sultan Moulay Slimane — ENSA Béni Mellal, filière IACS |
+| **Encadrant** | Pr. Abdelhadi Zinneddine |
 | **Confidentialité** | Usage pédagogique — laboratoire synthétique, aucune donnée de production |
 
-> **Avertissement méthodologique.** Les preuves HTTP de ce rapport ont été produites par des scripts Python reproductibles (`audit/scripts/`) et conservées dans `audit/evidence/`. Burp Suite et Caido sont utilisés pour le rejeu graphique et la démonstration ; les captures GUI authentiques restent à produire par l'auditeur (voir `walkthrough/burp_caido_walkthrough.md`). Aucune capture n'a été fabriquée.
+> **Avertissement méthodologique.** Les preuves HTTP reproductibles sont conservées dans `audit/evidence/`; les résultats crAPI et leurs limites sont dans `audit/crapi/`. L'annexe H contient des captures authentiques sélectionnées et expurgées. Les captures de travail avec jetons ou données personnelles ne sont pas publiées.
 
 ---
 
@@ -26,7 +26,7 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 
 ### Objet et démarche
 
-L'audit porte sur **OWASP Juice Shop v20.5.0**, application web volontairement vulnérable utilisée comme laboratoire. La cible est exposée uniquement sur la boucle locale (`127.0.0.1:3000`). L'objectif est de mettre en œuvre une démarche d'audit structurée — cadrage, cartographie, tests manuels et automatisés, qualification du risque, rapport et plan de remédiation — et d'illustrer l'usage complémentaire de **Burp Suite** et **Caido** comme proxys d'interception.
+La campagne principale porte sur **OWASP Juice Shop v20.5.0** (`127.0.0.1:3000`); une campagne complémentaire, distincte, porte sur **OWASP crAPI** (`127.0.0.1:8888`). L'objectif est de mettre en œuvre une démarche d'audit structurée — cadrage, cartographie, tests manuels et automatisés, qualification du risque, rapport et plan de remédiation — et d'illustrer l'usage de **Burp Suite** et **Caido** comme proxys d'interception.
 
 La méthodologie s'appuie sur l'**OWASP Web Security Testing Guide 4.2**, l'**OWASP Application Security Verification Standard 5.0**, l'**OWASP Top 10:2025** et l'**OWASP API Security Top 10:2023**. Les risques sont cotés avec **CVSS v3.1** (formule officielle FIRST), puis reliés aux contrôles ISO/IEC 27001:2022, au RGPD et à PCI DSS v4.0.1.
 
@@ -36,15 +36,17 @@ La méthodologie s'appuie sur l'**OWASP Web Security Testing Guide 4.2**, l'**OW
 |---|---:|
 | Constats de vulnérabilité documentés | **19** |
 | Constats **confirmés** par une preuve serveur | **16** |
-| Constats **partiels** (vecteur démontré, impact non finalisé) | **2** (F02, F11) |
-| Hypothèse **non confirmée** | **1** (F19) |
+| Constats **partiels / à réconcilier** | **3** (F02, F10, F11) |
+| Hypothèse **non confirmée** | **0** |
 | Contrôles négatifs | **1** (F20) |
 | Vulnérabilités critiques (CVSS ≥ 9.0) | **2** |
 | Vulnérabilités élevées (7.0–8.9) | **1** confirmée (+1 potentielle) |
-| Vulnérabilités moyennes (4.0–6.9) | **13** confirmées (+2 partielles/hypothèse) |
+| Vulnérabilités moyennes (4.0–6.9) | **13** confirmées (+2 partielles/à réconcilier) |
 | Vulnérabilités faibles (0.1–3.9) | **0** |
 
 **Répartition des 16 constats confirmés** : 2 critiques, 1 élevé, 13 moyens, 0 faible.
+
+**Campagne crAPI, hors décompte Juice Shop** : CAPI-01 documente un accès intercompte à la localisation d'un véhicule (`200` avec le même identifiant sous A et B), selon l'association des comptes déclarée par l'auditeur. Les tests de validation JWT n'ont montré aucun contournement. Les essais de changement de numéro sont partiels, car l'association entre jeton et propriétaire du numéro n'est pas suffisamment établie dans les captures.
 
 ### Principaux risques
 
@@ -52,7 +54,7 @@ La méthodologie s'appuie sur l'**OWASP Web Security Testing Guide 4.2**, l'**OW
 2. **Réinitialisation du mot de passe par réponse de sécurité devinable (F12, 9.1)** — la question de sécurité de `jim` est divulguée sans authentification et sa réponse (`Samuel`) permet de changer son mot de passe. Le mécanisme est en outre dépourvu de verrouillage efficace.
 3. **JWT non signé accepté (F03, 8.2)** — un jeton `alg=none` forgé pour `admin@juice-sh.op` est accepté et donne accès à `GET /api/Users` (liste des 29 comptes).
 4. **Contrôle d'accès défaillant (F05, 6.5 ; F06, 4.3)** — un client lit le panier d'un autre client, modifie ses articles et énumère l'annuaire complet des utilisateurs (e-mails, rôles, dernière IP).
-5. **XXE sur l'interface de dépôt de fichier (F10, 6.5)** — le contenu de `/etc/passwd` est reflété dans la réponse d'erreur `410`, ce qui démontre la résolution d'entités externes.
+5. **XXE potentielle sur le dépôt de fichier (F10, 6.5 potentiel)** — une ancienne preuve brute montre `/etc/passwd` reflété, mais le rejeu Burp actuel reçoit `410` sans contenu XML ni fichier. Le résultat doit être réconcilié avant de présenter F10 comme confirmé.
 
 ### Recommandations prioritaires
 
@@ -62,12 +64,12 @@ La méthodologie s'appuie sur l'**OWASP Web Security Testing Guide 4.2**, l'**OW
 | **P1** | Remplacer les questions de sécurité par un reset par jeton à usage unique, avec rate-limiting et notification | F12, F13 | 7 jours |
 | **P1** | Rejeter les JWT `alg=none` et vérifier systématiquement la signature | F03 | 7 jours |
 | **P2** | Contrôler l'appartenance des objets et les rôles sur chaque endpoint (BOLA/BFLA) | F05, F06, F07 | 30 jours |
-| **P2** | Désactiver les entités externes XML et supprimer l'endpoint déprécié | F10 | 30 jours |
+| **P2** | Vérifier le runtime concerné par l'ancienne preuve XXE ; si confirmé, désactiver les entités externes et supprimer l'endpoint déprécié | F10 | 30 jours |
 | **P3** | Durcir la configuration : en-têtes, CORS, erreurs, endpoints publics, politique de mot de passe, rate-limiting | F04, F08, F09, F14–F18 | 90 jours |
 
 ### Limites
 
-Trois constats ne sont pas confirmés à ce stade : **F02** (injection SQL sur la recherche — erreurs SQL observées, extraction UNION non obtenue), **F11** (SSRF — aucun callback vers le listener) et **F19** (coupon — code testé invalide). Ils sont explicitement exclus du décompte des vulnérabilités confirmées et font l'objet d'actions de confirmation dans le plan de remédiation. Les captures Burp/Caido, la matrice A/B avec deux sessions propres et le re-test après correction restent à produire.
+Trois constats restent partiels ou à réconcilier dans le runtime GUI : **F02** (erreurs SQL observées, extraction UNION non obtenue), **F10** (ancienne preuve brute positive, rejeu Burp actuel `410` sans contenu de fichier) et **F11** (aucun callback SSRF vers le listener). F19 est maintenant confirmé par l'acceptation du coupon dérivé avec une remise de 10 %. Pour F10, la différence entre l'ancien chemin (`/home/user/.local/opt/...`) et le conteneur courant (`/juice-shop/...`) doit être éclaircie.
 
 ---
 
@@ -98,7 +100,7 @@ Le projet s'inscrit dans le module « Cybersécurité et audit de sécurité » 
 - toute cible autre que `127.0.0.1:3000` ;
 - les tests de déni de service, d'ingénierie sociale et d'exploitation physique ;
 - les tests sur des données réelles ou des comptes de production ;
-- l'audit de crAPI, envisagé dans le guide mais non traité dans ce rendu (limite assumée, voir section 8) ;
+- la couverture exhaustive de crAPI : seule une campagne ciblée est présentée en section 8 ;
 - l'analyse du code source au-delà des éléments nécessaires à la compréhension des constats.
 
 ### 1.3 Cadre juridique et éthique
@@ -160,7 +162,7 @@ L'audit combine une approche **manuelle structurée** (raisonnement par catégor
 
 | Outil | Usage |
 |---|---|
-| Burp Suite Community | Proxy, historique, Repeater, Decoder (rejeu GUI et captures à produire) |
+| Burp Suite Community | Proxy, historique, Repeater et Decoder pour les tests Juice Shop |
 | Caido | Alternative légère : historique, Replay, Findings, Workflows |
 | Python 3 + `requests` | Scripts reproductibles, génération des preuves brutes |
 | Docker Compose | Déploiement du lab Juice Shop v20.5.0 |
@@ -185,12 +187,12 @@ Les scores sont calculés avec la formule officielle FIRST implémentée dans `a
 
 Les seuils qualitatifs retenus sont : **Critique** 9.0–10.0 ; **Élevé** 7.0–8.9 ; **Moyen** 4.0–6.9 ; **Faible** 0.1–3.9 ; **Aucun** 0.0. La cotation est technique : elle ne remplace pas une analyse d'impact métier, qui est développée dans les fiches et le plan de remédiation.
 
-> **Point de vigilance.** Les scores des constats partiels ou non confirmés (F02, F11, F19) décrivent un scénario potentiel. Ils ne sont pas agrégés au risque confirmé et ne doivent pas être présentés comme acquis.
+> **Point de vigilance.** Les scores des constats partiels (F02, F10, F11) décrivent des scénarios à réconcilier et ne sont pas agrégés au risque confirmé.
 
 ### 2.6 Limites méthodologiques
 
 - **Lab indisponible lors de la revue finale** : Docker était arrêté et aucun service n'écoutait sur `127.0.0.1:3000` le 10 décembre 2026. Les preuves datent du 2 décembre 2026 et n'ont pas pu être rejouées ce jour-là.
-- **Captures GUI non produites** : les preuves sont des fichiers HTTP bruts, pas des captures Burp/Caido. Le walkthrough décrit les captures à produire.
+- **Captures GUI sélectionnées** : l'annexe H contient des copies expurgées. Les originaux de travail avec Bearer, cookies et données personnelles ne sont pas inclus dans le dépôt public. Pour F04, l'auditeur confirme avoir rejoué le même jeton après logout ; les deux réponses sur le panier 6 de l'utilisateur 26 sont `200`. Pour F05, rapprocher le jeton décodé `customer` de celui de la requête annuaire comme indiqué dans le journal.
 - **Pas d'OAST** : F11 n'a pas bénéficié d'un service de callback externe (Burp Collaborator ou équivalent).
 - **Sessions de test** : certaines preuves T05 contiennent un cookie résiduel de la session administrateur ; les preuves R2_08, R3_06 et R2_10 ont été produites avec des sessions propres. Le rejeu GUI doit utiliser deux profils distincts.
 - **Pas de re-test après remédiation** : le plan définit les critères, mais les corrections n'ont pas été appliquées ni vérifiées.
@@ -222,7 +224,7 @@ OWASP Juice Shop v20.5.0 est une application de démonstration moderne :
 | Profil | `POST /profile/image/url` | SSRF (F11 — partiel) |
 | Upload | `POST /file-upload` | XXE (F10) |
 | Feedbacks | `GET/POST /api/Feedbacks/` | XSS stocké (F20 — négatif) |
-| Coupons | `PUT /rest/basket/:id/coupon/:code` | Logique/prévisibilité (F19 — hypothèse) |
+| Coupons | `PUT /rest/basket/:id/coupon/:code` | Coupon dérivé accepté (F19) |
 | Configuration | `/`, `/api/*`, `/ftp/`, `/support/logs`, `/metrics`, `/api-docs` | En-têtes (F15), CORS (F14), endpoints (F17) |
 
 ### 3.3 Comptes et données de test
@@ -268,9 +270,9 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 |---|---:|---:|---:|---:|
 | Critique | 2 | 0 | 0 | 2 |
 | Élevé | 1 | 1 | 0 | 2 |
-| Moyen | 13 | 1 | 1 | 15 |
+| Moyen | 13 | 2 | 0 | 15 |
 | Faible | 0 | 0 | 0 | 0 |
-| **Total** | **16** | **2** | **1** | **19** |
+| **Total** | **16** | **3** | **0** | **19** |
 
 ### 4.2 Tableau récapitulatif
 
@@ -284,7 +286,7 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 | F07 | Mass assignment du rôle `admin` | Moyen | 6.5 | A01 | API3 | Confirmé |
 | F08 | Mot de passe faible accepté | Moyen | 6.5 | A07 | API2 | Confirmé |
 | F09 | Absence de rate-limiting au login | Moyen | 6.5 | A07 | API2/API4 | Confirmé |
-| F10 | XXE sur `/file-upload` | Moyen | 6.5 | A05 | — | Confirmé |
+| F10 | XXE potentielle sur `/file-upload` | Moyen (potentiel) | 6.5 | A05 | — | À réconcilier ; non reproduit en GUI |
 | F04 | Jeton valide après déconnexion | Moyen | 5.4 | A07 | API2 | Confirmé |
 | F11 | SSRF potentielle (callback non observé) | Moyen | 5.4 | A01 | API7 | Partiel |
 | F13 | Question de sécurité divulguée | Moyen | 5.3 | A07 | API2 | Confirmé |
@@ -293,8 +295,8 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 | F16 | Erreurs détaillées | Moyen | 5.3 | A10 | API8 | Confirmé |
 | F17 | Endpoints publics sensibles | Moyen | 5.3 | A02 | API9 | Confirmé |
 | F06 | Modification d'un item de panier tiers | Moyen | 4.3 | A01 | API1 | Confirmé |
-| F18 | Logique métier du panier | Moyen | 4.3 | A06 | API6 | Confirmé |
-| F19 | Coupon prévisible (hypothèse) | Moyen (hypothèse) | 4.3 | A06 | API6 | Non confirmé |
+| F18 | Quantité négative acceptée | Moyen | 4.3 | A06 | API6 | Confirmé |
+| F19 | Coupon dérivé accepté, remise 10 % | Moyen | 4.3 | A06 | API6 | Confirmé |
 
 ### 4.3 Top 5 des risques et chemins d'attaque
 
@@ -302,7 +304,7 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 2. **Du reset à la prise de contrôle (F12/F13)** : énumération de l'e-mail → divulgation de la question → devinette de la réponse → changement de mot de passe → connexion. Chemin : non authentifié → compte `jim` → données personnelles.
 3. **Du JWT forgé à l'administration (F03)** : un jeton `alg=none` avec `role:admin` est accepté ; l'attaquant n'a besoin d'aucun secret. Chemin : non authentifié → admin → annuaire.
 4. **Du BOLA/BFLA à l'énumération (F05/F06)** : un client lit les paniers et l'annuaire, modifie les articles d'un tiers. Chemin : client → données d'autres clients → ciblage.
-5. **De la XXE à la lecture de fichiers (F10)** : un XML malveillant reflète `/etc/passwd` dans l'erreur. Chemin : client authentifié → fichier serveur → secrets/configuration.
+5. **XXE potentielle (F10)** : une ancienne preuve brute reflète `/etc/passwd`, mais le rejeu GUI courant ne le reproduit pas. Ne pas présenter ce chemin d'attaque comme confirmé avant réconciliation des environnements.
 
 ### 4.4 Couverture des référentiels
 
@@ -312,8 +314,8 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 |---|---|---|
 | A01 Broken Access Control | F05, F06, F07 | Confirmés |
 | A02 Security Misconfiguration | F14, F15, F17 | Confirmés |
-| A05 Injection | F01, F10 ; F02 | Confirmés ; F02 partiel |
-| A06 Insecure Design | F18 ; F19 | Confirmé ; hypothèse |
+| A05 Injection | F01 ; F02, F10 | F01 confirmé ; F02 partiel ; F10 à réconcilier |
+| A06 Insecure Design | F18, F19 | Confirmés |
 | A07 Authentication Failures | F03, F04, F08, F09, F12, F13 | Confirmés |
 | A10 Mishandling of Exceptional Conditions | F16 | Confirmé |
 
@@ -326,7 +328,7 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 | API3 Broken Object Property Level Authorization | F07 | Confirmé |
 | API4 Unrestricted Resource Consumption | F09 | Confirmé |
 | API5 BFLA | F05 | Confirmé |
-| API6 Unrestricted Access to Sensitive Business Flows | F18 ; F19 | Confirmé ; hypothèse |
+| API6 Unrestricted Access to Sensitive Business Flows | F18, F19 | Confirmés |
 | API7 SSRF | F11 | Partiel |
 | API8 Security Misconfiguration | F14, F15, F16 | Confirmés |
 | API9 Improper Inventory Management | F17 | Confirmé |
@@ -337,7 +339,7 @@ Les données sont synthétiques et recréées par le lab. Aucune donnée personn
 
 ## 5. Constats détaillés
 
-> Les fiches complètes sont dans `audit/findings/`. Cette section en présente une synthèse exploitable, avec les preuves, l'impact et la remédiation. Les constats partiels et l'hypothèse sont traités séparément en section 5.4.
+> Les fiches complètes sont dans `audit/findings/`. Cette section en présente une synthèse exploitable, avec les preuves, l'impact et la remédiation. Les constats partiels sont traités séparément en section 5.4.
 
 ### 5.1 Constats critiques
 
@@ -515,7 +517,7 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 
 **Remédiation.** Rate-limiting par compte et par IP, verrouillage progressif, CAPTCHA adaptatif, alertes sur les rafales, surveillance des adresses IP.
 
-#### F10 — XXE sur l'interface de dépôt de fichier
+#### F10 — XXE potentielle sur l'interface de dépôt de fichier (à réconcilier)
 
 | | |
 |---|---|
@@ -523,9 +525,9 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 | **Vecteur** | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` |
 | **CWE** | CWE-611 |
 | **Référentiels** | A05 ; ASVS V1.2, V5.2 ; WSTG-INPV-07, WSTG-BUSL-09 |
-| **Preuves** | `T09_upload_xml_avec_entite_externe.txt` |
+| **Preuves** | `T09_upload_xml_avec_entite_externe.txt` (ancienne exécution) ; `capture_F10_upload_410_no_file_content_A_MASQUER.png` (rejeu Burp actuel) |
 
-**Description.** L'endpoint `POST /file-upload` (déprécié, réponse `410`) traite le XML en résolvant les entités externes. Le XML avec `<!ENTITY xxe SYSTEM "file:///etc/passwd">` fait apparaître `root:x:0:0:root:/root:/bin/bash...` dans le titre de la page d'erreur.
+**Description.** Une ancienne preuve brute montre `root:x:0:0:...` dans le titre d'une réponse `410`. Le rejeu Burp actuel sur le conteneur reçoit également `410`, mais ne reflète ni le XML ni le contenu du fichier. Les chemins d'exécution diffèrent (`/home/user/.local/opt/...` dans l'ancienne preuve, `/juice-shop/...` dans la réponse actuelle). La résolution XXE est donc historiquement observée dans un environnement, mais non reproduite dans le runtime GUI courant ; F10 reste à réconcilier et ne compte pas parmi les constats confirmés actuels.
 
 **Impact.** Lecture de fichiers serveur (configuration, clés, sources) selon les droits du processus.
 
@@ -573,9 +575,9 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 | **Référentiels** | A02 ; API8 ; ASVS V3.5 ; WSTG-CLNT-07 |
 | **Preuves** | `T11_cors_api_publique.txt`, `T11_cors_preflight_login.txt` |
 
-**Description.** Les réponses API renvoient `Access-Control-Allow-Origin: *`. Le préflight sur `/rest/user/login` est accepté.
+**Description.** La réponse au préflight de `/rest/user/login` renvoie `Access-Control-Allow-Origin: *`. La capture ne montre pas `Access-Control-Allow-Credentials: true` et n'autorise pas l'en-tête `authorization`.
 
-**Impact.** Lecture de réponses API depuis des sites tiers si des données sensibles sont exposées ; le risque est limité par l'absence de `credentials` mais reste une mauvaise configuration.
+**Impact.** Configuration CORS permissive confirmée pour cette route. La lecture de données authentifiées depuis une origine tierce n'a pas été démontrée par le préflight ; ne pas présenter un vol de données comme résultat acquis.
 
 **Remédiation.** Allowlist d'origines, `Vary: Origin`, pas de wildcard avec credentials.
 
@@ -589,9 +591,9 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 | **Référentiels** | A02 ; API8 ; ASVS V3.4 ; WSTG-CONF-07, WSTG-CONF-02 |
 | **Preuves** | `T01_en_tetes_page_d_accueil.txt`, `T01_en_tetes_api_produits.txt` |
 
-**Description.** Absence de `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Cross-Origin-Opener-Policy` et `Cross-Origin-Resource-Policy` sur `/` et `/api/*`. Présents : `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`.
+**Description.** Les réponses HTTP examinées n'ont pas `Content-Security-Policy`, `Referrer-Policy`, `Cross-Origin-Opener-Policy` ni `Cross-Origin-Resource-Policy`. `X-Content-Type-Options`, `X-Frame-Options` et `Permissions-Policy` sont présents. La cible ayant été testée en HTTP, l'absence de HSTS n'est pas une preuve exploitable : HSTS doit être évalué sur HTTPS.
 
-**Impact.** Exposition au clickjacking, aux fuites de référent et à l'absence de transport forcé.
+**Impact.** Défense en profondeur limitée pour les politiques de contenu et de référent. Aucun constat de transport HTTPS n'est conclu à partir de cette cible HTTP ; `X-Frame-Options: SAMEORIGIN` atténue le risque de clickjacking.
 
 **Remédiation.** Ajouter HSTS, CSP restrictive (testée en report-only), Referrer-Policy, COOP/CORP ; vérifier l'absence de régression.
 
@@ -605,7 +607,7 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 | **Référentiels** | A10 ; API8 ; ASVS V16.5 ; WSTG-ERRH-01, WSTG-ERRH-02 |
 | **Preuves** | `T11_erreur_500_commandes.txt`, `T11_erreur_json_malforme.txt`, `T09_upload_xml_avec_entite_externe.txt` |
 
-**Description.** Les erreurs `500` renvoient des pages HTML avec le type d'erreur, la pile d'appels, des extraits SQL (`SQLITE_ERROR`) et le contenu brut des fichiers uploadés.
+**Description.** Les erreurs `500` exposent des détails d'implémentation. Le cas `/api/Orders/` renvoie une trace de pile ; le cas B `POST /rest/user/login` avec un JSON malformé retourne aussi `500`, le message de parsing et des chemins internes sous `/juice-shop/...`.
 
 **Impact.** Cartographie de l'arborescence, compréhension du schéma, affinage des injections.
 
@@ -627,7 +629,7 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 
 **Remédiation.** Restreindre ou supprimer les endpoints de debug ; authentification et autorisation ; inventaire des routes ; désactiver le listing.
 
-#### F18 — Failles de logique métier du panier
+#### F18 — Quantité négative acceptée dans le panier
 
 | | |
 |---|---|
@@ -635,15 +637,15 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 | **Vecteur** | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` |
 | **CWE** | CWE-840 |
 | **Référentiels** | A06 ; API6 ; ASVS V2.3 ; WSTG-BUSL-01, WSTG-BUSL-06 |
-| **Preuves** | `T12_quantite_negative.txt`, `T12_commande_panier_vide.txt`, `T12_verification_quantite.txt` |
+| **Preuves** | `T12_quantite_negative.txt`, `T12_verification_quantite.txt`, captures Burp de quantité `-5` |
 
-**Description.** Une quantité négative (`-5`) est acceptée et enregistrée dans le panier ; une commande avec un panier vide retourne `200`.
+**Description.** Une quantité négative (`-5`) est acceptée et enregistrée dans le panier. L'auditeur confirme que le panier était vide avant le checkout, qui retourne `200` avec un identifiant de confirmation. Le GET suivant montre un panier vide. La capture ne montre pas séparément l'état pré-checkout ; cette précondition est rapportée par l'auditeur.
 
-**Impact.** Réduction frauduleuse du montant d'une commande, commandes invalides, perturbation de la logique de facturation.
+**Impact.** La quantité négative peut fausser le calcul du panier. Aucun montant final négatif ni avantage financier réalisé n'a été démontré.
 
 **Remédiation.** Validation métier côté serveur (quantité entière positive, panier non vide, total ≥ 0), tests de régression, revue des flux de commande.
 
-### 5.4 Constats partiels et hypothèse
+### 5.4 Constats partiels
 
 #### F02 — Injection SQL sur la recherche (PARTIEL)
 
@@ -681,27 +683,27 @@ La preuve R2_10 a été produite avec une session neuve et un jeton client déco
 
 **Action de confirmation.** Utiliser Burp Collaborator, Caido ou un listener contrôlé ; tester une URL externe et une URL interne ; vérifier les logs serveur. Sans callback, conserver le statut partiel.
 
-#### F19 — Coupon prévisible (HYPOTHÈSE NON CONFIRMÉE)
+#### F19 — Coupon prévisible accepté
 
 | | |
 |---|---|
-| **Sévérité potentielle** | Moyen — CVSS 4.3 |
+| **Sévérité** | Moyen — CVSS 4.3 |
 | **Vecteur** | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` |
 | **CWE** | CWE-340, CWE-639 |
 | **Référentiels** | A06 ; API6 ; ASVS V2.3, V11.5 ; WSTG-BUSL-01 |
-| **Preuves** | `R2_03_coupon_valide.txt`, `R3_03_coupon_z85.txt`, `T12_coupon_obsolete.txt` |
+| **Preuves** | Captures Burp du code dérivé accepté (`discount: 10`), du panier et du code témoin rejeté |
 
-**Hypothèse.** Les codes de coupon seraient générés par encodage Z85 d'une chaîne `MMMYY-NN` (mois courant + pourcentage), ce qui rendrait l'espace des codes très réduit. Le code `DEC26-10` correspondrait à `l}6D#hz3Tq`.
+**Constat.** Le code dérivé de `DEC26-10`, `l}6D#hz3Tq`, est accepté par `PUT /rest/basket/6/coupon/l%7D6D%23hz3Tq` et retourne `200` avec `discount: 10`. Le GET du panier confirme que le coupon est enregistré. Un code voisin modifié retourne `404`.
 
-**Ce qui a été testé.** Les scripts ont utilisé `l$G<-hz3Tq` (ou `l$G%3C-hz3Tq`), qui n'est pas l'encodage de `DEC26-10`. Les requêtes retournent `404 Invalid coupon` et le panier reste `coupon: null`. Le test est donc **invalide** : il ne prouve ni la présence ni l'absence de la vulnérabilité.
+**Limite.** L'application de la remise est démontrée ; une commande finalisée avec cette remise et une perte financière ne le sont pas. Les anciens essais avec `l$G<-hz3Tq` étaient invalides et ne doivent pas être utilisés comme preuve négative.
 
-**Action de confirmation.** Rejouer avec `l%7D6D%23hz3Tq` sur un panier neuf ; vérifier `200` et `discount: 10`. Comparer avec un code aléatoire. Si le code est accepté, F19 devient confirmée ; sinon, l'hypothèse est rejetée.
+**Suite.** Documenter dans le rapport comment la règle `DEC26-10` a été obtenue et conserver les captures du coupon accepté et du témoin négatif.
 
 ### 5.5 Contrôles négatifs
 
 | Contrôle | Résultat | Preuve |
 |---|---|---|
-| Méthode HTTP TRACE | `200` avec page d'accueil, pas de réflexion des en-têtes | `R3_08_trace.txt` |
+| Méthode HTTP TRACE | `200` avec le HTML de la page d'accueil, marqueur non reflété | `R3_08_trace.txt`, capture Caido propre du 13 décembre |
 | XSS stocké via `/api/Feedbacks/` | Commentaire stocké vide (`comment: ""`), pas de XSS via ce vecteur | `R2_02_stockage_commentaire_xss.txt` |
 | Réinitialisation sur comptes auditeurs | Aucun compte auditeur n'a de réponse de sécurité configurée | `T12_reinitialisation_mot_de_passe.txt` |
 
@@ -750,7 +752,7 @@ Ces résultats positifs ne couvrent que les vecteurs testés ; les autres surfac
 | F16 | Erreurs détaillées | Gestionnaire centralisé | Développement / API | 2027-03-10 | Réponse générique |
 | F17 | Endpoints publics | Restriction/suppression | Plateforme / API | 2027-03-10 | `401/403` |
 | F18 | Logique panier | Validation métier | Développement / Produit | 2027-03-10 | Quantité négative rejetée |
-| F19 | Coupon (hypothèse) | Confirmer puis CSPRNG/usage unique | Développement / Produit | 2027-03-10 | Code valide accepté ; aléatoire refusé |
+| F19 | Coupon prévisible | Générer les codes avec CSPRNG et contrôler usage/éligibilité | Développement / Produit | 2027-03-10 | Code dérivé refusé après correction ; coupon valide contrôlé côté serveur |
 
 ### 6.5 Quick wins et corrections structurelles
 
@@ -829,18 +831,18 @@ Les constats confirmés couvrent **API1, API2, API3, API4, API5, API6, API8 et A
 
 - **F02** : les erreurs SQL sont démontrées, mais l'extraction UNION n'est pas obtenue. Le constat est partiel et son score de 7.5 est potentiel.
 - **F11** : le vecteur SSRF est identifié, mais aucun callback n'a été observé. Le constat est partiel.
-- **F19** : le code de coupon testé était invalide (`l$G<-hz3Tq` au lieu de `l}6D#hz3Tq`). L'hypothèse n'est pas confirmée.
+- **F19** : le code dérivé `l}6D#hz3Tq` a été accepté avec une remise de 10 % ; joindre les captures GUI et décrire l'origine du motif.
 
 ### 8.2 Preuves et outils
 
-- Les preuves sont des fichiers HTTP bruts produits par des scripts Python, **pas des captures Burp/Caido**. Le rejeu GUI et les captures authentiques restent à produire.
+- Plusieurs constats Juice Shop s'appuient sur des fichiers HTTP bruts produits par les scripts; les captures GUI reçues sont rapportées séparément en annexe H. Tous les tests n'ont pas été rejoués dans les deux outils.
 - Aucun OAST n'a été utilisé pour F11 ; un listener local n'a pas suffi.
 - Certaines preuves T05 contiennent un cookie résiduel de la session administrateur. Les preuves R2_08, R3_06 et R2_10 ont été produites avec des sessions propres, mais le rejeu GUI doit confirmer avec deux profils distincts.
 - Le lab n'était pas disponible le 10 décembre 2026 (Docker arrêté, port 3000 fermé) : les preuves n'ont pas pu être rejouées ce jour-là.
 
 ### 8.3 Périmètre
 
-- **crAPI** n'a pas été audité. Le guide le recommandait comme seconde cible pour couvrir l'API Top 10 ; ce rendu se concentre sur Juice Shop. Une extension crAPI est proposée en perspective.
+- **crAPI** a fait l'objet d'une campagne limitée : CAPI-01 est rapporté comme BOLA confirmé selon la comparaison A/B fournie; le test de validation JWT est un contrôle négatif; le changement de numéro reste partiel. Mass assignment, rate limiting, SSRF et couverture exhaustive des endpoints n'ont pas été testés. Voir `audit/crapi/journal_crapi.md` et `audit/crapi/findings/`.
 - **Tests client-side** : le XSS stocké via les commentaires est négatif, mais les autres surfaces (profil, panier, champs de recherche) n'ont pas été exhaustivement testées au navigateur.
 - **Tests de déni de service**, d'ingénierie sociale et d'exploitation physique : exclus.
 - **Tests de composants tiers** (SCA/SBOM) et de cryptographie (TLS, secrets) : non couverts.
@@ -848,10 +850,10 @@ Les constats confirmés couvrent **API1, API2, API3, API4, API5, API6, API8 et A
 
 ### 8.4 Perspectives
 
-1. Finaliser F02, F11 et F19 avec le lab et les outils GUI.
-2. Ajouter crAPI pour couvrir l'API Top 10 et les microservices.
-3. Intégrer des tests d'autorisation A/B dans la CI.
-4. Mettre en place un scan SCA/SAST et une revue des secrets.
+1. Finaliser F02 et F11 avec le lab ; conserver F10 comme non reproduit dans le runtime actuel.
+2. Vérifier les identités A/B de CAPI-01 et compléter le témoin A/B du changement de numéro.
+3. Tester le mass assignment crAPI avec un champ/documenté et un objet jetable, puis le rate limiting contrôlé.
+4. Intégrer des tests d'autorisation A/B dans la CI et faire une revue des secrets.
 5. Rejouer l'audit après remédiation et produire un rapport de clôture.
 
 ---
@@ -862,9 +864,9 @@ L'audit de Juice Shop v20.5.0 met en évidence **16 vulnérabilités confirmées
 
 Les constats de configuration (F14–F17) et de logique métier (F18) sont moins sévères mais révèlent une maturité de sécurité insuffisante : erreurs détaillées, endpoints publics, absence d'en-têtes, CORS permissif, quantités négatives. Les corrections correspondantes sont souvent simples et peuvent être planifiées à court terme.
 
-La démarche démontre l'intérêt d'une approche structurée : le **WSTG** guide les tests, l'**ASVS** fournit les exigences, le **Top 10** et l'**API Top 10** classifient les risques, et **CVSS** priorise les corrections. Burp Suite et Caido apportent l'interception et le rejeu ; les scripts Python garantissent la reproductibilité et l'horodatage des preuves.
+La campagne crAPI ajoute un constat BOLA distinct, CAPI-01, et des contrôles négatifs sur validation JWT et accès au changement de téléphone. Elle ne modifie pas le décompte F01–F20. Le **WSTG** guide les tests, l'**ASVS** fournit les exigences, le **Top 10** et l'**API Top 10** classifient les risques, et **CVSS** priorise les corrections. Burp Suite et Caido apportent l'interception et le rejeu ; les scripts Python soutiennent la reproductibilité des tests Juice Shop.
 
-Enfin, l'audit reste **honnête sur ses limites** : F02, F11 et F19 ne sont pas confirmés, les captures GUI restent à produire et le re-test après remédiation n'a pas été réalisé. Ces points constituent la feuille de route des prochaines étapes, détaillée dans `RESTE_A_FAIRE.md`.
+Enfin, l'audit reste **honnête sur ses limites** : F02, F10 et F11 restent partiels ou à réconcilier dans le runtime GUI, et le re-test après remédiation n'a pas été réalisé. F19 est confirmé par le coupon dérivé accepté. Pour F10, une ancienne preuve brute et le rejeu Burp actuel donnent des réponses différentes ; les environnements doivent être réconciliés. Ces points constituent la feuille de route des prochaines étapes, détaillée dans `RESTE_A_FAIRE.md`.
 
 ---
 
@@ -896,6 +898,7 @@ Enfin, l'audit reste **honnête sur ses limites** : F02, F11 et F19 ne sont pas 
 | `T11_cors_api_publique.txt` | CORS `*` | F14 |
 | `T11_erreur_500_commandes.txt` | Erreur 500 détaillée | F16 |
 | `T11_erreur_json_malforme.txt` | Erreur JSON détaillée | F16 |
+| `BURP_2026-12-13_F16_json_malforme.txt` | Cas B Burp : JSON malformé, `500` et chemin interne | F16 |
 | `T11_endpoint_metrics.txt` | `/metrics` | F17 |
 | `T11_documentation_api.txt` | `/api-docs` | F17 |
 | `T12_quantite_negative.txt` | Quantité `-5` | F18 |
@@ -916,6 +919,7 @@ Enfin, l'audit reste **honnête sur ses limites** : F02, F11 et F19 ne sont pas 
 | `R3_06_bola_item_panier.txt` | BOLA écriture | F06 |
 | `R3_07_reset_password_jim.txt` | Reset jim | F12/F13 |
 | `R3_08_trace.txt` | TRACE — négatif | F20 |
+| `BURP_2026-12-13_F20_TRACE.txt` | TRACE Burp — marqueur non reflété (transcription) | F20 |
 
 ### Annexe B — Vecteurs CVSS et scores
 
@@ -939,7 +943,7 @@ Enfin, l'audit reste **honnête sur ses limites** : F02, F11 et F19 ne sont pas 
 | F17 | `AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | 5.3 | Moyen |
 | F06 | `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen |
 | F18 | `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen |
-| F19 | `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen (hypothèse) |
+| F19 | `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | 4.3 | Moyen |
 
 ### Annexe C — Extraits de requêtes et réponses
 
@@ -1038,14 +1042,44 @@ Le modèle `templates/autorisation_test.md` doit être complété et signé avan
 - RGPD — https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - PCI DSS v4.0.1 — https://www.pcisecuritystandards.org/
 
+### Annexe H — Sélection de captures GUI expurgées
+
+Les captures ci-dessous sont des captures authentiques de Caido. Les copies publiables masquent les jetons et, lorsque nécessaire, les données personnelles. Les originaux de travail suffixés `_A_MASQUER` restent hors du dépôt public. Les échanges HTTP détaillés et les limites de chaque essai figurent dans `audit/evidence/`, `audit/journal_tests.md` et `audit/crapi/journal_crapi.md`.
+
+#### F01 — Contournement de la connexion
+
+La capture montre la requête de connexion et le statut `200`; le jeton et l'adresse de réponse sont masqués.
+
+![F01 — échange expurgé](../captures/capture_F01_login_sqli_redacted.jpg)
+
+#### F18 — Quantité négative dans le panier
+
+L'interface reflète la quantité `-5` après acceptation par l'API. Le checkout et ses limites sont détaillés dans la fiche F18.
+
+![F18 — quantité négative affichée dans le panier](../captures/capture_F18_negative_quantity_ui.jpg)
+
+#### F20 — Contrôle négatif TRACE
+
+La méthode reçoit `200` et la page d'accueil; la valeur du marqueur et l'adresse de test sont masquées. Le marqueur n'est pas reflété dans le contenu.
+
+![F20 — TRACE non réflexif](../captures/capture_F20_TRACE_caido_clean_redacted.jpg)
+
+#### CAPI-01 — Accès intercompte à la localisation d'un véhicule
+
+Le témoin du propriétaire B et la requête du compte A utilisent le même identifiant de véhicule et reçoivent tous deux `200`. Les Bearer, coordonnées et données d'identité sont masqués. La conclusion repose aussi sur l'association A/B déclarée par l'auditeur, rappelée dans la fiche CAPI-01.
+
+![CAPI-01 — témoin du compte propriétaire](../captures/capture_crapi_vehicle_location_B_witness_redacted.jpg)
+
+![CAPI-01 — compte A accédant au même véhicule](../captures/capture_crapi_vehicle_location_A_reads_B_redacted.jpg)
+
 ---
 
 ## Signature
 
 | | |
 |---|---|
-| **Auditeur** | `[Nom Prénom]` |
-| **Date** | `[Date de remise]` |
+| **Auditeurs** | Chafiq Boulghallat et KPADENOU Kossi Roland |
+| **Date** | 13 décembre 2026 |
 | **Signature** | __________________________ |
 
 *Rapport établi dans le cadre pédagogique du module « Cybersécurité et audit de sécurité ». Les tests ont été réalisés sur un laboratoire local isolé ; aucune donnée de production n'a été consultée.*

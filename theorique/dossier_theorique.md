@@ -8,12 +8,12 @@
 
 | | |
 |---|---|
-| **Auteur** | `[Nom Prénom]` |
-| **Établissement** | `[Établissement / filière]` |
-| **Encadrant** | `[Nom de l'encadrant]` |
-| **Année** | 2026 |
-| **Version** | 1.0 — 10 décembre 2026 |
-| **Cible d'application** | OWASP Juice Shop v20.5.0 (laboratoire local) |
+| **Auteurs** | Chafiq Boulghallat et KPADENOU Kossi Roland |
+| **Établissement** | Université Sultan Moulay Slimane — ENSA Béni Mellal, filière IACS |
+| **Encadrant** | Pr. Abdelhadi Zinneddine |
+| **Année** | 2026–2027 |
+| **Version** | 1.2 — 13 décembre 2026 |
+| **Cibles** | OWASP Juice Shop v20.5.0 et OWASP crAPI (laboratoires locaux) |
 
 ---
 
@@ -797,7 +797,7 @@ La logique métier est difficile à tester automatiquement : elle dépend des r�
 
 Les parades sont la validation serveur, les machines à états explicites, les transactions atomiques et les tests de régression métier.
 
-F18 (quantité négative, panier vide) et F19 (coupon, hypothèse) illustrent cette famille.
+F18 (quantité négative, panier vide) et F19 (coupon dérivé donnant une remise de 10 %) illustrent cette famille.
 
 ### 9.9 Tableau de correspondance
 
@@ -810,7 +810,7 @@ F18 (quantité négative, panier vide) et F19 (coupon, hypothèse) illustrent ce
 | Contrôle d'accès | F05, F06, F07 | Confirmés |
 | Authentification / session | F03, F04, F08, F09, F12, F13 | Confirmés |
 | Configuration | F14, F15, F16, F17 | Confirmés |
-| Logique métier | F18, F19 | Confirmé, hypothèse |
+| Logique métier | F18, F19 | Confirmés |
 
 ---
 
@@ -1019,7 +1019,7 @@ Ces critères évitent deux écueils : le **faux positif** (crier au loup) et le
 Le projet a appliqué cette méthodologie à Juice Shop :
 
 - 19 constats documentés ;
-- 16 confirmés, 2 partiels, 1 hypothèse ;
+- 16 confirmés, 3 partiels, 0 hypothèse ;
 - 2 critiques, 1 élevé, 13 moyens ;
 - 1 contrôle négatif ;
 - un plan de remédiation P1/P2/P3 ;
@@ -1160,17 +1160,16 @@ Les outils (Burp, Caido) accélèrent la découverte, mais le **raisonnement** r
 
 ### 10.2 Limites
 
-- périmètre restreint à Juice Shop ;
-- F02, F11, F19 non confirmés ;
-- pas de captures GUI ;
-- pas de re-test ;
-- pas de tests client-side exhaustifs ;
-- pas de SCA/SAST.
+- Juice Shop est la campagne principale; crAPI a une campagne complémentaire ciblée (CAPI-01, test JWT et changement de numéro), pas une couverture exhaustive ;
+- F02 et F11 restent partiels; F10 n'a pas été reproduit dans le runtime actuel; F19 est confirmé par l'acceptation d'une remise de 10 % ;
+- les captures GUI publiées sont une sélection expurgée ;
+- aucun re-test après remédiation ;
+- tests client-side et SCA/SAST non exhaustifs.
 
 ### 10.3 Perspectives
 
-1. **Finaliser** les constats partiels avec le lab et les outils GUI.
-2. **Étendre** à crAPI pour couvrir l'API Top 10.
+1. **Finaliser** F02/F11 avec le lab et les outils GUI, puis réévaluer F10 selon le runtime.
+2. **Vérifier** les identités A/B de CAPI-01 et compléter la couverture crAPI (mass assignment, rate limiting).
 3. **Automatiser** les tests d'autorisation A/B dans la CI.
 4. **Intégrer** SAST/SCA/SBOM et la gestion des secrets.
 5. **Mesurer** la maturité et les indicateurs de remédiation.

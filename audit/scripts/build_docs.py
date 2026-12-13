@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Génère les versions PDF des livrables Markdown du projet d'audit.
+"""Génère les PDF des annexes Markdown du projet d'audit.
 
 Prérequis : Python 3, `markdown` et `weasyprint`.
 Usage : depuis la racine du package, `python3 audit/scripts/build_docs.py`.
@@ -27,7 +27,7 @@ CSS = r"""
     color: #6b7a8c;
   }
   @top-right {
-    content: "Audit Juice Shop v20.5.0 — v1.1";
+    content: "Audit Juice Shop v20.5.0 — v1.2";
     font-family: "Adwaita Sans", "Nimbus Sans", sans-serif;
     font-size: 7.5pt;
     color: #6b7a8c;
@@ -245,8 +245,8 @@ def build_compiled() -> None:
     parts = [
         "# Constats d'audit — fiches F01 à F20\n\n"
         "**OWASP Juice Shop v20.5.0 — `http://127.0.0.1:3000`**  \n"
-        "Version 1.1 — 10 décembre 2026  \n"
-        "16 constats confirmés, 2 partiels (F02, F11), 1 hypothèse (F19), 1 contrôle négatif (F20).\n"
+        "Version 1.2 — 13 décembre 2026  \n"
+        "16 constats confirmés, 3 partiels (F02, F10, F11), 0 hypothèse, 1 contrôle négatif (F20).\n"
     ]
     for f in findings:
         parts.append('<div class="page-break"></div>\n\n' + format_finding_metadata(f.read_text(encoding="utf-8")))
@@ -268,23 +268,9 @@ def build_compiled_pdf(md_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    date = "10 décembre 2026"
-    build(
-        BASE / "rapport/rapport_audit.md",
-        "Rapport d'audit — OWASP Juice Shop v20.5.0",
-        {
-            "kicker": "Module Cybersécurité et audit de sécurité — Sujet I.1",
-            "title": "Rapport d'audit de sécurité applicative",
-            "subtitle": "OWASP Juice Shop v20.5.0 — audit web et API avec Caido et Burp Suite",
-            "meta": {
-                "Cible": "http://127.0.0.1:3000 (laboratoire local)",
-                "Version": "1.1 — " + date,
-                "Auditeur": "[Nom Prénom]",
-                "Établissement": "[Établissement / filière]",
-                "Confidentialité": "Usage pédagogique — données synthétiques",
-            },
-        },
-    )
+    date = "13 décembre 2026"
+    # Le rapport final et le diaporama sont maintenus en LaTeX. Ne pas
+    # écraser leurs PDF avec les versions Markdown de travail.
     build(
         BASE / "theorique/dossier_theorique.md",
         "Dossier théorique — audit web et API",
@@ -293,25 +279,10 @@ if __name__ == "__main__":
             "title": "Dossier théorique",
             "subtitle": "Audit de sécurité des applications web et API avec Caido et Burp Suite",
             "meta": {
-                "Auteur": "[Nom Prénom]",
-                "Établissement": "[Établissement / filière]",
-                "Version": "1.0 — " + date,
-                "Cible d'application": "OWASP Juice Shop v20.5.0",
-            },
-        },
-    )
-    build(
-        BASE / "soutenance/support_soutenance.md",
-        "Support de soutenance — audit Juice Shop",
-        {
-            "kicker": "Module Cybersécurité et audit de sécurité — Sujet I.1",
-            "title": "Support de soutenance",
-            "subtitle": "Audit de OWASP Juice Shop v20.5.0 avec Caido et Burp Suite",
-            "meta": {
-                "Présentateur": "[Nom Prénom]",
-                "Établissement": "[Établissement / filière]",
-                "Durée": "12 min + 3 min de démonstration + 5 min de questions",
-                "Version": "1.1 — " + date,
+                "Auteurs": "Chafiq Boulghallat et KPADENOU Kossi Roland",
+                "Établissement": "Université Sultan Moulay Slimane — ENSA Béni Mellal, filière IACS",
+                "Version": "1.2 — " + date,
+                "Cibles": "OWASP Juice Shop v20.5.0 et crAPI",
             },
         },
     )
@@ -319,5 +290,7 @@ if __name__ == "__main__":
     build(BASE / "audit/findings/index.md", "Index des constats — OWASP Juice Shop v20.5.0", landscape=True)
     build(BASE / "audit/grille_conformite.md", "Grille de conformité — OWASP Juice Shop v20.5.0", landscape=True)
     build(BASE / "audit/plan_remediation.md", "Plan de remédiation — OWASP Juice Shop v20.5.0", landscape=True)
+    build(BASE / "audit/crapi/journal_crapi.md", "Journal de test — OWASP crAPI", landscape=True)
+    build(BASE / "audit/crapi/findings/CAPI-01_BOLA_localisation_vehicule.md", "CAPI-01 — BOLA localisation véhicule")
     build_compiled()
-    print("Terminé.")
+    print("Annexes Markdown terminées. Compiler rapport/rapport_audit.tex et soutenance/support_soutenance.tex avec pdfLaTeX.")

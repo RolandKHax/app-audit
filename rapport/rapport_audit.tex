@@ -1,0 +1,154 @@
+% Rapport final d'audit applicatif — compilation pdfLaTeX, deux passes.
+% Images utilisées : uniquement les copies JPG expurgées du dossier captures/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[top=2.15cm,bottom=2cm,left=2cm,right=2cm,headheight=15pt]{geometry}
+\usepackage{xcolor,graphicx,booktabs,tabularx,longtable,array,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage,xurl,hyperref}
+\usepackage{listings}
+\definecolor{navy}{HTML}{0B1320}\definecolor{blue}{HTML}{1E3553}\definecolor{accent}{HTML}{2E6F9F}\definecolor{pale}{HTML}{EEF5FB}\definecolor{muted}{HTML}{5F6B7A}\definecolor{redp}{HTML}{9E2A2B}\definecolor{gold}{HTML}{9A6A16}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=accent,pdftitle={Rapport d'audit — Juice Shop et crAPI},pdfauthor={Chafiq Boulghallat, KPADENOU Kossi Roland}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\emergencystretch=2em
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=2pt}\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{blue}Audit applicatif — Juice Shop / crAPI}\fancyhead[R]{\small\color{muted}Version 1.3 — 13 décembre 2026}\fancyfoot[C]{\small\color{muted}Page \thepage\ / \pageref{LastPage}}\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newtcolorbox{callout}[1]{colback=pale,colframe=accent,title=#1,fonttitle=\bfseries,arc=2mm,boxrule=.7pt,left=2mm,right=2mm,top=1mm,bottom=1mm}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,backgroundcolor=\color{pale},xleftmargin=3mm,framexleftmargin=2mm,showstringspaces=false}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}\centering\vspace*{1cm}
+{\large\bfseries UNIVERSITÉ SULTAN MOULAY SLIMANE\\ÉCOLE NATIONALE DES SCIENCES APPLIQUÉES — BÉNI MELLAL\par}
+\vspace{2.5cm}{\color{accent}\Large RAPPORT FINAL\par}\vspace{.5cm}
+{\color{navy}\Huge\bfseries Audit de sécurité applicative\par}\vspace{.4cm}
+{\LARGE OWASP Juice Shop v20.5.0\par}{\large Campagne complémentaire OWASP crAPI\par}
+\vspace{1cm}{\color{accent}\rule{.3\linewidth}{1.2pt}\par}\vspace{1cm}
+{\large Applications web et API — audit en laboratoire local\par}
+\vfill\begin{tabular}{rl}\textbf{Auditeurs :}& Chafiq Boulghallat\\& KPADENOU Kossi Roland\\[4pt]\textbf{Encadrant :}& Pr. Abdelhadi Zinneddine\\\textbf{Établissement :}& ENSA Béni Mellal — filière IACS\\\textbf{Période :}& 2–13 décembre 2026\\\textbf{Version :}& 1.3 — 13 décembre 2026\end{tabular}
+\vfill{\small Usage pédagogique. Cibles locales synthétiques ; aucune production testée.\par}\end{titlepage}
+\tableofcontents\clearpage
+\section{Résumé exécutif}
+L’audit a examiné OWASP Juice Shop v20.5.0 sur \code{127.0.0.1:3000}, puis mené une campagne distincte et ciblée sur OWASP crAPI sur \code{127.0.0.1:8888}. Les tests ont combiné l’observation du navigateur, le rejeu de requêtes avec Burp Suite et Caido, ainsi que des scripts de reproduction conservés dans le dépôt.
+
+Pour Juice Shop, le dossier documente 19 constats : 16 confirmés, trois partiels (F02, F10 et F11) et un contrôle négatif (F20, qui ne constitue pas une vulnérabilité). Les deux constats critiques sont le contournement de connexion par injection SQL (F01, CVSS 9.8) et la réinitialisation de mot de passe de \code{jim} (F12, CVSS 9.1). Un jeton JWT forgé accepté (F03, 8.2) est élevé. Les autres constats confirmés concernent surtout les autorisations, la configuration et la logique métier.
+
+Sur crAPI, CAPI-01 rapporte la lecture par le compte A de la localisation du véhicule associé au compte B : les deux requêtes sur le même identifiant répondent \code{200} et renvoient les mêmes données. Cette conclusion dépend de l’identification correcte des deux jetons A et B ; les copies publiques masquent ces jetons. La validation d’un jeton valide/altéré n’a pas montré de contournement. Le changement de numéro reste partiel, faute de preuve A/B complète.
+
+\begin{callout}{Décision de lecture}
+Les constats partiels ne sont pas présentés comme des vulnérabilités établies dans le runtime courant. Les scores CVSS associés décrivent le scénario potentiel. Les correspondances OWASP et réglementaires servent au triage ; elles ne valent ni certification ni avis juridique.
+\end{callout}
+
+\section{Périmètre et règles de conduite}
+\subsection{Cibles et exclusions}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Cible} & \textbf{Périmètre observé}\\\midrule
+Juice Shop v20.5.0 & Interface web et API REST locale sur \code{127.0.0.1:3000} ; comptes synthétiques, panier, connexion, recherche, dépôt, profil, feedbacks, coupons et configuration.\\
+OWASP crAPI & Campagne ciblée sur \code{127.0.0.1:8888} : validation JWT, accès à la localisation d’un véhicule et changement de numéro. MailHog local utilisé uniquement pour les comptes de test.\\
+Exclusions & Production, déni de service, ingénierie sociale, données réelles et tests destructifs. La campagne crAPI n’est pas exhaustive.\\\bottomrule\end{tabularx}
+
+Les essais sont limités aux environnements de laboratoire indiqués. Le modèle d’autorisation est fourni dans \code{templates/autorisation_test.md} et doit être signé par les responsables du cadre pédagogique avant toute utilisation réelle. Les originaux de captures susceptibles d’exposer des jetons ou des données de compte restent locaux ; seules des copies expurgées sont destinées à la diffusion.
+
+\subsection{Référentiels et méthode}
+La démarche suit les catégories de test OWASP WSTG 4.2, les exigences pertinentes d’ASVS 5.0, OWASP Top 10:2025 et API Security Top 10:2023. La sévérité technique est exprimée en CVSS v3.1. Les rapprochements avec ISO/IEC 27001:2022, le RGPD et PCI DSS v4.0.1 sont indicatifs.
+
+Chaque hypothèse a été confrontée à une requête témoin lorsque cela était possible. « Confirmé » signifie que la réponse observée démontre le comportement décrit ; « partiel » indique qu’un élément manque pour démontrer l’impact ou réconcilier l’environnement ; « contrôle négatif » rapporte un vecteur testé sans reproduction de la faille alléguée.
+
+\section{Synthèse des résultats Juice Shop}
+\begin{longtable}{@{}p{.08\linewidth}p{.42\linewidth}p{.12\linewidth}p{.1\linewidth}p{.16\linewidth}@{}}\toprule
+\textbf{ID}&\textbf{Constat}&\textbf{Niveau}&\textbf{CVSS}&\textbf{Statut}\\\midrule\endhead
+F01&Injection SQL au login, accès admin&Critique&9.8&Confirmé\\
+F02&Injection SQL recherche, extraction non démontrée&Élevé potentiel&7.5&Partiel\\
+F03&JWT avec algorithme \code{none} accepté&Élevé&8.2&Confirmé\\
+F04&Jeton réutilisable après déconnexion&Moyen&5.4&Confirmé\\
+F05&Lecture de paniers et annuaire hors rôle&Moyen&6.5&Confirmé\\
+F06&Modification d’un article de panier tiers&Moyen&4.3&Confirmé\\
+F07&Champ \code{role} accepté à l’inscription&Moyen&6.5&Confirmé\\
+F08&Mot de passe faible accepté&Moyen&6.5&Confirmé\\
+F09&Absence de limitation efficace au login&Moyen&6.5&Confirmé\\
+F10&XXE sur dépôt XML : preuve historique non reproduite&Moyen potentiel&6.5&Partiel\\
+F11&SSRF via URL de profil : callback absent&Moyen potentiel&5.4&Partiel\\
+F12&Réinitialisation de mot de passe par réponse devinable&Critique&9.1&Confirmé\\
+F13&Question de sécurité accessible sans authentification&Moyen&5.3&Confirmé\\
+F14&En-tête CORS \code{*} sur les API&Moyen&5.3&Confirmé\\
+F15&En-têtes de sécurité manquants&Moyen&5.3&Confirmé\\
+F16&Détails internes révélés dans les erreurs&Moyen&5.3&Confirmé\\
+F17&Répertoires et endpoints sensibles publics&Moyen&5.3&Confirmé\\
+F18&Quantité négative acceptée dans le panier&Moyen&4.3&Confirmé\\
+F19&Coupon dérivé accepté avec remise de 10\%&Moyen&4.3&Confirmé\\\bottomrule
+\end{longtable}
+\textbf{Contrôle négatif F20 :} TRACE ne reflète pas le marqueur envoyé ; les essais de XSS stocké ne démontrent pas d’exécution. Il est documenté comme contrôle négatif, en dehors des 19 constats de vulnérabilité.
+
+\section{Constats prioritaires et preuves}
+\subsection{F01 — Contournement de l’authentification par injection SQL}
+\textbf{Critique — CVSS 9.8 — CWE-89.} La requête de connexion concatène des valeurs contrôlées par le client. La charge de laboratoire ci-dessous a renvoyé \code{200} et un jeton dont le payload correspond au compte administrateur ; le témoin avec un mot de passe invalide renvoie \code{401}.
+\begin{lstlisting}
+POST /rest/user/login
+{"email":"' OR 1=1--","password":"x"}
+\end{lstlisting}
+\textbf{Impact :} prise de contrôle d’un compte à privilèges et accès aux fonctions et données administratives du laboratoire. \textbf{Correction :} requêtes paramétrées via l’ORM, validation serveur, limitation des tentatives et tests de non-régression. La capture publique a masqué le jeton et l’adresse du compte.
+\begin{figure}[ht]\centering\includegraphics[width=.88\linewidth]{../captures/capture_F01_login_sqli_redacted.jpg}\caption{Preuve expurgée du contournement F01.}\end{figure}
+
+\subsection{F12 et F13 — Récupération de compte insuffisamment protégée}
+\textbf{F12 critique — CVSS 9.1 ; F13 moyen — CVSS 5.3.} La question de sécurité d’un compte de test est consultable sans authentification. Une réponse devinable a ensuite permis de réinitialiser le mot de passe ; la réponse confirme la modification. La série de tentatives observée n’a pas déclenché de réponse \code{429}.
+
+\textbf{Impact :} prise de contrôle du compte ciblé. \textbf{Correction :} remplacer les questions de sécurité par un jeton aléatoire à usage unique, à durée courte ; limiter les tentatives par compte et adresse source ; invalider les sessions après récupération et notifier le titulaire. Les captures contenant les détails de compte ne sont pas intégrées aux copies publiques.
+
+\subsection{F03 — Jeton JWT non signé accepté}
+\textbf{Élevé — CVSS 8.2 — CWE-347.} Un jeton construit avec \code{alg=none} et un rôle administrateur a été accepté sur l’API et a permis la lecture de la liste des comptes. \textbf{Correction :} imposer une liste d’algorithmes autorisés, vérifier la signature côté serveur, l’émetteur, l’audience et l’expiration, et rejeter explicitement les jetons sans signature.
+
+\subsection{F05/F06/F07 — Autorisations et propriétés de compte}
+Les essais Juice Shop montrent des lectures d’objets de panier d’un autre utilisateur, la modification d’un article tiers et l’inscription avec \code{role: admin}. Les preuves les plus solides reposent sur des sessions client contrôlées ; certaines anciennes captures contenaient un cookie résiduel, ce qui est signalé dans les journaux et ne doit pas être utilisé isolément.
+
+\textbf{Correction :} contrôler le propriétaire de chaque objet sur le serveur, vérifier le rôle requis pour chaque opération, limiter les champs acceptés à l’inscription et définir le rôle \code{customer} côté serveur. Ajouter des tests automatisés avec deux comptes distincts.
+
+\subsection{F18/F19 — Validation de la logique métier}
+Une quantité négative est acceptée dans un article de panier (F18). Un coupon dérivé a été accepté et a produit une remise de 10\% (F19). Ces comportements peuvent fausser les commandes ou accorder une réduction non prévue. \textbf{Correction :} valider quantités et transitions côté serveur, recalculer les totaux à partir du catalogue de confiance et rendre les coupons imprévisibles, limités, expirables et à usage contrôlé.
+\begin{figure}[ht]\centering\includegraphics[width=.78\linewidth]{../captures/capture_F18_negative_quantity_ui.jpg}\caption{Quantité négative affichée dans le panier de laboratoire (F18).}\end{figure}
+
+\subsection{F02, F10 et F11 — Résultats partiels}
+\begin{itemize}
+\item \textbf{F02 :} des erreurs SQL sont observées sur la recherche, mais l’extraction de données par UNION n’a pas été démontrée.
+\item \textbf{F10 :} une ancienne preuve brute montre une chaîne ressemblant à \code{/etc/passwd} dans une réponse. Le rejeu sur le conteneur courant reçoit \code{410 Gone} sans le contenu du fichier ; le chemin d’exécution et le runtime divergent. Le comportement n’est pas confirmé pour ce runtime.
+\item \textbf{F11 :} le serveur reçoit une URL fournie au profil et répond par redirection, mais aucun callback n’a été constaté sur le listener. L’accès réseau effectif n’est pas démontré.
+\end{itemize}
+Ne pas présenter ces trois scénarios comme des exploitations confirmées. Réconcilier l’image/version et les conditions d’exécution, puis refaire les vérifications contrôlées.
+
+\section{Campagne complémentaire crAPI}
+\subsection{CAPI-01 — Lecture intercompte de localisation}
+Deux requêtes Caido ciblent le même identifiant de véhicule. La capture témoin du propriétaire B retourne \code{200}; la requête avec le jeton A retourne également \code{200} et les mêmes informations de localisation et de propriétaire. Le résultat est classé \textbf{confirmé sous réserve d’identité A/B} : le dossier indique que les deux jetons appartiennent à deux comptes distincts, mais cette correspondance doit être revérifiée avant diffusion. Les copies publiques masquent les jetons, les coordonnées et les identifiants personnels.
+
+\begin{figure}[ht]\centering\includegraphics[width=.48\linewidth]{../captures/capture_crapi_vehicle_location_B_witness_redacted.jpg}\hfill\includegraphics[width=.48\linewidth]{../captures/capture_crapi_vehicle_location_A_reads_B_redacted.jpg}\caption{Comparaison expurgée : véhicule du compte B, puis même ressource demandée avec le compte A.}\end{figure}
+
+\textbf{Impact :} exposition intercompte de la localisation et de données associées. \textbf{Correction :} lier le véhicule au principal authentifié dans la requête serveur et refuser la lecture si le demandeur n’en est pas propriétaire, sauf autorisation métier explicite.
+
+\subsection{Autres essais crAPI}
+La route de validation JWT a accepté le jeton valide (\code{200}) et rejeté le jeton altéré (\code{401}) : aucun contournement observé sur ce test. Les essais de changement du numéro montrent \code{401} sans authentification, \code{403} pour un numéro refusé et \code{200} pour le changement sur le compte utilisé ; toutefois, les preuves ne relient pas assez sûrement le compte A/B aux numéros concernés. Ce test est donc partiel. Mass assignment, limitation de débit et SSRF n’ont pas été testés.
+
+\section{Plan de remédiation}
+\begin{tabularx}{\linewidth}{@{}p{.08\linewidth}p{.23\linewidth}X p{.13\linewidth}@{}}\toprule
+\textbf{Priorité}&\textbf{Délai indicatif}&\textbf{Actions}&\textbf{Constats}\\\midrule
+P1&Avant exposition&Corriger SQLi de connexion et récupération de compte ; imposer validation stricte de signature JWT ; tests de non-régression.&F01, F03, F12, F13\\
+P2&30 jours&Contrôle d’accès objet/fonction/propriété ; protéger l’annuaire ; valider les champs, quantités, coupons et données d’entrée. Corriger CAPI-01 si le test A/B est confirmé.&F05–F07, F18–F19, CAPI-01\\
+P3&90 jours&Durcir les en-têtes et CORS ; limiter l’énumération et les tentatives ; restreindre les endpoints publics ; réduire les erreurs exposées ; réconcilier F02/F10/F11.&F02, F04, F08–F11, F14–F17\\\bottomrule\end{tabularx}
+
+Pour chaque action, le re-test doit reprendre le scénario initial et vérifier à la fois le résultat attendu et le comportement légitime. Les échéances sont des recommandations de triage, pas des délais contractuels.
+
+\section{Limites et conclusion}
+La campagne est pédagogique et locale. Elle ne constitue pas une certification, un audit de code complet ou une garantie de sécurité en production. Les preuves sont des observations à une date donnée ; les changements de version ou de configuration peuvent modifier les résultats. Aucun re-test après correction n’a été effectué. La campagne crAPI est sélective et CAPI-01 nécessite une vérification finale des identités A/B.
+
+Les priorités sont néanmoins nettes : sécuriser l’authentification et la récupération de compte, appliquer l’autorisation au niveau de chaque objet, puis fiabiliser la logique métier et la configuration. La qualité du rapport repose aussi sur la séparation explicite entre preuve confirmée, résultat partiel et contrôle négatif.
+
+\section*{Annexe — Organisation des éléments reproductibles}
+\addcontentsline{toc}{section}{Annexe — Organisation des éléments reproductibles}
+Les scénarios, requêtes et réponses expurgées se trouvent dans \code{audit/evidence/}; les fiches individuelles dans \code{audit/findings/}; les résultats crAPI dans \code{audit/crapi/}; les étapes de reproduction proxy dans \code{walkthrough/burp_caido_walkthrough.md}. Les captures PNG originales sont exclues de la publication. Les scripts sont des aides de reproduction pour le laboratoire local et ne doivent être exécutés que sur les cibles autorisées.
+
+\begin{thebibliography}{9}\small
+\bibitem{wstg} OWASP, Web Security Testing Guide 4.2, \url{https://owasp.org/www-project-web-security-testing-guide/}.
+\bibitem{asvs} OWASP, Application Security Verification Standard 5.0, \url{https://owasp.org/www-project-application-security-verification-standard/}.
+\bibitem{top10} OWASP, Top 10:2025 et API Security Top 10:2023, \url{https://owasp.org/}.
+\bibitem{cvss} FIRST, Common Vulnerability Scoring System v3.1, \url{https://www.first.org/cvss/v3.1/specification-document}.
+\end{thebibliography}
+\end{document}

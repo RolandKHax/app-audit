@@ -10,8 +10,8 @@
 | ID | Constat | Statut | Action de confirmation | Responsable | Échéance |
 |---|---|---|---|---|---|
 | F02 | SQLi potentielle sur `/rest/products/search` (extraction non démontrée) | Partiel | Payload UNION avec le bon nombre de colonnes ; extraction d'une ligne Users = confirmation. Erreur générique et absence d'extraction = correction. | Développement / API | 2027-01-09 |
+| F10 | XXE à réconcilier : rejeu actuel `410` sans contenu, ancienne preuve différente | Partiel | Refaire le test sur la même image/version ; ne retenir la résolution que si une donnée de fichier est retournée. | Développement / API | 2027-01-09 |
 | F11 | SSRF potentielle sur `/profile/image/url` (callback non observé) | Partiel | Listener contrôlé : requête reçue = SSRF confirmée ; blocage des adresses internes = corrigé. | Développement / API | 2027-01-09 |
-| F19 | Coupon Z85 prévisible — test invalide, à refaire (`l}6D#hz3Tq`) | Non confirmé | `DEC26-10` → `l}6D#hz3Tq` ; PUT avec encodage URL → 200 et discount=10 ; sinon hypothèse rejetée. | Développement / Produit | 2027-03-10 |
 
 ## P1 — Immédiat (7 jours)
 
@@ -28,7 +28,7 @@
 | F05 | BOLA panier + BFLA annuaire (`/api/Users`) | Moyen | Contrôle d'accès objet et fonctionnel côté serveur ; réserver `/api/Users` aux administrateurs ; tests automatisés avec deux comptes. | Développement / API | 2027-01-09 | Compte A sur panier B : 403/404 attendu ; compte A sur son panier : 200. |
 | F06 | Modification d'un item de panier tiers via `/api/BasketItems/:id` | Moyen | Contrôle d'accès objet sur `BasketItems` ; vérifier l'appartenance via la jointure panier/utilisateur. | Développement / API | 2027-01-09 | Compte A sur item B : 403/404 attendu ; quantité inchangée côté B. |
 | F07 | Champ `role` contrôlable à l'inscription | Moyen | Liste blanche des champs d'inscription ; ignorer `role`, `isActive`, `deluxeToken` et `id` fournis par le client. | Développement / API | 2027-01-09 | Inscription avec `role=admin` : rôle `customer` forcé ; aucun privilège admin. |
-| F10 | Entité externe XML résolue (lecture de `/etc/passwd`) | Moyen | Désactiver DTD/entités externes dans le parseur XML ; privilégier JSON ; supprimer l'endpoint déprécié. | Développement / API | 2027-01-09 | Upload du même XML : entité non résolue, aucune donnée de `/etc/passwd`. |
+| F19 | Coupon dérivé accepté avec remise de 10 % | Moyen | Générer des coupons imprévisibles, à usage contrôlé et vérifiés côté serveur. | Développement / Produit | 2027-01-09 | Coupon non autorisé rejeté ; coupon émis appliqué une seule fois selon ses règles. |
 
 ## P3 — Planifié (90 jours)
 
@@ -53,5 +53,5 @@
 
 ## Re-test
 
-Chaque correction est vérifiée avec la requête et la réponse témoins du journal (`audit/journal_tests.md`). Un constat n'est clôturé qu'après re-test conforme et mise à jour de la preuve. Les constats F02, F11 et F19 sont rejoués avant toute clôture.
+Chaque correction est vérifiée avec la requête et la réponse témoins du journal (`audit/journal_tests.md`). Un constat n'est clôturé qu'après re-test conforme et mise à jour de la preuve. Les constats F02, F10 et F11 sont réconciliés avant clôture ; F19 est retesté après correction du mécanisme de coupons.
 

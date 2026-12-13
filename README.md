@@ -1,4 +1,4 @@
-# Projet d'audit — OWASP Juice Shop v20.5.0
+# Projet d'audit — OWASP Juice Shop et crAPI
 
 **Audit des applications à l'aide de Caido et Burp Suite**  
 Module « Cybersécurité et audit de sécurité » — Sujet I.1
@@ -9,14 +9,16 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 
 | | |
 |---|---|
-| **Cible** | OWASP Juice Shop v20.5.0, `http://127.0.0.1:3000` |
+| **Cibles** | OWASP Juice Shop v20.5.0 (`http://127.0.0.1:3000`) et OWASP crAPI (`http://127.0.0.1:8888` ; MailHog `http://127.0.0.1:8025`) |
 | **Type** | Audit web/API, boîte grise, laboratoire local |
-| **Période des preuves** | 2 décembre 2026 |
-| **Version du package** | 1.1 — 10 décembre 2026 |
-| **Constats** | 19 documentés : **16 confirmés**, **2 partiels** (F02, F11), **1 hypothèse** (F19), **1 contrôle négatif** (F20) |
+| **Période des preuves** | 2–13 décembre 2026 |
+| **Version du package** | 1.3 — 13 décembre 2026 |
+| **Constats Juice Shop** | 19 documentés : **16 confirmés**, **3 partiels** (F02, F10, F11), **0 hypothèse**, **1 contrôle négatif** (F20). |
+| **Constat crAPI** | CAPI-01 BOLA sur la localisation d'un véhicule, confirmé selon la comparaison A/B rapportée |
+| **Auteurs** | Chafiq Boulghallat et KPADENOU Kossi Roland |
 | **Sévérités confirmées** | 2 critiques, 1 élevé, 13 moyens, 0 faible |
 
-> **Honnêteté du décompte** : F02 (SQLi recherche) et F11 (SSRF) sont partiels ; F19 (coupon) est une hypothèse non confirmée. Ils sont exclus du décompte des vulnérabilités confirmées. Aucune capture Burp/Caido n'a été fabriquée : les preuves sont des fichiers HTTP bruts produits par les scripts Python, et les captures GUI restent à produire.
+> **Honnêteté du décompte** : les décomptes F01–F20 concernent uniquement Juice Shop. F02/F10/F11 sont partiels et exclus des constats confirmés ; F19 est confirmé par l'application du coupon dérivé avec une remise de 10 %. crAPI est rapportée séparément : CAPI-01 est confirmé selon les comptes A/B déclarés par l'auditeur. Les preuves crAPI d'origine restent privées tant qu'elles ne sont pas anonymisées.
 
 ---
 
@@ -24,21 +26,23 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 
 | Livrable | Fichier | Description |
 |---|---|---|
-| **Rapport d'audit** | `rapport/rapport_audit.md` | Rapport complet : résumé exécutif, méthodologie, 19 constats, plan, conformité, limites, annexes |
+| **Rapport final** | `rapport/rapport_audit.tex` / `rapport/rapport_audit.pdf` | Version LaTeX finale, compatible Overleaf ; résumé, périmètre, constats, crAPI, remédiation et limites |
+| **Notes de travail du rapport** | `rapport/rapport_audit.md` | Dossier détaillé de travail et référentiel des preuves ; le PDF final est produit depuis le `.tex` |
 | **Dossier théorique** | `theorique/dossier_theorique.md` | Concepts, proxy, Caido, Burp, référentiels, cadre légal, méthodologie |
-| **Support de soutenance** | `soutenance/support_soutenance.md` | 18 diapositives + notes d'orateur + démo + questions probables |
+| **Support de soutenance** | `soutenance/support_soutenance.tex` / `soutenance/support_soutenance.pdf` | Diaporama Beamer final, 16:9, compatible Overleaf |
 | **Journal de test** | `audit/journal_tests.md` | 60 résultats, preuves R2/R3, correspondance constats ↔ preuves |
 | **Fiches de constat** | `audit/findings/` | 20 fiches F01–F20 + `index.md` |
+| **Constats crAPI** | `audit/crapi/findings/` | CAPI-01 BOLA sur la localisation d'un véhicule; les autres tests et limites sont au journal |
 | **Grille de conformité** | `audit/grille_conformite.csv` / `.md` | Mapping OWASP/API/ASVS/WSTG/ISO/RGPD/PCI DSS |
 | **Plan de remédiation** | `audit/plan_remediation.csv` / `.md` | Actions P1/P2/P3, responsables, échéances, vérification |
-| **Lab reproductible** | `lab/docker-compose.yml`, `lab/README.md` | Juice Shop v20.5.0, port lié à `127.0.0.1` |
+| **Labs reproductibles** | `lab/docker-compose.yml`, `lab/README.md`, `lab/crapi/README.md` | Juice Shop et procédure de démarrage crAPI, ports liés à `127.0.0.1` |
 | **Walkthrough GUI** | `walkthrough/burp_caido_walkthrough.md` | Manipulations Burp/Caido et captures à produire |
-| **Preuves brutes** | `audit/evidence/` | 73 fichiers T01–T12, R2_*, R3_* |
+| **Preuves brutes** | `audit/evidence/` | Échanges HTTP T01–T12, R2_*, R3_*; jetons remplacés par des marqueurs |
 | **Scripts** | `audit/scripts/` | `run_audit.py`, `run2.py`, `run3.py`, `audit_lib.py`, `cvss_check.py`, `build_docs.py` |
-| **Autorisation** | `templates/autorisation_test.md` | Modèle à compléter et signer |
-| **Feuille de route** | `RESTE_A_FAIRE.md` | Ce qui reste à faire, avec commandes et payloads |
+| **Autorisation** | `templates/autorisation_test.md` | Modèle à valider et signer avant tout nouveau test |
+| **Feuille de route** | `RESTE_A_FAIRE.md` | Vérifications restantes avant la remise finale |
 
-> **Formats** : chaque livrable principal est fourni en `.md` (source éditable) et `.pdf` (version finale). Le HTML intermédiaire n'est pas conservé ; le README et la feuille de route restent en Markdown, car GitHub les affiche directement.
+> **Compilation LaTeX** : depuis `rapport/`, exécuter `pdflatex -interaction=nonstopmode rapport_audit.tex` deux fois ; depuis `soutenance/`, exécuter `pdflatex -interaction=nonstopmode support_soutenance.tex`. Sur Overleaf, téléverser le dépôt en conservant les dossiers `captures/`, `rapport/` et `soutenance/`, puis compiler ces deux fichiers avec pdfLaTeX. Les PDF sont déjà générés.
 
 ---
 
@@ -46,7 +50,7 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 
 ### Pour découvrir le projet
 
-1. Lire le **résumé exécutif** du rapport (`rapport/rapport_audit.md`, début).
+1. Lire le **résumé exécutif** du rapport (`rapport/rapport_audit.pdf` ou `rapport/rapport_audit.tex`).
 2. Regarder la **synthèse chiffrée** et le **tableau des constats** (sections 4.1 et 4.2).
 3. Parcourir les **trois risques majeurs** (F01, F12, F03) et le plan P1/P2/P3.
 
@@ -58,14 +62,14 @@ Module « Cybersécurité et audit de sécurité » — Sujet I.1
 
 ### Pour reproduire
 
-1. Démarrer le lab : `cd lab && docker compose up -d`.
-2. Vérifier `curl http://127.0.0.1:3000/` → `200`.
-3. Lancer les scripts : `python3 audit/scripts/run_audit.py`, `run2.py`, `run3.py`.
-4. Comparer avec `audit/evidence/`.
+1. Après validation/signature de l'autorisation, démarrer Juice Shop selon `lab/README.md` et crAPI selon `lab/crapi/README.md`.
+2. Vérifier les interfaces locales Juice Shop (port 3000) et crAPI (port 8888).
+3. Les scripts `audit/scripts/run_audit.py`, `run2.py` et `run3.py` rejouent les tests Juice Shop uniquement.
+4. Comparer les résultats Juice Shop avec `audit/evidence/` ; consigner les tests crAPI dans un journal et des preuves séparés.
 
 ### Pour préparer la soutenance
 
-1. Lire `soutenance/support_soutenance.md`.
+1. Présenter `soutenance/support_soutenance.pdf` ; modifier la source `soutenance/support_soutenance.tex`.
 2. Choisir une démo : F01 (Repeater) ou F05 (deux sessions A/B).
 3. Préparer un repli si le lab ne démarre pas : montrer les preuves brutes.
 
@@ -78,12 +82,17 @@ projet_audit/
 ├── README.md                        ← ce fichier
 ├── RESTE_A_FAIRE.md                 ← feuille de route
 ├── rapport/
-│   └── rapport_audit.md             ← rapport complet
+│   ├── rapport_audit.tex            ← source LaTeX du rapport final
+│   ├── rapport_audit.pdf            ← rapport final
 ├── theorique/
 │   └── dossier_theorique.md         ← dossier théorique
 ├── soutenance/
-│   └── support_soutenance.md        ← support de soutenance
+│   ├── support_soutenance.tex      ← source Beamer du support
+│   └── support_soutenance.pdf      ← support final
 ├── audit/
+│   ├── crapi/
+│   │   ├── journal_crapi.md          ← résultats et limites de la campagne crAPI
+│   │   └── findings/                 ← fiches crAPI confirmées
 │   ├── findings/                    ← 20 fiches + index
 │   ├── evidence/                    ← preuves HTTP brutes
 │   ├── scripts/                     ← scripts Python
@@ -93,7 +102,8 @@ projet_audit/
 │   └── findings_meta.json           ← métadonnées canoniques
 ├── lab/
 │   ├── docker-compose.yml           ← Juice Shop v20.5.0
-│   └── README.md                    ← démarrage/arrêt
+│   ├── README.md                    ← périmètre et opérations Juice Shop
+│   └── crapi/README.md              ← installation et audit crAPI
 ├── walkthrough/
 │   └── burp_caido_walkthrough.md    ← rejeu GUI
 ├── templates/
@@ -108,9 +118,9 @@ projet_audit/
 
 | Statut | Définition | Exemple |
 |---|---|---|
-| **Confirmé** | Preuve serveur non ambiguë, impact démontré | F01, F05, F10, F12 |
-| **Partiel** | Vecteur démontré, impact non finalisé | F02 (SQLi sans extraction), F11 (SSRF sans callback) |
-| **Non confirmé** | Test invalide ou hypothèse non reproduite | F19 (code coupon invalide) |
+| **Confirmé** | Preuve serveur non ambiguë, impact démontré | F01, F05, F12 |
+| **Partiel / à réconcilier** | Indice ou preuve antérieure non reproduite dans le runtime actuel | F02 (SQLi sans extraction), F10 (ancienne preuve XXE non reproduite en Burp), F11 (SSRF sans callback) |
+| **Non confirmé** | Aucun constat dans cette catégorie après les preuves GUI récentes | — |
 | **Contrôle négatif** | Absence de vulnérabilité sur le vecteur testé | F20 (TRACE, XSS commentaires) |
 
 ---
@@ -121,9 +131,9 @@ projet_audit/
 |---|---:|---:|---:|---:|
 | Critique | 2 | 0 | 0 | 2 |
 | Élevé | 1 | 1 | 0 | 2 |
-| Moyen | 13 | 1 | 1 | 15 |
+| Moyen | 13 | 2 | 0 | 15 |
 | Faible | 0 | 0 | 0 | 0 |
-| **Total** | **16** | **2** | **1** | **19** |
+| **Total** | **16** | **3** | **0** | **19** |
 
 **Top 3** : F01 SQLi d'authentification (9.8), F12 reset de mot de passe (9.1), F03 JWT `alg=none` (8.2).
 
@@ -133,20 +143,20 @@ projet_audit/
 
 - Docker Engine/Desktop + Docker Compose v2.
 - Python 3 avec `requests` (`python3 -m pip install requests`).
-- Pour régénérer les PDF : `markdown` et `weasyprint` (`python3 -m pip install markdown weasyprint`), puis `python3 audit/scripts/build_docs.py`. Le HTML intermédiaire n'est plus conservé : seuls les `.md` et `.pdf` sont versionnés.
-- Burp Suite Community et/ou Caido pour le rejeu GUI.
+- Pour compiler le rapport et le support : pdfLaTeX (voir les commandes de compilation ci-dessus). `audit/scripts/build_docs.py` génère les PDF des annexes Markdown ; il ne remplace pas les deux PDF LaTeX principaux.
+- Burp Suite Community et Caido pour le rejeu GUI du projet.
 
-Le lab est **strictement local** : `127.0.0.1:3000`. Ne jamais l'exposer sur le réseau.
+Les deux laboratoires doivent rester **strictement locaux** : Juice Shop `127.0.0.1:3000` et crAPI `127.0.0.1:8888`. MailHog `127.0.0.1:8025` sert uniquement aux courriels de test. Le Compose crAPI peut publier d'autres interfaces sur localhost ; elles restent hors Scope et ne doivent pas être testées sans ajout explicite à l'autorisation.
 
 ---
 
 ## 8. Limites connues
 
 - Le lab n'était pas disponible lors de la revue finale (Docker arrêté, port 3000 fermé) : les preuves n'ont pas été rejouées le 10 décembre 2026.
-- Les captures Burp/Caido ne sont pas encore produites.
-- F02, F11 et F19 ne sont pas confirmés.
+- Une sélection de captures expurgées est archivée dans `captures/`; les originaux PNG sont exclus du dépôt.
+- F02, F10 et F11 restent partiels ou à réconcilier ; F19 est maintenant confirmé par la réponse `discount: 10`.
 - Le re-test après remédiation n'a pas été réalisé.
-- crAPI n'a pas été audité.
+- La campagne crAPI a une portée limitée aux routes consignées dans `audit/crapi/journal_crapi.md`; mass assignment et rate limiting restent à tester.
 
 Voir `RESTE_A_FAIRE.md` pour la liste actionnable.
 
@@ -156,9 +166,9 @@ Voir `RESTE_A_FAIRE.md` pour la liste actionnable.
 
 | | |
 |---|---|
-| **Version** | 1.1 — 10 décembre 2026 |
-| **Auteur** | `[Nom Prénom]` |
-| **Établissement** | `[Établissement]` |
-| **Encadrant** | `[Nom de l'encadrant]` |
+| **Version** | 1.3 — 13 décembre 2026 |
+| **Auteurs** | Chafiq Boulghallat et KPADENOU Kossi Roland |
+| **Établissement** | Université Sultan Moulay Slimane — ENSA Béni Mellal, filière IACS |
+| **Encadrant** | Pr. Abdelhadi Zinneddine |
 
 *Package pédagogique. Les preuves sont synthétiques et proviennent d'un laboratoire local ; aucune donnée de production n'a été utilisée.*

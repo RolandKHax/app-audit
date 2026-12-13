@@ -14,7 +14,7 @@ Accept-Encoding: gzip, deflate
 Accept: */*
 Connection: keep-alive
 Content-Type: application/json
-Cookie: token=eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJkYXRhIjogeyJpZCI6IDEsICJlbWFpbCI6ICJhZG1pbkBqdWljZS1zaC5vcCIsICJyb2xlIjogImFkbWluIn0sICJpYXQiOiAxNzk2MjM3MDM0LCAiZXhwIjogMTc5NjI0MDYzNH0.
+Cookie: token=[JETON_MASQUÉ]
 Content-Length: 14
 
 {json invalide

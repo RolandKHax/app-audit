@@ -1,6 +1,6 @@
 # F14 — CORS mal configuré : Access-Control-Allow-Origin: *
 
-**Risque** : Tout site tiers peut lire les réponses de l'API depuis le navigateur d'un utilisateur authentifié  
+**Risque** : Politique CORS permissive sur une réponse API ; la lecture de données authentifiées n'est pas démontrée par le préflight fourni
 **CWE** : CWE-942 (Permettre à un domaine de confiance de surcharger une confiance inter-domaines) / CWE-346  
 **Référentiels** : OWASP Top 10 2025 — A02 Security Misconfiguration ; OWASP API Top 10 2023 — API8 Security Misconfiguration ; ASVS 5.0 — V3.5 Browser Origin Separation ; WSTG 4.2 — WSTG-CLNT-07
 **CVSS v3.1** : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — **5.3 (Moyen)**  
@@ -8,14 +8,15 @@
 **Preuves** : `audit/evidence/T11_cors_api_publique.txt`, `audit/evidence/T11_cors_preflight_login.txt` (`Access-Control-Allow-Origin: *` sur les réponses API)
 
 ## Constat
-Toutes les réponses API portent l'en-tête `Access-Control-Allow-Origin: *`, permettant à n'importe quel site web d'origine de lire les réponses de l'API dans le navigateur d'un utilisateur connecté (jeton `token` envoyé automatiquement avec les requêtes).
+La réponse au préflight `OPTIONS /rest/user/login` affiche `Access-Control-Allow-Origin: *` et autorise plusieurs méthodes ainsi que l'en-tête `content-type`. La capture ne montre pas `Access-Control-Allow-Credentials: true` et ne démontre pas qu'un navigateur tiers puisse lire une réponse authentifiée. Un Bearer n'est pas un cookie automatiquement joint ; le script tiers devrait déjà pouvoir fournir ce jeton, et le préflight montré n'autorise pas `authorization`.
 
 ## Étapes de reproduction
-1. Depuis une page contrôlée par l'attaquant, effectuer une requête `fetch` vers `http://127.0.0.1:3000/api/Users` avec les cookies de la victime.
-2. Observer que la réponse est lisible par le code JavaScript de l'origine tierce grâce à `Access-Control-Allow-Origin: *`.
+1. Rejouer le préflight observé avec `Origin: https://evil.example`.
+2. Relever `Access-Control-Allow-Origin: *`, les méthodes et les en-têtes autorisés.
+3. Tester séparément l'accès cross-origin à une ressource authentifiée avant d'affirmer une fuite de données ; ce résultat n'est pas établi par cette capture.
 
 ## Impact
-Vol de données via le navigateur d'une victime authentifiée (XSS inter-domaines sans XSS proprement dit, lecture d'API authentifiées).
+Une origine quelconque reçoit une autorisation CORS permissive sur cette route. L'impact sur les données authentifiées reste à établir ; ne pas conclure à un vol de données à partir du seul préflight.
 
 ## Remédiation
 - Remplacer `*` par une liste d'origines explicitement autorisées.
